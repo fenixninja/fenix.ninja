@@ -1023,14 +1023,18 @@
         track.scrollBy({ left: delta * 540, behavior: 'smooth' });
     }
 
+    function projectMatchesCategory(p, catId) {
+        if (catId === 'all') return true;
+        if (Array.isArray(p.categories)) return p.categories.includes(catId);
+        return p.category === catId;
+    }
+
     function renderProjectsCards() {
         const track = document.getElementById('projects-track');
         if (!track || !window.FENIX_PROJECTS) return;
 
         const filtered = window.FENIX_PROJECTS.items
-            .filter((p) => (
-                state.projectCategory === 'all' || p.category === state.projectCategory
-            ))
+            .filter((p) => projectMatchesCategory(p, state.projectCategory))
             .slice()
             .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
 
@@ -1158,7 +1162,10 @@
         const { categories, items } = window.FENIX_PROJECTS;
 
         const catBtns = categories
-            .map((c) => `<button type="button" class="skill-filter-btn${c.id === state.projectCategory ? ' is-active' : ''}" data-project-cat="${c.id}">${escapeHtml(c.label)}</button>`)
+            .map((c) => {
+                const count = items.filter((p) => projectMatchesCategory(p, c.id)).length;
+                return `<button type="button" class="skill-filter-btn${c.id === state.projectCategory ? ' is-active' : ''}" data-project-cat="${c.id}">${escapeHtml(c.label)} (${count})</button>`;
+            })
             .join('');
 
         dom.projectsRoot.innerHTML = `
