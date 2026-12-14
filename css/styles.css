@@ -627,17 +627,28 @@ body.is-transitioning .views-shell {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
+    justify-content: flex-end;
+    gap: 0.75rem;
     height: 100%;
+    padding-top: 1.25rem;
 }
 
 .cv-evo-svg {
-    width: min(210px, 100%);
+    width: min(215px, 100%);
     height: auto;
-    max-height: clamp(200px, 34vh, 300px);
+    max-height: clamp(210px, 36vh, 310px);
     overflow: visible;
+    transform-origin: center bottom;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Progressive upward growth from level 0 (compact) to level 5 (full scale) */
+.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.56); }
+.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.68); }
+.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.78); }
+.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.88); }
+.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.96); }
+.cv-evo-widget[data-level="5"] .cv-evo-svg { transform: scale(1.06); }
 
 /* Smooth transitions across all robot parts */
 .cv-evo-svg [class^="evo-"] {
@@ -651,22 +662,20 @@ body.is-transitioning .views-shell {
     transform-origin: center;
 }
 
-/* Base stroke styling */
-.cv-evo-svg .evo-stroke {
-    fill: transparent;
-    stroke: #E6E6E2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
+/* Fill layers (do NOT override stroke so combined .evo-fill-panel.evo-stroke stays visible in levels 0..3) */
 .cv-evo-svg .evo-fill-panel {
     fill: transparent;
-    stroke: none;
 }
 
 .cv-evo-svg .evo-fill-accent {
     fill: transparent;
-    stroke: none;
+}
+
+/* Base stroke styling (placed AFTER fill classes so stroke always wins) */
+.cv-evo-svg .evo-stroke {
+    stroke: #E6E6E2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .cv-evo-svg .evo-eye-fill {
@@ -686,14 +695,16 @@ body.is-transitioning .views-shell {
     transform: scale(0.86);
 }
 
-/* Level 0: ELECTRÓNICA (chunky minimal line) */
+/* Level 0: ELECTRÓNICA (compact minimal robot: head + face + base torso) */
 .cv-evo-widget[data-level="0"] .evo-stroke {
-    stroke-width: 7.5;
+    stroke-width: 7;
+    stroke: rgba(242, 242, 240, 0.78);
 }
 
 /* Level 1: FIRMWARE C++ (arms, legs, joints appear) */
 .cv-evo-widget[data-level="1"] .evo-stroke {
-    stroke-width: 6;
+    stroke-width: 5.8;
+    stroke: rgba(242, 242, 240, 0.86);
 }
 .cv-evo-widget[data-level="1"] .evo-l1,
 .cv-evo-widget[data-level="2"] .evo-l1,
@@ -704,9 +715,10 @@ body.is-transitioning .views-shell {
     transform: scale(1);
 }
 
-/* Level 2: CYBORG LABS (exosenses / antennas & ear sensors appear) */
+/* Level 2: CYBORG LABS (exosenses / side sensors appear) */
 .cv-evo-widget[data-level="2"] .evo-stroke {
-    stroke-width: 5;
+    stroke-width: 4.8;
+    stroke: rgba(242, 242, 240, 0.92);
 }
 .cv-evo-widget[data-level="2"] .evo-l2,
 .cv-evo-widget[data-level="3"] .evo-l2,
@@ -719,6 +731,7 @@ body.is-transitioning .views-shell {
 /* Level 3: IOT & CLOUD (fine detailed line + reactor & signal waves) */
 .cv-evo-widget[data-level="3"] .evo-stroke {
     stroke-width: 4;
+    stroke: #F2F2F0;
 }
 .cv-evo-widget[data-level="3"] .evo-l3,
 .cv-evo-widget[data-level="4"] .evo-l3,
