@@ -783,12 +783,14 @@
 
     // ===== COMMANDS & TRANSITIONS ===== //
     function queue() {
-        const text = 'naïve';
+        const text = 'FENIX NINJA';
         let i = 0;
         const run = () => {
             if (i >= text.length) return;
-            shape.fillText(text.slice(0, ++i));
-            commandTimer = setTimeout(run, 900);
+            i++;
+            if (text[i - 1] === ' ' && i < text.length) i++;
+            shape.fillText(text.slice(0, i));
+            commandTimer = setTimeout(run, 650);
         };
         run();
     }
