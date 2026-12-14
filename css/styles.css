@@ -579,9 +579,10 @@ body.is-transitioning .views-shell {
 
 .cv-hero {
     display: grid;
-    grid-template-columns: 1.35fr 0.9fr;
-    gap: 1.5rem;
-    align-items: center;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.75rem;
+    align-items: stretch;
+    height: 100%;
 }
 
 .cv-identity {
@@ -608,21 +609,255 @@ body.is-transitioning .views-shell {
     margin-top: 0.2rem;
 }
 
-.cv-hero-media {
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    overflow: hidden;
-    background: #0b0b0d;
-    cursor: zoom-in;
+/* ===== EVOLUTION ROBOT WIDGET (TRANSPARENT, INTEGRATED IN CARD) ===== */
+.cv-evo-widget {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    height: 100%;
+    min-height: 290px;
+    padding: 0.75rem 0.5rem 0.75rem 1rem;
+    border-left: 1px solid var(--border);
+    background: transparent;
+    user-select: none;
 }
 
-.cv-hero-media img {
-    display: block;
-    width: 100%;
+.cv-evo-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    height: 100%;
+}
+
+.cv-evo-svg {
+    width: min(210px, 100%);
     height: auto;
-    max-height: clamp(200px, 28vh, 320px);
-    object-fit: cover;
+    max-height: clamp(200px, 34vh, 300px);
+    overflow: visible;
+}
+
+/* Smooth transitions across all robot parts */
+.cv-evo-svg [class^="evo-"] {
+    transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                fill 0.35s ease,
+                stroke 0.35s ease,
+                stroke-width 0.35s ease,
+                filter 0.35s ease;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* Base stroke styling */
+.cv-evo-svg .evo-stroke {
+    fill: transparent;
+    stroke: #E6E6E2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.cv-evo-svg .evo-fill-panel {
+    fill: transparent;
+    stroke: none;
+}
+
+.cv-evo-svg .evo-fill-accent {
+    fill: transparent;
+    stroke: none;
+}
+
+.cv-evo-svg .evo-eye-fill {
+    fill: transparent;
+}
+
+.cv-evo-svg .evo-core-fill {
+    fill: transparent;
+}
+
+/* Progressive visibility per level (0..5) */
+.cv-evo-svg .evo-l1,
+.cv-evo-svg .evo-l2,
+.cv-evo-svg .evo-l3,
+.cv-evo-svg .evo-l5 {
+    opacity: 0;
+    transform: scale(0.86);
+}
+
+/* Level 0: ELECTRÓNICA (chunky minimal line) */
+.cv-evo-widget[data-level="0"] .evo-stroke {
+    stroke-width: 7.5;
+}
+
+/* Level 1: FIRMWARE C++ (arms, legs, joints appear) */
+.cv-evo-widget[data-level="1"] .evo-stroke {
+    stroke-width: 6;
+}
+.cv-evo-widget[data-level="1"] .evo-l1,
+.cv-evo-widget[data-level="2"] .evo-l1,
+.cv-evo-widget[data-level="3"] .evo-l1,
+.cv-evo-widget[data-level="4"] .evo-l1,
+.cv-evo-widget[data-level="5"] .evo-l1 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Level 2: CYBORG LABS (exosenses / antennas & ear sensors appear) */
+.cv-evo-widget[data-level="2"] .evo-stroke {
+    stroke-width: 5;
+}
+.cv-evo-widget[data-level="2"] .evo-l2,
+.cv-evo-widget[data-level="3"] .evo-l2,
+.cv-evo-widget[data-level="4"] .evo-l2,
+.cv-evo-widget[data-level="5"] .evo-l2 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Level 3: IOT & CLOUD (fine detailed line + reactor & signal waves) */
+.cv-evo-widget[data-level="3"] .evo-stroke {
+    stroke-width: 4;
+}
+.cv-evo-widget[data-level="3"] .evo-l3,
+.cv-evo-widget[data-level="4"] .evo-l3,
+.cv-evo-widget[data-level="5"] .evo-l3 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Level 4: AGENTS & MCP (Flat color fills + lit eyes & orange core) */
+.cv-evo-widget[data-level="4"] .evo-stroke {
+    stroke-width: 4;
+    stroke: #F2F2F0;
+}
+.cv-evo-widget[data-level="4"] .evo-fill-panel {
+    fill: #242730;
+}
+.cv-evo-widget[data-level="4"] .evo-fill-accent {
+    fill: rgba(242, 92, 31, 0.32);
+}
+.cv-evo-widget[data-level="4"] .evo-eye-fill {
+    fill: #F25C1F;
+}
+.cv-evo-widget[data-level="4"] .evo-core-fill {
+    fill: #F25C1F;
+}
+
+/* Level 5: AI ARCHITECT (Glyph solid iconic mode + orange neon glow) */
+.cv-evo-widget[data-level="5"] .evo-stroke {
+    stroke-width: 2.5;
+    stroke: #F25C1F;
+}
+.cv-evo-widget[data-level="5"] .evo-fill-panel {
+    fill: #F2F2F0;
+}
+.cv-evo-widget[data-level="5"] .evo-fill-accent {
+    fill: #F25C1F;
+}
+.cv-evo-widget[data-level="5"] .evo-eye-fill {
+    fill: #0F0F0F;
+}
+.cv-evo-widget[data-level="5"] .evo-core-fill {
+    fill: #F25C1F;
+    filter: drop-shadow(0 0 10px rgba(242, 92, 31, 0.9));
+}
+.cv-evo-widget[data-level="5"] .evo-l5 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.cv-evo-caption {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    min-height: 1.1rem;
+}
+
+.cv-evo-caption strong {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+/* Vertical slider rail on the right */
+.cv-evo-slider {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.2rem;
+    padding: 0.35rem 0 0.35rem 1.65rem;
+    height: 100%;
+    max-height: 290px;
+}
+
+.cv-evo-rail {
+    position: absolute;
+    left: 10px;
+    top: 12px;
+    bottom: 12px;
+    width: 3px;
+    border-radius: 999px;
+    background: rgba(242, 242, 240, 0.14);
+    cursor: pointer;
+}
+
+.cv-evo-thumb {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 23px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--accent);
+    box-shadow: 0 0 14px rgba(242, 92, 31, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: grab;
+    transform: translateY(-50%);
+    transition: top 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 2;
+}
+
+.cv-evo-thumb:active {
+    cursor: grabbing;
+}
+
+.cv-evo-thumb span {
+    width: 11px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: rgba(15, 15, 15, 0.7);
+}
+
+.cv-evo-step {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: rgba(242, 242, 240, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-align: left;
+    padding: 0.3rem 0.25rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.cv-evo-step:hover {
+    color: var(--text);
+}
+
+.cv-evo-step.is-active {
+    color: var(--accent);
+    font-weight: 600;
+    transform: translateX(3px);
 }
 
 .cv-qualities {
@@ -1836,6 +2071,13 @@ body.is-transitioning .views-shell {
     .cv-edu,
     .cv-competencies {
         grid-template-columns: 1fr;
+    }
+
+    .cv-evo-widget {
+        border-left: none;
+        border-top: 1px solid var(--border);
+        padding: 1rem 0 0;
+        min-height: 240px;
     }
 
     .cv-thumb {

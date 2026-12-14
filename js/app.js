@@ -283,6 +283,187 @@
         }, { passive: true });
     }
 
+    const EVO_LEVELS = [
+        { level: 5, label: 'AI ARCHITECT', sub: '2026 · Orquestación Multiagente' },
+        { level: 4, label: 'AGENTS & MCP', sub: '2024–26 · Agentes, LoRA & EU AI Act' },
+        { level: 3, label: 'IOT & CLOUD', sub: '2019–25 · Smart Metering, Azure & SCADA' },
+        { level: 2, label: 'CYBORG LABS', sub: '2017–20 · Exosentidos & I+D+H' },
+        { level: 1, label: 'FIRMWARE C++', sub: '2013–19 · ESP32, STM32, FreeRTOS & Qt' },
+        { level: 0, label: 'ELECTRÓNICA', sub: '2010–13 · Circuitos, PCB & UJA' }
+    ];
+
+    function buildEvolutionWidgetHtml() {
+        const stepsHtml = EVO_LEVELS
+            .map((item) => `
+                <button type="button" class="cv-evo-step${item.level === 4 ? ' is-active' : ''}" data-evo-level="${item.level}">
+                    ${escapeHtml(item.label)}
+                </button>
+            `)
+            .join('');
+
+        return `
+            <div id="cv-evo-widget" class="cv-evo-widget" data-level="4" aria-label="Evolución técnica interactiva de Fénix Ríos">
+                <div class="cv-evo-stage">
+                    <svg class="cv-evo-svg" viewBox="0 0 220 260" role="img" aria-label="Robot evolutivo Fenix Ninja">
+                        <!-- Level 5 aura / unicorn spark -->
+                        <g class="evo-l5">
+                            <path d="M110 12 L114 24 L126 28 L114 32 L110 44 L106 32 L94 28 L106 24 Z" fill="#F25C1F" opacity="0.9"/>
+                        </g>
+
+                        <!-- Level 3 signal waves (IoT / Cloud) -->
+                        <g class="evo-l3">
+                            <path class="evo-stroke" d="M62 32 A64 64 0 0 1 158 32" opacity="0.45"/>
+                            <path class="evo-stroke" d="M76 42 A46 46 0 0 1 144 42" opacity="0.7"/>
+                        </g>
+
+                        <!-- Level 2 Cyborg side sensors / ears -->
+                        <g class="evo-l2">
+                            <rect class="evo-fill-panel evo-stroke" x="45" y="68" width="12" height="34" rx="5"/>
+                            <rect class="evo-fill-panel evo-stroke" x="163" y="68" width="12" height="34" rx="5"/>
+                        </g>
+
+                        <!-- Head (Level 0 base) -->
+                        <rect class="evo-fill-panel evo-stroke" x="57" y="54" width="106" height="62" rx="14"/>
+                        <rect class="evo-fill-accent" x="61" y="96" width="98" height="16" rx="4"/>
+                        <line class="evo-stroke" x1="72" y1="98" x2="148" y2="98"/>
+
+                        <!-- Eyes (Level 0 base) -->
+                        <circle class="evo-eye-fill evo-stroke" cx="88" cy="79" r="9"/>
+                        <circle class="evo-eye-fill evo-stroke" cx="132" cy="79" r="9"/>
+
+                        <!-- Neck (Level 1) -->
+                        <g class="evo-l1">
+                            <rect class="evo-fill-panel evo-stroke" x="96" y="116" width="28" height="12" rx="3"/>
+                        </g>
+
+                        <!-- Torso (Level 0 base) -->
+                        <rect class="evo-fill-panel evo-stroke" x="62" y="128" width="96" height="66" rx="12"/>
+                        <rect class="evo-fill-accent" x="66" y="132" width="88" height="22" rx="6"/>
+                        <rect class="evo-fill-accent" x="66" y="176" width="88" height="14" rx="4"/>
+
+                        <!-- Level 3 Core Reactor -->
+                        <g class="evo-l3">
+                            <circle class="evo-core-fill evo-stroke" cx="110" cy="158" r="17"/>
+                        </g>
+
+                        <!-- Level 1 Arms & Joints -->
+                        <g class="evo-l1">
+                            <!-- Left arm -->
+                            <line class="evo-stroke" x1="48" y1="142" x2="62" y2="142"/>
+                            <rect class="evo-fill-panel evo-stroke" x="36" y="142" width="14" height="58" rx="6"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="43" cy="172" r="6"/>
+                            <rect class="evo-fill-accent evo-stroke" x="35" y="200" width="16" height="14" rx="4"/>
+                            <!-- Right arm -->
+                            <line class="evo-stroke" x1="158" y1="142" x2="172" y2="142"/>
+                            <rect class="evo-fill-panel evo-stroke" x="170" y="142" width="14" height="58" rx="6"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="177" cy="172" r="6"/>
+                            <rect class="evo-fill-accent evo-stroke" x="169" y="200" width="16" height="14" rx="4"/>
+                        </g>
+
+                        <!-- Level 1 Legs & Boots -->
+                        <g class="evo-l1">
+                            <!-- Left leg -->
+                            <rect class="evo-fill-panel evo-stroke" x="78" y="194" width="16" height="32" rx="5"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="86" cy="212" r="6"/>
+                            <rect class="evo-fill-accent evo-stroke" x="68" y="226" width="34" height="16" rx="7"/>
+                            <!-- Right leg -->
+                            <rect class="evo-fill-panel evo-stroke" x="126" y="194" width="16" height="32" rx="5"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="134" cy="212" r="6"/>
+                            <rect class="evo-fill-accent evo-stroke" x="118" y="226" width="34" height="16" rx="7"/>
+                        </g>
+                    </svg>
+                    <p id="cv-evo-caption" class="cv-evo-caption"><strong>AGENTS &amp; MCP</strong> · 2024–26 · Agentes, LoRA &amp; EU AI Act</p>
+                </div>
+
+                <div id="cv-evo-slider" class="cv-evo-slider">
+                    <div id="cv-evo-rail" class="cv-evo-rail"></div>
+                    <div id="cv-evo-thumb" class="cv-evo-thumb" role="slider" aria-label="Nivel de evolución" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" tabindex="0">
+                        <span></span><span></span><span></span>
+                    </div>
+                    ${stepsHtml}
+                </div>
+            </div>
+        `;
+    }
+
+    function initEvolutionWidget() {
+        const widget = document.getElementById('cv-evo-widget');
+        const slider = document.getElementById('cv-evo-slider');
+        const thumb = document.getElementById('cv-evo-thumb');
+        const caption = document.getElementById('cv-evo-caption');
+        if (!widget || !slider || !thumb) return;
+
+        const buttons = Array.from(slider.querySelectorAll('.cv-evo-step'));
+        let currentLevel = 4;
+        let direction = 1;
+        let pausedByUser = false;
+        let dragging = false;
+
+        function setLevel(lvl) {
+            const clamped = Math.max(0, Math.min(5, Math.round(lvl)));
+            currentLevel = clamped;
+            widget.dataset.level = String(clamped);
+            thumb.setAttribute('aria-valuenow', String(clamped));
+
+            // Top position: level 5 = top (~8%), level 0 = bottom (~92%)
+            const pct = 8 + ((5 - clamped) / 5) * 84;
+            thumb.style.top = `${pct}%`;
+
+            buttons.forEach((btn) => {
+                btn.classList.toggle('is-active', Number(btn.dataset.evoLevel) === clamped);
+            });
+
+            const meta = EVO_LEVELS.find((e) => e.level === clamped);
+            if (caption && meta) {
+                caption.innerHTML = `<strong>${escapeHtml(meta.label)}</strong> · ${escapeHtml(meta.sub)}`;
+            }
+        }
+
+        function levelFromClientY(clientY) {
+            const rect = slider.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
+            return Math.round((1 - ratio) * 5);
+        }
+
+        slider.addEventListener('click', (e) => {
+            const btn = e.target.closest('.cv-evo-step');
+            if (btn) {
+                setLevel(Number(btn.dataset.evoLevel));
+                return;
+            }
+            if (e.target.closest('#cv-evo-rail')) {
+                setLevel(levelFromClientY(e.clientY));
+            }
+        });
+
+        thumb.addEventListener('pointerdown', (e) => {
+            dragging = true;
+            pausedByUser = true;
+            thumb.setPointerCapture(e.pointerId);
+        });
+
+        thumb.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            setLevel(levelFromClientY(e.clientY));
+        });
+
+        thumb.addEventListener('pointerup', () => {
+            dragging = false;
+        });
+
+        widget.addEventListener('mouseenter', () => { pausedByUser = true; });
+        widget.addEventListener('mouseleave', () => { if (!dragging) pausedByUser = false; });
+
+        setLevel(currentLevel);
+
+        setInterval(() => {
+            if (pausedByUser || dragging || state.currentRoute !== 'cv' || document.hidden) return;
+            if (currentLevel >= 5) direction = -1;
+            else if (currentLevel <= 0) direction = 1;
+            setLevel(currentLevel + direction);
+        }, 1600);
+    }
+
     function renderCV() {
         if (!dom.cvRoot || !window.FENIX_CV) return;
         const { profile, competencies, timeline, education } = window.FENIX_CV;
@@ -416,9 +597,7 @@
                                     <p class="view-lead">${escapeHtml(profile.intro)}</p>
                                     <div class="cv-qualities">${qualitiesHtml}</div>
                                 </div>
-                                <figure class="cv-hero-media" data-lightbox-src="${escapeHtml(profile.heroMedia)}" data-lightbox-caption="Evolución profesional — Fénix Ríos">
-                                    <img src="${escapeHtml(profile.heroMedia)}" alt="Evolución profesional de Fénix Ríos" loading="lazy" decoding="async">
-                                </figure>
+                                ${buildEvolutionWidgetHtml()}
                             </div>
                         </section>
 
@@ -459,6 +638,7 @@
 
         bindCvTimelineInteractions();
         initMiniCarousels();
+        initEvolutionWidget();
     }
 
     function initMiniCarousels() {
