@@ -2,8 +2,8 @@ window.FENIX_CV = {
     profile: {
         name: 'Fénix Ríos',
         handle: 'fenix.ninja',
-        tagline: 'Ingeniero Electrónico Industrial · Software, Firmware, IoT & IA',
-        intro: 'Te contaré todo acerca de mi evolución de una manera amena y sin relleno, ¡espero no saltarme muchos detalles!',
+        tagline: 'Ingeniero Electrónico Industrial · Software, Firmware, IoT & IA · aka Fénix / Fénix Binario',
+        intro: 'Te contaré todo acerca de mi evolución de una manera amena y sin relleno, ¡espero no saltarme muchos detalles! Si me buscas en internet probablemente me encuentres como Fénix o Fénix Binario.',
         avatar: 'src/cv/avatar-fenix-ico.png',
         heroMedia: 'src/cv/evolution-cv.gif',
         qualities: [

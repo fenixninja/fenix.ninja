@@ -148,6 +148,56 @@ window.FENIX_PROJECTS = {
             repoUrl: null
         },
         {
+            id: 'cyborg-foundation-labs',
+            name: 'Cyborg Foundation Labs · Director',
+            date: '2019-12-01',
+            dateLabel: '32 meses · Director',
+            category: 'hardware',
+            categoryLabel: 'Hardware & Robótica',
+            status: 'Dirección I+D+H · 32 meses',
+            summary: 'Director de Cyborg Foundation Labs durante 32 meses (conocido en prensa e internet como Fénix o Fénix Binario). Dirección técnica e I+D+H de nuevos órganos sensoriales, instrumentos científicos, talleres internacionales y prototipos cibernéticos junto a artistas y pioneros cyborg.',
+            tags: ['Director', '32 meses', 'Cyborg Foundation Labs', 'Fénix Binario', 'I+D+H', 'Hardware'],
+            image: 'src/projects/cyborg-labs-01.jpg',
+            maxPreviewThumbs: 2,
+            gallery: [
+                { src: 'src/projects/cyborg-labs-02.jpg', alt: 'Cyborg Foundation Labs — Reportaje fotográfico (Oriol Segon Torra / NZZ) · 02' },
+                { src: 'src/projects/cyborg-labs-03.jpg', alt: 'Cyborg Foundation Labs — Laboratorio de nuevos sentidos · 03' },
+                { src: 'src/projects/cyborg-labs-04.jpg', alt: 'Cyborg Foundation Labs — Desarrollo y prototipado · 04' },
+                { src: 'src/projects/cyborg-labs-06.jpg', alt: 'Cyborg Foundation Labs — Sesión en laboratorio · 05' },
+                { src: 'src/projects/cyborg-labs-07.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 06' },
+                { src: 'src/projects/cyborg-labs-08.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 07' },
+                { src: 'src/projects/cyborg-labs-09.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 08' },
+                { src: 'src/projects/cyborg-labs-10.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 09' },
+                { src: 'src/projects/cyborg-labs-11.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 10' },
+                { src: 'src/projects/cyborg-labs-12.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 11' },
+                { src: 'src/projects/cyborg-labs-13.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 12' },
+                { src: 'src/projects/cyborg-labs-14.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 13' },
+                { src: 'src/projects/cyborg-labs-15.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 14' },
+                { src: 'src/projects/cyborg-labs-16.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 15' },
+                { src: 'src/projects/cyborg-labs-17.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 16' },
+                { src: 'src/projects/cyborg-labs-18.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 17' },
+                { src: 'src/projects/cyborg-labs-19.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 18' },
+                { src: 'src/projects/cyborg-labs-20.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 19' },
+                { src: 'src/projects/cyborg-labs-21.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 20' },
+                { src: 'src/projects/cyborg-labs-22.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 21' },
+                { src: 'src/projects/cyborg-labs-23.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 22' },
+                { src: 'src/projects/cyborg-labs-24.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 23' },
+                { src: 'src/projects/cyborg-labs-25.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 24' },
+                { src: 'src/projects/cyborg-labs-26.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 25' },
+                { src: 'src/projects/cyborg-labs-27.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 26' },
+                { src: 'src/projects/cyborg-labs-28.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 27' },
+                { src: 'src/projects/cyborg-labs-29.jpg', alt: 'Cyborg Foundation Labs — Reportaje NZZ · 28' }
+            ],
+            liveUrl: 'https://cyborgfoundation.org',
+            extraLinks: [
+                {
+                    label: '▶ Presentación SlidesLive (13:08) ↗',
+                    url: 'https://slideslive.com/38918722/sense-of-time?t=788'
+                }
+            ],
+            repoUrl: null
+        },
+        {
             id: 'exosentido-joe',
             name: 'ExoSentido de Proximidad · Cyborg Joe',
             date: '2019-06-01',
@@ -179,7 +229,6 @@ window.FENIX_PROJECTS = {
             gallery: [
                 { src: 'src/projects/elisava-coneck.jpg', alt: 'CO-Neck — Órgano sensor de monóxido de carbono (Elisava Barcelona)' },
                 { src: 'src/projects/elisava-wifiception.jpg', alt: 'Wifiception — Órgano para sentir la radiación WiFi (Elisava Barcelona)' },
-                { src: 'src/projects/elisava-wifi-120.jpg', alt: 'Wifiception — Detalle gráfico y visualización (Elisava Barcelona)' },
                 { src: 'src/projects/elisava-wifi-78.jpg', alt: 'Wifiception — Esquema de radiación corporal (Elisava Barcelona)' }
             ],
             liveUrl: null,

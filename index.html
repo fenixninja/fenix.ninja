@@ -64,12 +64,18 @@
         </section>
     </main>
 
-    <!-- Image Lightbox -->
+    <!-- Image Lightbox / Gallery Viewer -->
     <div id="image-lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Vista ampliada de imagen">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Cerrar galería">✕</button>
+        <button type="button" id="lightbox-prev" class="lightbox-nav prev" aria-label="Imagen anterior">←</button>
         <div class="lightbox-inner">
             <img id="lightbox-img" src="" alt="">
-            <p id="lightbox-caption" class="lightbox-caption"></p>
+            <div class="lightbox-meta">
+                <p id="lightbox-caption" class="lightbox-caption"></p>
+                <span id="lightbox-counter" class="lightbox-counter"></span>
+            </div>
         </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav next" aria-label="Siguiente imagen">→</button>
     </div>
 
     <!-- Video Modal Player -->

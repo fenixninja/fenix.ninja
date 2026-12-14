@@ -74,7 +74,9 @@
         isTransitioning: false,
         skillCategory: 'all',
         skillFormat: 'all',
-        projectCategory: 'all'
+        projectCategory: 'all',
+        lightboxItems: [],
+        lightboxIndex: 0
     };
 
     const dom = {
@@ -93,6 +95,9 @@
         lightbox: null,
         lightboxImg: null,
         lightboxCaption: null,
+        lightboxCounter: null,
+        lightboxPrev: null,
+        lightboxNext: null,
         videoModal: null,
         videoDialog: null,
         videoBody: null
@@ -106,19 +111,50 @@
             .replace(/"/g, '&quot;');
     }
 
+    function renderLightboxFrame() {
+        if (!dom.lightboxImg || !state.lightboxItems.length) return;
+        const item = state.lightboxItems[state.lightboxIndex];
+        dom.lightboxImg.src = item.src;
+        dom.lightboxImg.alt = item.caption || '';
+        if (dom.lightboxCaption) dom.lightboxCaption.textContent = item.caption || '';
+        const multi = state.lightboxItems.length > 1;
+        if (dom.lightboxCounter) {
+            dom.lightboxCounter.textContent = multi ? `${state.lightboxIndex + 1} / ${state.lightboxItems.length}` : '';
+        }
+        if (dom.lightboxPrev) dom.lightboxPrev.classList.toggle('is-hidden', !multi);
+        if (dom.lightboxNext) dom.lightboxNext.classList.toggle('is-hidden', !multi);
+    }
+
     function openLightbox(src, caption) {
         if (!dom.lightbox || !dom.lightboxImg) return;
-        dom.lightboxImg.src = src;
-        dom.lightboxImg.alt = caption || '';
-        if (dom.lightboxCaption) dom.lightboxCaption.textContent = caption || '';
+        state.lightboxItems = [{ src, caption: caption || '' }];
+        state.lightboxIndex = 0;
+        renderLightboxFrame();
         dom.lightbox.classList.add('is-open');
         dom.lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function openLightboxGallery(items, startIndex = 0) {
+        if (!dom.lightbox || !dom.lightboxImg || !Array.isArray(items) || !items.length) return;
+        state.lightboxItems = items;
+        state.lightboxIndex = Math.max(0, Math.min(items.length - 1, startIndex));
+        renderLightboxFrame();
+        dom.lightbox.classList.add('is-open');
+        dom.lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function stepLightbox(delta) {
+        if (state.lightboxItems.length <= 1) return;
+        state.lightboxIndex = (state.lightboxIndex + delta + state.lightboxItems.length) % state.lightboxItems.length;
+        renderLightboxFrame();
     }
 
     function closeLightbox() {
         if (!dom.lightbox) return;
         dom.lightbox.classList.remove('is-open');
         dom.lightbox.setAttribute('aria-hidden', 'true');
+        state.lightboxItems = [];
+        state.lightboxIndex = 0;
     }
 
     const isDesktopHorizontal = () => window.innerWidth > 900;
@@ -622,23 +658,37 @@
 
         track.innerHTML = filtered
             .map((p) => {
+                const allProjectImages = [];
+                if (p.image) allProjectImages.push({ src: p.image, caption: p.name });
+                if (Array.isArray(p.gallery)) {
+                    p.gallery.forEach((g) => allProjectImages.push({ src: g.src, caption: g.alt || p.name }));
+                }
                 const mediaHtml = p.image
-                    ? `<figure class="project-media" data-lightbox-src="${escapeHtml(p.image)}" data-lightbox-caption="${escapeHtml(p.name)}">
+                    ? `<figure class="project-media" data-open-project-gallery="${escapeHtml(p.id)}" data-gallery-idx="0">
                            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">
                        </figure>`
                     : '';
-                const extraGalleryHtml = Array.isArray(p.gallery) && p.gallery.length
-                    ? `<div class="cv-gallery" style="margin-top:0;margin-bottom:0.85rem;">${p.gallery.map((g) => `
-                           <figure class="cv-thumb" data-lightbox-src="${escapeHtml(g.src)}" data-lightbox-caption="${escapeHtml(g.alt || p.name)}">
+                const previewGallery = Array.isArray(p.gallery) ? p.gallery.slice(0, p.maxPreviewThumbs || p.gallery.length) : [];
+                const extraGalleryHtml = previewGallery.length
+                    ? `<div class="cv-gallery" style="margin-top:0;margin-bottom:0.85rem;">${previewGallery.map((g, gIdx) => `
+                           <figure class="cv-thumb" data-open-project-gallery="${escapeHtml(p.id)}" data-gallery-idx="${gIdx + (p.image ? 1 : 0)}">
                                <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.alt || p.name)}" loading="lazy" decoding="async">
                            </figure>
                        `).join('')}</div>`
+                    : '';
+                const galleryBtn = allProjectImages.length > 1
+                    ? `<button type="button" class="project-btn" data-open-project-gallery="${escapeHtml(p.id)}" data-gallery-idx="0">🖼 Ver galería (${allProjectImages.length})</button>`
                     : '';
                 const tagsHtml = (p.tags || [])
                     .map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`)
                     .join('');
                 const liveBtn = p.liveUrl
                     ? `<a class="project-btn project-btn--primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Abrir web ↗</a>`
+                    : '';
+                const extraLinkBtns = Array.isArray(p.extraLinks) && p.extraLinks.length
+                    ? p.extraLinks.map((lnk) => `
+                          <a class="project-btn" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}</a>
+                      `).join('')
                     : '';
                 const videoBtns = Array.isArray(p.videos) && p.videos.length
                     ? p.videos.map((v, vIdx) => `
@@ -665,7 +715,9 @@
                         </div>
                         <div class="project-actions">
                             ${liveBtn}
+                            ${galleryBtn}
                             ${videoBtns}
+                            ${extraLinkBtns}
                             ${repoBtn}
                         </div>
                     </article>
@@ -1039,6 +1091,19 @@
         });
 
         document.addEventListener('click', (e) => {
+            const projGalleryTrigger = e.target.closest('[data-open-project-gallery]');
+            if (projGalleryTrigger && window.FENIX_PROJECTS) {
+                const proj = window.FENIX_PROJECTS.items.find((p) => p.id === projGalleryTrigger.dataset.openProjectGallery);
+                if (proj) {
+                    const items = [];
+                    if (proj.image) items.push({ src: proj.image, caption: proj.name });
+                    if (Array.isArray(proj.gallery)) {
+                        proj.gallery.forEach((g) => items.push({ src: g.src, caption: g.alt || proj.name }));
+                    }
+                    openLightboxGallery(items, Number(projGalleryTrigger.dataset.galleryIdx || 0));
+                }
+                return;
+            }
             const trigger = e.target.closest('[data-lightbox-src]');
             if (trigger) {
                 openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption);
@@ -1054,9 +1119,19 @@
                 navigateTo(routeBtn.dataset.goRoute, { animate: true, updateHash: true });
                 return;
             }
-            if (dom.lightbox && dom.lightbox.classList.contains('is-open') && e.target === dom.lightbox) {
-                closeLightbox();
-                return;
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open')) {
+                if (e.target === dom.lightbox || e.target.closest('#lightbox-close')) {
+                    closeLightbox();
+                    return;
+                }
+                if (e.target.closest('#lightbox-prev')) {
+                    stepLightbox(-1);
+                    return;
+                }
+                if (e.target.closest('#lightbox-next')) {
+                    stepLightbox(1);
+                    return;
+                }
             }
             if (dom.videoModal && dom.videoModal.classList.contains('is-open')) {
                 if (e.target === dom.videoModal || e.target.closest('#video-modal-close')) {
@@ -1082,9 +1157,21 @@
                 closeVideoModal();
                 return;
             }
-            if (e.key === 'Escape' && dom.lightbox && dom.lightbox.classList.contains('is-open')) {
-                closeLightbox();
-                return;
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open')) {
+                if (e.key === 'Escape') {
+                    closeLightbox();
+                    return;
+                }
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    stepLightbox(1);
+                    return;
+                }
+                if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    stepLightbox(-1);
+                    return;
+                }
             }
 
             const activeTag = document.activeElement && document.activeElement.tagName;
@@ -1123,6 +1210,9 @@
         dom.lightbox = document.getElementById('image-lightbox');
         dom.lightboxImg = document.getElementById('lightbox-img');
         dom.lightboxCaption = document.getElementById('lightbox-caption');
+        dom.lightboxCounter = document.getElementById('lightbox-counter');
+        dom.lightboxPrev = document.getElementById('lightbox-prev');
+        dom.lightboxNext = document.getElementById('lightbox-next');
         dom.videoModal = document.getElementById('video-modal');
         dom.videoDialog = document.getElementById('video-modal-dialog');
         dom.videoBody = document.getElementById('video-modal-body');
