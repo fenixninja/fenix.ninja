@@ -79,16 +79,16 @@ window.FENIX_PROJECTS = {
         },
         {
             id: 'tickees',
-            name: 'TICKEES',
+            name: 'TICKEES · Smart Concert Tickets',
             date: '2026-05-01',
             dateLabel: '2026',
             category: 'whatauth',
             categoryLabel: 'WhatAuth Ecosystem',
             status: 'Demo Live',
-            summary: 'Demostración de ticketing y control de accesos sin fricción con WhatAuth y WhatsApp QR.',
-            tags: ['Ticketing', 'WhatsApp QR', 'Accesos', 'WhatAuth'],
-            image: null,
-            liveUrl: 'https://tickees.fenix.ninja',
+            summary: 'Demo de compra de entradas por WhatsApp en tiempo real sin registro ni contraseñas (100% estática, sin backend propio) usando WhatAuth Pixel QR y WebSockets. Modo adaptativo inteligente (QR HD en escritorio y botón directo a WhatsApp en móvil), boletos troquelados en CSS puro, confirmación en milisegundos, Wallet en localStorage, deduplicación por sessionId y 7 idiomas.',
+            tags: ['WhatsApp Ticketing', 'WhatAuth Pixel QR', 'WebSockets', 'Wallet', '7 Idiomas'],
+            image: 'src/projects/tickees.jpg',
+            liveUrl: 'https://tickees.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/tickees.fenix.ninja'
         },
         {
@@ -101,36 +101,36 @@ window.FENIX_PROJECTS = {
             status: 'Live',
             summary: 'Editor gráfico y fotográfico profesional de nivel escritorio ejecutado directamente en el navegador web con tecnologías web nativas.',
             tags: ['Canvas', 'Web App', 'Image Editor', 'Zero-Install'],
-            image: null,
-            liveUrl: 'https://moviola.fenix.ninja',
+            image: 'src/projects/moviola-editor.jpg',
+            liveUrl: 'https://moviola.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/moviola.fenix.ninja'
         },
         {
             id: 'tokensave',
-            name: 'TokenSave',
+            name: 'TokenSafe AI',
             date: '2025-11-01',
             dateLabel: '2025',
             category: 'ia',
             categoryLabel: 'IA & MCP',
-            status: 'R&D',
-            summary: 'Design Head for decision sobre WebGPU y WebCPU orientada a inferencia ligera y optimización de tokens en cliente.',
-            tags: ['WebGPU', 'WebCPU', 'Edge AI', 'R&D'],
-            image: null,
-            liveUrl: null,
+            status: 'Live · R&D',
+            summary: 'Design Head for decision sobre WebGPU y WebCPU orientada a inferencia ligera, evaluación estructurada (POMDP / Guardrails / Scoring) y optimización de tokens en cliente.',
+            tags: ['WebGPU', 'WebCPU', 'Edge AI', 'Guardrails', 'POMDP'],
+            image: 'src/projects/tokensafe-ai.jpg',
+            liveUrl: 'https://tokensave.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/TokenSave.fenix.ninja'
         },
         {
             id: 'epub-reader',
-            name: 'EPUB Reader',
+            name: 'FNX EPUB Reader',
             date: '2025-06-01',
             dateLabel: '2025',
             category: 'apps',
             categoryLabel: 'Web Apps & Tools',
-            status: 'Live',
-            summary: 'Lector EPUB estático, rápido y sin backend desplegado en GitHub Pages.',
-            tags: ['EPUB', 'Static Web', 'GitHub Pages'],
-            image: null,
-            liveUrl: 'https://epub.fenix.ninja',
+            status: 'Live · PWA',
+            summary: 'Lector EPUB 100% client-side y PWA offline con modos avanzados: Lectura Rápida (tipografía Fast Sans), BeeLine Reader con degradados cromáticos entre líneas (Sunset, Ocean, Aurora) para no perder la fijación ocular, temas Claro/Sepia/Oscuro, modo paginado o scroll continuo, gestos swipe, i18n, carga Drag & Drop o ?book=URL y desbloqueo con WhatAuth QR.',
+            tags: ['EPUB', 'Fast Sans', 'BeeLine Reader', 'PWA Offline', 'WhatAuth QR', 'Client-Side'],
+            image: 'src/projects/epub-reader.jpg',
+            liveUrl: 'https://epub.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/epub.fenix.ninja'
         },
         {
@@ -155,8 +155,8 @@ window.FENIX_PROJECTS = {
             category: 'hardware',
             categoryLabel: 'Hardware & Robótica',
             status: 'Dirección I+D+H · 32 meses',
-            summary: 'Director de Cyborg Foundation Labs durante 32 meses (conocido en prensa e internet como Fénix o Fénix Binario). Dirección técnica e I+D+H de nuevos órganos sensoriales, instrumentos científicos, talleres internacionales y prototipos cibernéticos junto a artistas y pioneros cyborg.',
-            tags: ['Director', '32 meses', 'Cyborg Foundation Labs', 'Fénix Binario', 'I+D+H', 'Hardware'],
+            summary: 'Director de Cyborg Foundation Labs durante 32 meses (conocido en prensa e internet como Fénix o Fénix Binario). Dirección técnica e I+D+H de nuevos órganos sensoriales, instrumentos científicos, talleres internacionales y prototipos cibernéticos. Citado como referente temprano en publicaciones académicas (Revista Fedro, 2023) y del Ministerio de Defensa (CESEDEN / IEEE).',
+            tags: ['Director', '32 meses', 'Cyborg Foundation Labs', 'Fénix Binario', 'I+D+H', 'CESEDEN / IEEE'],
             image: 'src/projects/cyborg-labs-01.jpg',
             maxPreviewThumbs: 2,
             gallery: [
@@ -193,26 +193,52 @@ window.FENIX_PROJECTS = {
                 {
                     label: '▶ Presentación SlidesLive (13:08) ↗',
                     url: 'https://slideslive.com/38918722/sense-of-time?t=788'
+                },
+                {
+                    label: '📰 El Confidencial (2019) ↗',
+                    url: 'https://www.elconfidencial.com/cultura/2019-10-07/transhumanismo-ciborg-tecnologia-organos_2261553/'
+                },
+                {
+                    label: '📰 Veda na dosah (SK) ↗',
+                    url: 'https://vedanadosah.cvtisr.sk/ludia/dodo-kyborgovia-sa-nepovazuju-za-nieco-viac-nez-ini-ludia-ci-zvierata/'
+                },
+                {
+                    label: '📰 La City (2022) ↗',
+                    url: 'https://lacity.com.ar/2022/06/29/ciborg-la-columna-cientifica-de-mariana-gonzalez/'
+                },
+                {
+                    label: '📚 Revista Fedro · DOI (2023) ↗',
+                    url: 'https://dx.doi.org/10.12795/Fedro/2023.i23.01'
+                },
+                {
+                    label: '🏛 Ministerio de Defensa · CESEDEN/IEEE ↗',
+                    url: 'https://www.defensa.gob.es/ceseden/-/ieee/cambio_de_paradigma_de_la_seguridad_y_la_defensa'
                 }
             ],
             repoUrl: null
         },
         {
             id: 'exosentido-joe',
-            name: 'ExoSentido de Proximidad · Cyborg Joe',
-            date: '2019-06-01',
-            dateLabel: '2019',
+            name: 'ExoSentido de Proximidad · Joe Dekni',
+            date: '2018-11-01',
+            dateLabel: '2018',
             category: 'hardware',
             categoryLabel: 'Hardware & Robótica',
             status: 'I+D+H · Cyborg',
-            summary: 'Nuevo órgano cibernético desarrollado junto a Judit Parés desde Transpecies Society para el receptor cyborg Joe: añade percepción de proximidad de objetos aunque no estén en el campo de visión, ampliando las capacidades sensoriales.',
-            tags: ['Cyborg', 'ExoSentido', 'Ultrasonidos', 'Transpecies Society', 'I+D+H', 'Hardware'],
+            summary: 'Nuevo órgano cibernético de ecolocalización y proximidad desarrollado junto a Judit Parés desde Transpecies Society para el artista cyborg Joe Dekni: añade percepción de proximidad de objetos fuera del campo de visión mediante vibraciones. Citado en la revista académica Fedro (2023, p. 7).',
+            tags: ['Cyborg', 'ExoSentido', 'Ecolocalización', 'Ultrasonidos', 'Transpecies Society', 'I+D+H'],
             image: 'src/projects/cyborg-joe-2.jpg',
             gallery: [
-                { src: 'src/projects/cyborg-joe-1.jpg', alt: 'Momentos del implante del ExoSentido al receptor cyborg Joe' },
+                { src: 'src/projects/cyborg-joe-1.jpg', alt: 'Momentos del implante del ExoSentido al receptor cyborg Joe Dekni' },
                 { src: 'src/projects/cyborg-joe-3.jpg', alt: 'Judit Parés y Fénix Ríos tras el implante del ExoSentido' }
             ],
             liveUrl: 'https://web.archive.org/web/20191117042642/http://www.transpeciessociety.com/',
+            extraLinks: [
+                {
+                    label: '📚 Revista Fedro · DOI (2023, p. 7) ↗',
+                    url: 'https://dx.doi.org/10.12795/Fedro/2023.i23.01'
+                }
+            ],
             repoUrl: null
         },
         {
@@ -254,6 +280,16 @@ window.FENIX_PROJECTS = {
                 { src: 'src/projects/cyborg-team.jpg', alt: 'BareSense — Sesión de desarrollo con el equipo Cyborg / Transpecies Society' }
             ],
             liveUrl: 'https://cyborgfoundation.org',
+            extraLinks: [
+                {
+                    label: '📰 VICE ↗',
+                    url: 'https://www.vice.com/en/article/manel-de-aguas-cyborg-artist-sense-weather-ear-implants-artifical-organ/'
+                },
+                {
+                    label: '📰 Metal Magazine ↗',
+                    url: 'https://metalmagazine.eu/es/post/manel-munoz-trascender-lo-humano'
+                }
+            ],
             videos: [
                 {
                     label: '▶ Ver vídeo',
