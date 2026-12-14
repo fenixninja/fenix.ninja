@@ -1065,6 +1065,9 @@
                 const tagsHtml = (p.tags || [])
                     .map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`)
                     .join('');
+                const featuresHtml = Array.isArray(p.features) && p.features.length
+                    ? `<ul class="project-features">${p.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+                    : '';
                 const liveBtn = p.liveUrl
                     ? `<a class="project-btn project-btn--primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Abrir web ↗</a>`
                     : '';
@@ -1094,6 +1097,7 @@
                             ${mediaHtml}
                             ${extraGalleryHtml}
                             <p class="project-summary">${escapeHtml(p.summary)}</p>
+                            ${featuresHtml}
                             <div class="cv-tags">${tagsHtml}</div>
                         </div>
                         <div class="project-actions">

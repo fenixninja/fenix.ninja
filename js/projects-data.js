@@ -36,6 +36,27 @@ window.FENIX_PROJECTS = {
             repoUrl: 'https://github.com/fenixninja/eu-ai-act-mcp'
         },
         {
+            id: 'verifactu-mcp',
+            name: 'VERI*FACTU + SPFE MCP Server (AEAT)',
+            date: '2026-12-08',
+            dateLabel: 'Dic 2026',
+            category: 'ia',
+            categoryLabel: 'IA, Agentes & MCP',
+            status: 'Open Source · npx',
+            summary: 'Servidor MCP 100% local y determinista para que cualquier agente de código (Cursor, Claude Desktop, Antigravity, VS Code, Windsurf) ayude a implementar y auditar la facturación electrónica oficial de la AEAT en España sin alucinaciones ni fuga de datos. Cubre las dos piezas clave: VERI*FACTU (Sistemas de Emisión de Facturas Verificables, RD 1007/2023 / RRSIF: integridad fiscal mediante registros encadenados SHA-256, código QR tributario y remisión a Hacienda o firma XAdES-EPES) y SPFE (Solución Pública de Facturación Electrónica, Ley Crea y Crece: intercambio B2B en formato UBL y comunicación de estados de aceptación, rechazo, pago, cobro e impago).',
+            features: [
+                '14 tools deterministas (incl. onboarding paso a paso), 9 resources y 3 prompts listos en 10 s con npx.',
+                'Huella SHA-256 oficial (RegistroAlta, RegistroAnulacion y RegistroEvento) + generador/validador de QR tributario.',
+                '27 FAQs oficiales AEAT (v1.4, plazo 06/10/2028), 247 códigos de error SOAP y 65 tipos XSD validables.',
+                'Soporte SPFE completo: 9 WSDL oficiales, 114 reglas de negocio UBL, ciclo de estados de cobro/pago y factura.xml oficial.',
+                'Perfil XAdES-EPES (NO VERI*FACTU), plantilla de Declaración Responsable y vigilancia semanal automática de cambios en la AEAT.'
+            ],
+            tags: ['MCP', 'VERI*FACTU', 'SPFE', 'AEAT', 'UBL', 'SHA-256 & QR', '100% Local', 'npx'],
+            image: 'src/projects/verifactu-mcp.png',
+            liveUrl: null,
+            repoUrl: 'https://github.com/fenixninja/verifactu-mcp'
+        },
+        {
             id: 'whatauth',
             name: 'WhatAuth',
             date: '2026-09-01',
