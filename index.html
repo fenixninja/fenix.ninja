@@ -4,116 +4,128 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fenix Ninja</title>
+    <meta name="description" content="Fenix Ninja — CV interactivo y Skill Reels en vídeo.">
     <link rel="icon" type="image/png" href="src/logo_unicorn-bg.png">
 
     <!-- Fonts -->
     <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <style>
-        /* Reset y estilos base */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #0F0F0F;
-        }
-
-        /* Contenedor principal del canvas */
-        .ai-canvas-wrapper {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            background: #0F0F0F;
-            overflow: hidden;
-        }
-
-        #ai-canvas-container {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-        }
-
-        /* Controles */
-        .ai-controls {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 999;
-            text-align: center;
-        }
-
-        .ai-command-input {
-            width: 240px;
-            background: rgba(15, 15, 15, 0.8);
-            border: none;
-            outline: none;
-            border-bottom: 2px solid #F25C1F;
-            color: #F2F2F0;
-            font-size: 1.2rem;
-            text-align: center;
-            padding: 0.5rem;
-            opacity: 0.75;
-            transition: opacity 0.25s ease, border-color 0.25s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .ai-command-input:hover,
-        .ai-command-input:focus {
-            opacity: 1;
-            border-bottom-color: #F2F2F0;
-        }
-
-        .ai-commands {
-            margin-top: 0.5rem;
-        }
-
-        .ai-command-hint {
-            font-size: 0.85rem;
-            color: rgba(242, 242, 240, 0.6);
-        }
-
-        @media (max-width: 768px) {
-            .ai-command-input {
-                width: 80%;
-                max-width: 280px;
-                font-size: 0.95rem;
-            }
-
-            .ai-commands {
-                font-size: 0.75rem;
-            }
-        }
-    </style>
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <div class="ai-canvas-wrapper">
+    <!-- Canvas background / transition engine -->
+    <div class="ai-canvas-wrapper" aria-hidden="true">
         <div id="ai-canvas-container"></div>
-
-        <div class="ai-controls" style="display: none;">
-            <input type="text" id="ai-input" class="ai-command-input" placeholder="Escribe un comando..." />
-            <div class="ai-commands">
-                <span class="ai-command-hint">Comandos: #galaxy, #ring, #countdown, #explode, #clear</span>
-            </div>
-        </div>
     </div>
 
+    <!-- Top bar -->
+    <header class="topbar">
+        <a href="#home" class="brand" aria-label="Ir a inicio">
+            <span class="brand-dot"></span>
+            <span>FENIX.NINJA</span>
+        </a>
+        <div id="engine-badge" class="engine-badge" data-state="live" title="Estado del motor de animación">
+            <span class="dot"></span>
+            <span id="engine-label">canvas: live</span>
+        </div>
+    </header>
+
+    <!-- Content views (shown over canvas in standby) -->
+    <main id="views-shell" class="views-shell" aria-live="polite">
+        <!-- #cv -->
+        <section id="view-cv" class="view-panel" aria-label="Curriculum Vitae">
+            <div class="view-card">
+                <p class="view-eyebrow">#cv · Curriculum Vitae</p>
+                <h1 class="view-title">Curriculum Vitae</h1>
+                <p class="view-lead">
+                    Base lista para la Fase 3: aquí integraremos tu trayectoria, stack, proyectos y recursos visuales extraídos de <strong>fenixbinario.com/aboutme</strong>.
+                </p>
+                <div class="placeholder-grid">
+                    <div class="placeholder-box">
+                        <h3>01 · Perfil &amp; Historia</h3>
+                        <p>Bio, foto/imágenes y propuesta de valor.</p>
+                    </div>
+                    <div class="placeholder-box">
+                        <h3>02 · Experiencia</h3>
+                        <p>Timeline de roles, proyectos y resultados.</p>
+                    </div>
+                    <div class="placeholder-box">
+                        <h3>03 · Stack &amp; Descarga</h3>
+                        <p>Tecnologías clave y opción de CV en PDF.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- #skills -->
+        <section id="view-skills" class="view-panel" aria-label="Skill Reels en vídeo">
+            <div class="view-card">
+                <p class="view-eyebrow">#skills · Lo que no cabe en el PDF</p>
+                <h1 class="view-title">Skill Reels</h1>
+                <p class="view-lead">
+                    Base lista para la Fase 4: galería de píldoras en vídeo donde explicas arquitectura, decisiones técnicas y demos reales que no se ven en un currículum estático.
+                </p>
+                <div class="placeholder-grid">
+                    <div class="placeholder-box">
+                        <h3>Filtros por Skill</h3>
+                        <p>Categorías rápidas (IA, Arquitectura, Producto, Demos).</p>
+                    </div>
+                    <div class="placeholder-box">
+                        <h3>Tarjetas con Poster</h3>
+                        <p>Duración, resumen y carga diferida sin penalizar la web.</p>
+                    </div>
+                    <div class="placeholder-box">
+                        <h3>Reproductor Modal</h3>
+                        <p>Visualización limpia con el canvas en standby (0% CPU).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- #contact -->
+        <section id="view-contact" class="view-panel" aria-label="Contacto">
+            <div class="view-card">
+                <p class="view-eyebrow">#contact · Conecta</p>
+                <h1 class="view-title">Contacto</h1>
+                <p class="view-lead">
+                    Espacio para tus enlaces directos (LinkedIn, GitHub, email, agenda) y redes de Fenix Ninja.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Command Dock: clickable chips + terminal input -->
+    <nav class="command-dock" aria-label="Navegación y comandos">
+        <div class="nav-chips" role="tablist">
+            <button type="button" class="nav-chip is-active" data-route="home">#home</button>
+            <button type="button" class="nav-chip" data-route="cv">#cv</button>
+            <button type="button" class="nav-chip" data-route="skills">#skills</button>
+            <button type="button" class="nav-chip" data-route="contact">#contact</button>
+        </div>
+
+        <div class="terminal-bar">
+            <span class="terminal-prompt">fenix@ninja:~$</span>
+            <input
+                type="text"
+                id="ai-input"
+                class="ai-command-input"
+                placeholder="escribe #cv, #skills, #contact, #galaxy o #help..."
+                autocomplete="off"
+                spellcheck="false"
+                aria-label="Barra de comandos"
+            />
+            <span class="terminal-kbd">/</span>
+        </div>
+
+        <div id="command-feedback" class="command-feedback">Escribe #cv, #skills, #contact o #help</div>
+    </nav>
+
+    <!-- Scripts -->
     <script src="js/ai-canvas.js"></script>
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            if (window.AICanvas && typeof AICanvas.init === 'function') {
-                AICanvas.init();
-                AICanvas.loadImage('src/logo_unicorn-bg.png');
-            }
-        });
-    </script>
+    <script src="js/app.js"></script>
 </body>
 </html>

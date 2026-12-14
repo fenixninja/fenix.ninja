@@ -1,0 +1,374 @@
+/* ===== TOKENS & RESET ===== */
+:root {
+    --bg: #0F0F0F;
+    --bg-elevated: rgba(18, 18, 20, 0.88);
+    --bg-card: rgba(24, 24, 28, 0.82);
+    --border: rgba(242, 242, 240, 0.1);
+    --border-accent: rgba(242, 92, 31, 0.45);
+    --accent: #F25C1F;
+    --accent-soft: rgba(242, 92, 31, 0.14);
+    --text: #F2F2F0;
+    --text-muted: rgba(242, 242, 240, 0.62);
+    --font-display: 'Ethnocentric', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --dock-height: 112px;
+    --radius: 14px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===== CANVAS BACKGROUND ===== */
+.ai-canvas-wrapper {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    overflow: hidden;
+    z-index: 1;
+}
+
+#ai-canvas-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Subtle vignette over canvas when a content view is open */
+.ai-canvas-wrapper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(15, 15, 15, 0.25) 0%, rgba(15, 15, 15, 0.82) 100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+}
+
+body.has-view .ai-canvas-wrapper::after {
+    opacity: 1;
+}
+
+/* ===== TOP BRAND / STATUS BAR ===== */
+.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    pointer-events: none;
+}
+
+.brand {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--text);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    opacity: 0.85;
+    transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.brand:hover {
+    opacity: 1;
+    color: var(--accent);
+}
+
+.brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.engine-badge {
+    pointer-events: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(15, 15, 15, 0.72);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    backdrop-filter: blur(10px);
+}
+
+.engine-badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #2ecc71;
+    transition: background 0.3s ease;
+}
+
+.engine-badge[data-state="standby"] .dot {
+    background: var(--accent);
+}
+
+/* ===== CONTENT VIEWPORT (CV / SKILLS / CONTACT) ===== */
+.views-shell {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    overflow-y: auto;
+    padding: 4.5rem 1.5rem calc(var(--dock-height) + 2rem);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.32s ease, transform 0.32s ease, visibility 0.32s ease;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-accent) transparent;
+}
+
+body.has-view .views-shell {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+body.is-transitioning .views-shell {
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+}
+
+.view-panel {
+    display: none;
+    max-width: 980px;
+    margin: 0 auto;
+}
+
+.view-panel.is-active {
+    display: block;
+}
+
+/* Shared card & section styling for views */
+.view-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.view-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-bottom: 0.6rem;
+}
+
+.view-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    letter-spacing: 0.06em;
+    margin-bottom: 0.85rem;
+    color: var(--text);
+}
+
+.view-lead {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 65ch;
+}
+
+.placeholder-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.placeholder-box {
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.placeholder-box h3 {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--text);
+    margin-bottom: 0.4rem;
+}
+
+.placeholder-box p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ===== COMMAND DOCK (TERMINAL + NAV CHIPS) ===== */
+.command-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    z-index: 40;
+    width: min(640px, calc(100% - 1.5rem));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.nav-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.45rem;
+}
+
+.nav-chip {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(15, 15, 15, 0.78);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    padding: 0.42rem 0.85rem;
+    border-radius: 999px;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+}
+
+.nav-chip:hover {
+    color: var(--text);
+    border-color: var(--border-accent);
+    transform: translateY(-1px);
+}
+
+.nav-chip.is-active {
+    color: var(--text);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.terminal-bar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.9rem;
+    background: rgba(15, 15, 15, 0.86);
+    border: 1px solid var(--border);
+    border-bottom: 2px solid var(--accent);
+    border-radius: 12px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.terminal-bar:focus-within {
+    border-color: var(--border-accent);
+    border-bottom-color: var(--text);
+    box-shadow: 0 14px 36px rgba(242, 92, 31, 0.18);
+}
+
+.terminal-prompt {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--accent);
+    user-select: none;
+    white-space: nowrap;
+}
+
+.ai-command-input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.92rem;
+    padding: 0.2rem 0;
+}
+
+.ai-command-input::placeholder {
+    color: rgba(242, 242, 240, 0.38);
+}
+
+.terminal-kbd {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.15rem 0.4rem;
+    user-select: none;
+}
+
+.command-feedback {
+    min-height: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    text-align: center;
+    opacity: 0.85;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+    .topbar {
+        padding: 0.85rem 1rem;
+    }
+
+    .brand {
+        font-size: 0.75rem;
+    }
+
+    .views-shell {
+        padding: 4rem 1rem calc(var(--dock-height) + 1.5rem);
+    }
+
+    .view-card {
+        padding: 1.35rem;
+    }
+
+    .terminal-prompt {
+        font-size: 0.78rem;
+    }
+
+    .ai-command-input {
+        font-size: 0.85rem;
+    }
+
+    .terminal-kbd {
+        display: none;
+    }
+}
