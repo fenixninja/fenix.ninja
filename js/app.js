@@ -360,6 +360,15 @@
                             <rect class="evo-fill-accent evo-stroke" x="169" y="200" width="16" height="14" rx="4"/>
                         </g>
 
+                        <!-- Level 0 only: Wheels (basic electronics robot) -->
+                        <g class="evo-l0-only">
+                            <line class="evo-stroke" x1="82" y1="208" x2="138" y2="208"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="82" cy="208" r="14"/>
+                            <circle class="evo-stroke" cx="82" cy="208" r="3.5"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="138" cy="208" r="14"/>
+                            <circle class="evo-stroke" cx="138" cy="208" r="3.5"/>
+                        </g>
+
                         <!-- Level 1 Legs & Boots -->
                         <g class="evo-l1">
                             <!-- Left leg -->

@@ -687,6 +687,16 @@ body.is-transitioning .views-shell {
 }
 
 /* Progressive visibility per level (0..5) */
+.cv-evo-svg .evo-l0-only {
+    opacity: 0;
+    transform: scale(0.75);
+}
+
+.cv-evo-widget[data-level="0"] .evo-l0-only {
+    opacity: 1;
+    transform: scale(1);
+}
+
 .cv-evo-svg .evo-l1,
 .cv-evo-svg .evo-l2,
 .cv-evo-svg .evo-l3,
