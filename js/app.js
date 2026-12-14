@@ -72,8 +72,320 @@
         panels: [],
         engineBadge: null,
         engineLabel: null,
-        viewsShell: null
+        viewsShell: null,
+        cvRoot: null,
+        contactRoot: null,
+        lightbox: null,
+        lightboxImg: null,
+        lightboxCaption: null
     };
+
+    function escapeHtml(str) {
+        return String(str || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function openLightbox(src, caption) {
+        if (!dom.lightbox || !dom.lightboxImg) return;
+        dom.lightboxImg.src = src;
+        dom.lightboxImg.alt = caption || '';
+        if (dom.lightboxCaption) dom.lightboxCaption.textContent = caption || '';
+        dom.lightbox.classList.add('is-open');
+        dom.lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeLightbox() {
+        if (!dom.lightbox) return;
+        dom.lightbox.classList.remove('is-open');
+        dom.lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    const isDesktopHorizontal = () => window.innerWidth > 900;
+
+    function shortYear(period) {
+        const years = String(period || '').match(/\d{4}/g);
+        if (!years || !years.length) return '';
+        return years.length > 1 && years[0] !== years[years.length - 1]
+            ? `${years[0]}–${years[years.length - 1].slice(2)}`
+            : years[0];
+    }
+
+    function setActiveTimelineNode(slideId) {
+        const nav = document.getElementById('cv-top-timeline');
+        if (!nav) return;
+        const nodes = nav.querySelectorAll('.cv-tl-node');
+        nodes.forEach((btn) => {
+            const active = btn.dataset.slideTarget === slideId;
+            btn.classList.toggle('is-active', active);
+            if (active) {
+                btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+        });
+    }
+
+    function scrollToCvSlide(slideId) {
+        const slide = document.getElementById(slideId);
+        const track = document.getElementById('cv-track');
+        if (!slide) return;
+        setActiveTimelineNode(slideId);
+        if (isDesktopHorizontal() && track) {
+            const targetLeft = Math.max(0, slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2);
+            track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        } else {
+            slide.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+
+    function stepCvSlide(delta) {
+        const track = document.getElementById('cv-track');
+        if (!track) return;
+        const slides = Array.from(track.querySelectorAll('.cv-slide'));
+        if (!slides.length) return;
+
+        const center = track.scrollLeft + track.clientWidth / 2;
+        let currentIdx = 0;
+        let minDist = Infinity;
+        slides.forEach((s, idx) => {
+            const slideCenter = s.offsetLeft + s.offsetWidth / 2;
+            const dist = Math.abs(slideCenter - center);
+            if (dist < minDist) {
+                minDist = dist;
+                currentIdx = idx;
+            }
+        });
+
+        const nextIdx = Math.max(0, Math.min(slides.length - 1, currentIdx + delta));
+        scrollToCvSlide(slides[nextIdx].id);
+    }
+
+    function bindCvTimelineInteractions() {
+        const nav = document.getElementById('cv-top-timeline');
+        const track = document.getElementById('cv-track');
+        const prevBtn = document.getElementById('cv-prev');
+        const nextBtn = document.getElementById('cv-next');
+        if (!nav || !track) return;
+
+        nav.addEventListener('click', (e) => {
+            const btn = e.target.closest('.cv-tl-node[data-slide-target]');
+            if (btn) scrollToCvSlide(btn.dataset.slideTarget);
+        });
+
+        if (prevBtn) prevBtn.addEventListener('click', () => stepCvSlide(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepCvSlide(1));
+
+        // Translate vertical mouse wheel anywhere in #cv into horizontal scroll on desktop
+        window.addEventListener('wheel', (e) => {
+            if (state.currentRoute !== 'cv' || !isDesktopHorizontal()) return;
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open')) return;
+
+            // If user is scrolling inside the top timeline bar itself, scroll that bar horizontally
+            if (e.target.closest('#cv-top-timeline')) {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    nav.scrollLeft += e.deltaY;
+                }
+                return;
+            }
+
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+            // Allow vertical scroll inside a tall slide only if it actually overflows
+            const slide = e.target.closest('.cv-slide');
+            if (slide && slide.scrollHeight > slide.clientHeight + 4) {
+                const atTop = slide.scrollTop <= 0 && e.deltaY < 0;
+                const atBottom = slide.scrollTop + slide.clientHeight >= slide.scrollHeight - 4 && e.deltaY > 0;
+                if (!atTop && !atBottom) return;
+            }
+
+            e.preventDefault();
+            track.scrollLeft += e.deltaY * 1.25;
+        }, { passive: false });
+
+        // Sync active node while scrolling horizontally
+        let scrollTick = null;
+        track.addEventListener('scroll', () => {
+            if (!isDesktopHorizontal() || scrollTick) return;
+            scrollTick = requestAnimationFrame(() => {
+                scrollTick = null;
+                const slides = track.querySelectorAll('.cv-slide');
+                const center = track.scrollLeft + track.clientWidth / 2;
+                let closestId = null;
+                let minDist = Infinity;
+                slides.forEach((s) => {
+                    const dist = Math.abs((s.offsetLeft + s.offsetWidth / 2) - center);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closestId = s.id;
+                    }
+                });
+                if (closestId) setActiveTimelineNode(closestId);
+            });
+        }, { passive: true });
+    }
+
+    function renderCV() {
+        if (!dom.cvRoot || !window.FENIX_CV) return;
+        const { profile, competencies, timeline, education } = window.FENIX_CV;
+
+        const qualitiesHtml = profile.qualities
+            .map((q) => `<span class="cv-pill">${escapeHtml(q)}</span>`)
+            .join('');
+
+        const competenciesHtml = competencies
+            .map((group) => `
+                <article class="cv-comp-card">
+                    <h3>${escapeHtml(group.title)}</h3>
+                    <ul>
+                        ${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
+                    </ul>
+                </article>
+            `)
+            .join('');
+
+        // Top timeline nodes
+        const tlNodes = [
+            { id: 'cv-slide-profile', label: 'Perfil', year: '' },
+            { id: 'cv-slide-stack', label: 'Stack', year: '' },
+            ...timeline.map((item, idx) => ({
+                id: `cv-slide-exp-${idx}`,
+                label: item.company.split(' ')[0],
+                year: shortYear(item.period)
+            })),
+            { id: 'cv-slide-edu', label: 'UJA', year: education.year }
+        ];
+
+        const topTimelineHtml = tlNodes
+            .map((node, idx) => `
+                <button type="button" class="cv-tl-node${idx === 0 ? ' is-active' : ''}" data-slide-target="${node.id}">
+                    <span>${escapeHtml(node.label)}</span>
+                    ${node.year ? `<span class="cv-tl-year">${escapeHtml(node.year)}</span>` : ''}
+                </button>
+            `)
+            .join('');
+
+        const timelineSlidesHtml = timeline
+            .map((item, idx) => {
+                const hasImage = Boolean(item.image);
+                const highlightsHtml = item.highlights && item.highlights.length
+                    ? `<ul class="cv-highlights">${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
+                    : '';
+                const tagsHtml = item.tags && item.tags.length
+                    ? `<div class="cv-tags">${item.tags.map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`).join('')}</div>`
+                    : '';
+                const linkHtml = item.link
+                    ? `<a class="cv-ext-link" href="${escapeHtml(item.link.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(item.link.label)}</a>`
+                    : '';
+                const mediaHtml = hasImage
+                    ? `<figure class="cv-thumb" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-caption="${escapeHtml(item.imageAlt || item.company)}">
+                           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.company)}" loading="lazy" decoding="async">
+                       </figure>`
+                    : '';
+
+                return `
+                    <article id="cv-slide-exp-${idx}" class="view-card cv-slide">
+                        <div class="cv-item-meta">
+                            <span class="cv-period">${escapeHtml(item.period)}</span>
+                            <span class="cv-location">${escapeHtml(item.location)}</span>
+                        </div>
+                        <div class="cv-exp-body${hasImage ? '' : ' no-image'}">
+                            <div>
+                                <h2 class="cv-company">${escapeHtml(item.company)}</h2>
+                                <p class="cv-role">${escapeHtml(item.role)}</p>
+                                <p class="cv-summary">${escapeHtml(item.summary)}</p>
+                                ${highlightsHtml}
+                                ${tagsHtml}
+                                ${linkHtml}
+                            </div>
+                            ${mediaHtml}
+                        </div>
+                    </article>
+                `;
+            })
+            .join('');
+
+        dom.cvRoot.innerHTML = `
+            <div class="cv-shell">
+                <nav id="cv-top-timeline" class="cv-top-timeline" aria-label="Línea de tiempo de experiencia">
+                    ${topTimelineHtml}
+                </nav>
+
+                <div class="cv-track-wrap">
+                    <button type="button" id="cv-prev" class="cv-arrow prev" aria-label="Experiencia anterior">←</button>
+                    <div id="cv-track" class="cv-track">
+                        <section id="cv-slide-profile" class="view-card cv-slide is-wide">
+                            <div class="cv-hero">
+                                <div>
+                                    <p class="view-eyebrow">#cv · Curriculum Vitae</p>
+                                    <div class="cv-identity">
+                                        <img class="cv-avatar" src="${escapeHtml(profile.avatar)}" alt="${escapeHtml(profile.name)}">
+                                        <div>
+                                            <h1 class="view-title" style="margin-bottom:0;">${escapeHtml(profile.name)}</h1>
+                                            <p class="cv-tagline">${escapeHtml(profile.tagline)}</p>
+                                        </div>
+                                    </div>
+                                    <p class="view-lead">${escapeHtml(profile.intro)}</p>
+                                    <div class="cv-qualities">${qualitiesHtml}</div>
+                                </div>
+                                <figure class="cv-hero-media" data-lightbox-src="${escapeHtml(profile.heroMedia)}" data-lightbox-caption="Evolución profesional — Fénix Ríos">
+                                    <img src="${escapeHtml(profile.heroMedia)}" alt="Evolución profesional de Fénix Ríos" loading="lazy" decoding="async">
+                                </figure>
+                            </div>
+                        </section>
+
+                        <section id="cv-slide-stack" class="view-card cv-slide is-wide">
+                            <div class="cv-section-head">
+                                <h2 class="cv-section-title">Capacidades &amp; Stack</h2>
+                                <span class="cv-section-note">Hardware · Firmware · Software · QA</span>
+                            </div>
+                            <div class="cv-competencies">${competenciesHtml}</div>
+                        </section>
+
+                        ${timelineSlidesHtml}
+
+                        <section id="cv-slide-edu" class="view-card cv-slide">
+                            <div class="cv-section-head">
+                                <h2 class="cv-section-title">Educación</h2>
+                                <span class="cv-section-note">${escapeHtml(education.year)}</span>
+                            </div>
+                            <div class="cv-edu">
+                                <div>
+                                    <h3 class="cv-company">${escapeHtml(education.institution)}</h3>
+                                    <p class="cv-role" style="margin-bottom:0;">${escapeHtml(education.degree)}</p>
+                                </div>
+                                <figure class="cv-thumb" data-lightbox-src="${escapeHtml(education.image)}" data-lightbox-caption="${escapeHtml(education.imageAlt)}">
+                                    <img src="${escapeHtml(education.image)}" alt="${escapeHtml(education.imageAlt)}" loading="lazy" decoding="async">
+                                </figure>
+                            </div>
+                            <div class="cv-cta-row">
+                                <p class="view-lead" style="font-size:0.9rem;">¿Quieres ver lo que no cabe en un PDF? Pasa a los vídeos de <strong>#skills</strong>.</p>
+                                <button type="button" class="btn-accent" data-go-route="skills">Explorar #skills →</button>
+                            </div>
+                        </section>
+                    </div>
+                    <button type="button" id="cv-next" class="cv-arrow next" aria-label="Siguiente experiencia">→</button>
+                </div>
+            </div>
+        `;
+
+        bindCvTimelineInteractions();
+    }
+
+    function renderContact() {
+        if (!dom.contactRoot || !window.FENIX_CV || !window.FENIX_CV.links) return;
+        const linksHtml = window.FENIX_CV.links
+            .map((item) => `
+                <a class="contact-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
+                    <strong>${escapeHtml(item.label)}</strong>
+                    <span>${escapeHtml(item.handle)}</span>
+                </a>
+            `)
+            .join('');
+
+        dom.contactRoot.innerHTML = `<div class="contact-grid">${linksHtml}</div>`;
+    }
 
     function setEngineBadge(mode) {
         if (!dom.engineBadge || !dom.engineLabel) return;
@@ -123,6 +435,7 @@
 
         state.currentRoute = normalizedKey;
         document.title = route.title;
+        dom.body.classList.toggle('route-cv', normalizedKey === 'cv');
         updateActiveNav(normalizedKey);
 
         // Returning to Home: hide panels, wake canvas and restore logo
@@ -199,7 +512,7 @@
             state.currentRoute = 'home';
             document.title = ROUTES.home.title;
             updateActiveNav('home');
-            dom.body.classList.remove('has-view', 'is-transitioning');
+            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv');
             showPanel(null);
             if (window.location.hash !== ROUTES.home.hash) {
                 window.history.pushState(null, '', ROUTES.home.hash);
@@ -240,13 +553,37 @@
             navigateTo(target, { animate: true, updateHash: false });
         });
 
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-lightbox-src]');
+            if (trigger) {
+                openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption);
+                return;
+            }
+            const routeBtn = e.target.closest('[data-go-route]');
+            if (routeBtn) {
+                navigateTo(routeBtn.dataset.goRoute, { animate: true, updateHash: true });
+                return;
+            }
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open') && e.target === dom.lightbox) {
+                closeLightbox();
+            }
+        });
+
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dom.lightbox && dom.lightbox.classList.contains('is-open')) {
+                closeLightbox();
+                return;
+            }
+
             const activeTag = document.activeElement && document.activeElement.tagName;
             const isTyping = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
 
             if (!isTyping && (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'))) {
                 e.preventDefault();
                 if (dom.input) dom.input.focus();
+            } else if (!isTyping && state.currentRoute === 'cv' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                stepCvSlide(e.key === 'ArrowRight' ? 1 : -1);
             } else if (e.key === 'Escape' && !isTyping && state.currentRoute !== 'home') {
                 navigateTo('home', { animate: false, updateHash: true });
             }
@@ -261,6 +598,14 @@
         dom.engineBadge = document.getElementById('engine-badge');
         dom.engineLabel = document.getElementById('engine-label');
         dom.viewsShell = document.getElementById('views-shell');
+        dom.cvRoot = document.getElementById('cv-root');
+        dom.contactRoot = document.getElementById('contact-root');
+        dom.lightbox = document.getElementById('image-lightbox');
+        dom.lightboxImg = document.getElementById('lightbox-img');
+        dom.lightboxCaption = document.getElementById('lightbox-caption');
+
+        renderCV();
+        renderContact();
 
         if (window.AICanvas && typeof AICanvas.init === 'function') {
             // Let app.js own #ai-input so commands and routes don't collide
