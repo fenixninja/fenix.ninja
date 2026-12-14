@@ -2,6 +2,7 @@
     'use strict';
 
     const HOME_IMAGE = 'src/logo_unicorn-bg.png';
+    const SKILLS_COMING_SOON = true;
 
     const ROUTES = {
         home: {
@@ -1143,6 +1144,26 @@
 
     function renderSkills() {
         if (!dom.skillsRoot || !window.FENIX_SKILLS) return;
+
+        if (SKILLS_COMING_SOON) {
+            dom.body.classList.add('skills-coming-soon');
+            dom.skillsRoot.innerHTML = `
+                <div class="skills-coming-card view-card">
+                    <span class="project-status" style="display:inline-block;margin-bottom:0.9rem;">Estreno · 18 de diciembre</span>
+                    <p class="view-eyebrow">#skills · Próximamente</p>
+                    <h1 class="view-title">Skill Reels — Lo que no cabe en un PDF</h1>
+                    <p class="view-lead">
+                        El <strong>18 de diciembre</strong> publico las primeras píldoras en vídeo (9:16 y 16:9) explicando decisiones reales de arquitectura multiagente, MCP, fine-tuning, cumplimiento EU AI Act y hardware en campo.
+                    </p>
+                    <div class="project-actions" style="margin-top:1.5rem;">
+                        <button type="button" class="btn-accent" data-go-route="projects">Explorar #projects →</button>
+                        <button type="button" class="project-btn" data-go-route="cv">Ver #cv →</button>
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
         const { categories } = window.FENIX_SKILLS;
 
         const catBtns = categories

@@ -555,6 +555,12 @@ body.is-transitioning .views-shell {
     #view-contact.view-panel {
         max-width: min(1200px, 90vw);
     }
+
+    body.skills-coming-soon #view-skills.view-panel {
+        max-width: min(760px, 92vw);
+        height: auto;
+        margin: 2.5rem auto 0;
+    }
 }
 
 /* Large / Ultrawide monitors (>= 1560px): show more cards side-by-side */
