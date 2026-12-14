@@ -157,7 +157,7 @@
         state.lightboxIndex = 0;
     }
 
-    const isDesktopHorizontal = () => window.innerWidth > 900;
+    const isDesktopHorizontal = () => window.innerWidth > 960;
 
     function shortYear(period) {
         const years = String(period || '').match(/\d{4}/g);

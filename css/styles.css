@@ -465,15 +465,17 @@ body.is-transitioning .views-shell {
     gap: 1.25rem;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0.25rem 2.5rem 0.75rem;
+    padding: 0.25rem clamp(2.5rem, 4vw, 5rem) 0.75rem;
     width: 100%;
     align-items: stretch;
     scrollbar-width: thin;
     scrollbar-color: var(--border-accent) transparent;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
 }
 
 .cv-slide {
-    flex: 0 0 min(820px, 78vw);
+    flex: 0 0 clamp(680px, 56vw, 880px);
     scroll-snap-align: center;
     display: flex;
     flex-direction: column;
@@ -483,7 +485,7 @@ body.is-transitioning .views-shell {
 }
 
 .cv-slide.is-wide {
-    flex-basis: min(920px, 84vw);
+    flex-basis: clamp(740px, 60vw, 960px);
 }
 
 .cv-arrow {
@@ -491,11 +493,11 @@ body.is-transitioning .views-shell {
     top: 50%;
     transform: translateY(-50%);
     z-index: 15;
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 1px solid var(--border-accent);
-    background: rgba(15, 15, 15, 0.88);
+    background: rgba(15, 15, 15, 0.9);
     color: var(--text);
     font-family: var(--font-mono);
     font-size: 1rem;
@@ -514,26 +516,27 @@ body.is-transitioning .views-shell {
 }
 
 .cv-arrow.prev {
-    left: -14px;
+    left: 1rem;
 }
 
 .cv-arrow.next {
-    right: -14px;
+    right: 1rem;
 }
 
-/* Desktop: make CV, Skills & Projects views full width and lock vertical outer scroll */
-@media (min-width: 901px) {
+/* Desktop (> 960px): edge-to-edge horizontal tracks, centered toolbars */
+@media (min-width: 961px) {
     body.route-cv .views-shell,
     body.route-skills .views-shell,
     body.route-projects .views-shell {
         overflow: hidden;
-        padding: 4.25rem 1.5rem calc(var(--dock-height) + 1.25rem);
+        padding: 4.25rem 0 calc(var(--dock-height) + 1.25rem);
     }
 
     #view-cv.view-panel,
     #view-skills.view-panel,
     #view-projects.view-panel {
-        max-width: min(1280px, 94vw);
+        max-width: 100%;
+        width: 100%;
         height: 100%;
     }
 
@@ -541,6 +544,36 @@ body.is-transitioning .views-shell {
     #view-skills #skills-root,
     #view-projects #projects-root {
         height: 100%;
+    }
+
+    .cv-top-timeline,
+    .skills-toolbar {
+        width: min(1440px, calc(100% - 3rem));
+        margin: 0 auto;
+    }
+
+    #view-contact.view-panel {
+        max-width: min(1200px, 90vw);
+    }
+}
+
+/* Large / Ultrawide monitors (>= 1560px): show more cards side-by-side */
+@media (min-width: 1560px) {
+    .cv-slide {
+        flex-basis: clamp(720px, 44vw, 880px);
+    }
+
+    .cv-slide.is-wide {
+        flex-basis: clamp(780px, 48vw, 960px);
+    }
+
+    .project-card {
+        flex-basis: clamp(410px, 26vw, 480px);
+    }
+
+    .skill-card--vertical,
+    .skill-card--horizontal {
+        width: clamp(580px, 38vw, 680px);
     }
 }
 
@@ -588,7 +621,7 @@ body.is-transitioning .views-shell {
     display: block;
     width: 100%;
     height: auto;
-    max-height: 240px;
+    max-height: clamp(200px, 28vh, 320px);
     object-fit: cover;
 }
 
@@ -815,7 +848,7 @@ body.is-transitioning .views-shell {
 
 .cv-banner img {
     width: 100%;
-    max-height: 260px;
+    max-height: clamp(200px, 30vh, 360px);
     object-fit: contain;
     display: block;
     margin: 0 auto;
@@ -839,7 +872,7 @@ body.is-transitioning .views-shell {
 
 .cv-gallery .cv-thumb:only-child {
     aspect-ratio: auto;
-    max-height: 240px;
+    max-height: clamp(200px, 28vh, 340px);
 }
 
 /* Mini carousel in top-right thumb slot */
@@ -1214,11 +1247,13 @@ body.is-transitioning .views-shell {
     gap: 1.25rem;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0.25rem 2.5rem 0.75rem;
+    padding: 0.25rem clamp(2.5rem, 4vw, 5rem) 0.75rem;
     width: 100%;
     align-items: stretch;
     scrollbar-width: thin;
     scrollbar-color: var(--border-accent) transparent;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 36px, #000 calc(100% - 36px), transparent 100%);
 }
 
 /* Base skill card */
@@ -1273,13 +1308,13 @@ body.is-transitioning .views-shell {
 
 .skill-card--vertical .skill-video-frame {
     aspect-ratio: 9 / 16;
-    max-height: 365px;
+    max-height: clamp(290px, 44vh, 460px);
     margin: 0 auto;
 }
 
 .skill-card--horizontal .skill-video-frame {
     aspect-ratio: 16 / 9;
-    max-height: 235px;
+    max-height: clamp(190px, 28vh, 300px);
 }
 
 .skill-video-frame img {
@@ -1723,18 +1758,22 @@ body.is-transitioning .views-shell {
     box-shadow: 0 6px 20px rgba(242, 92, 31, 0.35);
 }
 
-/* ===== RESPONSIVE (VERTICAL ON MOBILE <= 900px) ===== */
-@media (max-width: 900px) {
+/* ===== RESPONSIVE (VERTICAL ON TABLET & MOBILE <= 960px) ===== */
+@media (max-width: 960px) {
     .project-card {
         flex: none;
         width: 100%;
         overflow-y: visible;
     }
-    .skills-track {
+
+    .skills-track,
+    .cv-track {
         flex-direction: column;
         overflow-x: visible;
         overflow-y: visible;
         padding: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
     }
 
     .skill-card--vertical,
@@ -1764,13 +1803,6 @@ body.is-transitioning .views-shell {
     .video-stage.is-vertical {
         max-width: 260px;
         margin: 0 auto;
-    }
-    .cv-track {
-        flex-direction: column;
-        overflow-x: visible;
-        overflow-y: visible;
-        scroll-snap-type: none;
-        padding: 0;
     }
 
     .cv-slide,
@@ -1803,31 +1835,55 @@ body.is-transitioning .views-shell {
 }
 
 @media (max-width: 640px) {
+    :root {
+        --dock-height: 86px;
+    }
+
     .topbar {
-        padding: 0.85rem 1rem;
+        padding: 0.7rem 0.9rem;
     }
 
     .brand {
-        font-size: 0.75rem;
+        font-size: 0.72rem;
+    }
+
+    .engine-badge {
+        font-size: 0.65rem;
+        padding: 0.25rem 0.55rem;
     }
 
     .views-shell {
-        padding: 4rem 1rem calc(var(--dock-height) + 1.5rem);
+        padding: 3.6rem 0.85rem calc(var(--dock-height) + 1.25rem);
     }
 
     .view-card {
-        padding: 1.35rem;
+        padding: 1.15rem;
+    }
+
+    .command-dock {
+        bottom: 0.65rem;
+        width: calc(100% - 1rem);
+        gap: 0.4rem;
+    }
+
+    .terminal-bar {
+        padding: 0.42rem 0.75rem;
     }
 
     .terminal-prompt {
-        font-size: 0.78rem;
+        font-size: 0.76rem;
     }
 
     .ai-command-input {
-        font-size: 0.85rem;
+        font-size: 0.84rem;
     }
 
     .terminal-kbd {
         display: none;
+    }
+
+    .cv-top-timeline,
+    .skills-toolbar {
+        padding: 0.5rem 0.65rem;
     }
 }
