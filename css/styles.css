@@ -836,6 +836,15 @@ body.is-transitioning .views-shell {
     transform: scale(1.04);
 }
 
+.cv-thumb--logo {
+    background: #141418;
+    padding: 1.5rem;
+}
+
+.cv-thumb--logo img {
+    object-fit: contain;
+}
+
 .cv-banner {
     width: 100%;
     margin-top: 1rem;

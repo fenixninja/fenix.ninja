@@ -339,8 +339,11 @@
                 const linkHtml = item.link
                     ? `<a class="cv-ext-link" href="${escapeHtml(item.link.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(item.link.label)}</a>`
                     : '';
+                const thumbClass = isBottomImage
+                    ? 'cv-banner'
+                    : (item.imageStyle === 'logo' ? 'cv-thumb cv-thumb--logo' : 'cv-thumb');
                 const mediaHtml = hasImage
-                    ? `<figure class="${isBottomImage ? 'cv-banner' : 'cv-thumb'}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-caption="${escapeHtml(item.imageAlt || item.company)}">
+                    ? `<figure class="${thumbClass}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-caption="${escapeHtml(item.imageAlt || item.company)}">
                            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.company)}" loading="lazy" decoding="async">
                        </figure>`
                     : '';

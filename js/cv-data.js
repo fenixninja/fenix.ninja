@@ -109,8 +109,13 @@ window.FENIX_CV = {
                 'Aplicación de IA y fine-tuning de modelos sobre datos de medición para convertir datos de campo en decisiones operativas'
             ],
             tags: ['IoT Architect', 'Sistemas embebidos', 'Cloud', 'RPA', 'IA', 'Fine-tuning'],
-            image: null,
-            imageAlt: '',
+            link: {
+                label: 'dxc.com/es',
+                url: 'https://dxc.com/es'
+            },
+            image: 'src/cv/dxc-logo.png',
+            imageAlt: 'DXC Technology',
+            imageStyle: 'logo',
             images: [
                 { src: 'src/cv/dxc-1.jpg', alt: 'DXC Technology — Módulo IoT y sensor en depósito de gas' },
                 { src: 'src/cv/dxc-2.jpg', alt: 'DXC Technology — Instalación IoT de telemetría en tanque de gas' },
