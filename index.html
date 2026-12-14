@@ -43,27 +43,12 @@
 
         <!-- #skills -->
         <section id="view-skills" class="view-panel" aria-label="Skill Reels en vídeo">
-            <div class="view-card">
-                <p class="view-eyebrow">#skills · Lo que no cabe en el PDF</p>
-                <h1 class="view-title">Skill Reels</h1>
-                <p class="view-lead">
-                    Base lista para la Fase 4: galería de píldoras en vídeo donde explicas arquitectura, decisiones técnicas y demos reales que no se ven en un currículum estático.
-                </p>
-                <div class="placeholder-grid">
-                    <div class="placeholder-box">
-                        <h3>Filtros por Skill</h3>
-                        <p>Categorías rápidas (IA, Arquitectura, Producto, Demos).</p>
-                    </div>
-                    <div class="placeholder-box">
-                        <h3>Tarjetas con Poster</h3>
-                        <p>Duración, resumen y carga diferida sin penalizar la web.</p>
-                    </div>
-                    <div class="placeholder-box">
-                        <h3>Reproductor Modal</h3>
-                        <p>Visualización limpia con el canvas en standby (0% CPU).</p>
-                    </div>
-                </div>
-            </div>
+            <div id="skills-root"></div>
+        </section>
+
+        <!-- #projects -->
+        <section id="view-projects" class="view-panel" aria-label="Proyectos">
+            <div id="projects-root"></div>
         </section>
 
         <!-- #contact -->
@@ -87,6 +72,14 @@
         </div>
     </div>
 
+    <!-- Video Modal Player -->
+    <div id="video-modal" class="video-modal" aria-hidden="true" role="dialog" aria-label="Reproductor de Skill Reel">
+        <div id="video-modal-dialog" class="video-modal-dialog">
+            <button type="button" id="video-modal-close" class="video-modal-close" aria-label="Cerrar vídeo">✕</button>
+            <div id="video-modal-body" class="video-modal-body"></div>
+        </div>
+    </div>
+
     <!-- Command Dock: terminal input on top + all command/nav chips below -->
     <nav class="command-dock" aria-label="Navegación y comandos">
         <div class="terminal-bar">
@@ -107,6 +100,7 @@
             <button type="button" class="nav-chip is-active" data-route="home">#home</button>
             <button type="button" class="nav-chip" data-route="cv">#cv</button>
             <button type="button" class="nav-chip" data-route="skills">#skills</button>
+            <button type="button" class="nav-chip" data-route="projects">#projects</button>
             <button type="button" class="nav-chip" data-route="contact">#contact</button>
             <span class="nav-sep" aria-hidden="true"></span>
             <button type="button" class="nav-chip nav-chip--fx" data-command="#galaxy">#galaxy</button>
@@ -121,6 +115,8 @@
     <!-- Scripts -->
     <script src="js/ai-canvas.js"></script>
     <script src="js/cv-data.js"></script>
+    <script src="js/skills-data.js"></script>
+    <script src="js/projects-data.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

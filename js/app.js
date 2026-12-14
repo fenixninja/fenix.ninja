@@ -22,6 +22,12 @@
             title: 'Skill Reels — Fenix Ninja',
             panelId: 'view-skills'
         },
+        projects: {
+            hash: '#projects',
+            label: 'PROJECTS',
+            title: 'Proyectos — Fenix Ninja',
+            panelId: 'view-projects'
+        },
         contact: {
             hash: '#contact',
             label: 'CONTACT',
@@ -44,6 +50,10 @@
         proof: 'skills',
         videos: 'skills',
         reels: 'skills',
+        project: 'projects',
+        projects: 'projects',
+        proyecto: 'projects',
+        proyectos: 'projects',
         contact: 'contact',
         contacto: 'contact'
     };
@@ -61,7 +71,10 @@
 
     const state = {
         currentRoute: null,
-        isTransitioning: false
+        isTransitioning: false,
+        skillCategory: 'all',
+        skillFormat: 'all',
+        projectCategory: 'all'
     };
 
     const dom = {
@@ -74,10 +87,15 @@
         engineLabel: null,
         viewsShell: null,
         cvRoot: null,
+        skillsRoot: null,
+        projectsRoot: null,
         contactRoot: null,
         lightbox: null,
         lightboxImg: null,
-        lightboxCaption: null
+        lightboxCaption: null,
+        videoModal: null,
+        videoDialog: null,
+        videoBody: null
     };
 
     function escapeHtml(str) {
@@ -459,6 +477,382 @@
         dom.contactRoot.innerHTML = `<div class="contact-grid">${linksHtml}</div>`;
     }
 
+    function openVideoModal(reelId) {
+        if (!dom.videoModal || !dom.videoDialog || !dom.videoBody || !window.FENIX_SKILLS) return;
+        const reel = window.FENIX_SKILLS.reels.find((r) => r.id === reelId);
+        if (!reel) return;
+
+        const isVertical = reel.format === 'vertical';
+        dom.videoDialog.classList.toggle('is-vertical', isVertical);
+
+        let stageHtml = '';
+        if (reel.videoUrl) {
+            if (/youtube\.com|youtu\.be|vimeo\.com/i.test(reel.videoUrl)) {
+                stageHtml = `<iframe src="${escapeHtml(reel.videoUrl)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+            } else {
+                stageHtml = `<video src="${escapeHtml(reel.videoUrl)}" poster="${escapeHtml(reel.poster || '')}" controls autoplay playsinline></video>`;
+            }
+        } else {
+            const firstChapter = reel.chapters && reel.chapters[0] ? reel.chapters[0].text : reel.hook;
+            stageHtml = `
+                <div class="video-placeholder-stage" style="background-image:url('${escapeHtml(reel.poster || '')}')">
+                    <div class="video-placeholder-content">
+                        <span class="skill-badge" style="align-self:flex-start;">${isVertical ? '9:16 · REEL PREVIEW' : '16:9 · DEEP DIVE PREVIEW'}</span>
+                        <div class="video-sim-bar"><div id="video-sim-fill" class="video-sim-fill"></div></div>
+                        <p id="video-sim-caption" class="video-sim-caption">00:00 · ${escapeHtml(firstChapter)}</p>
+                        <p class="video-sim-caption" style="opacity:0.55;">Slot listo · pega tu videoUrl en js/skills-data.js</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        const chaptersHtml = (reel.chapters || [])
+            .map((ch, i) => `
+                <li>
+                    <button type="button" class="video-modal-chapter-btn${i === 0 ? ' is-active' : ''}" data-chapter-idx="${i}" data-chapter-time="${escapeHtml(ch.time)}" data-chapter-text="${escapeHtml(ch.text)}">
+                        <span class="skill-time">${escapeHtml(ch.time)}</span>
+                        <span>${escapeHtml(ch.text)}</span>
+                    </button>
+                </li>
+            `)
+            .join('');
+
+        dom.videoBody.innerHTML = `
+            <div class="video-stage ${isVertical ? 'is-vertical' : 'is-horizontal'}">
+                ${stageHtml}
+            </div>
+            <div>
+                <p class="skill-meta-cat">${escapeHtml(reel.categoryLabel)} · ${escapeHtml(reel.duration)}</p>
+                <h2 class="skill-title" style="font-size:1.25rem;">${escapeHtml(reel.title)}</h2>
+                <p class="skill-hook">${escapeHtml(reel.hook)}</p>
+                <div class="cv-tags">${(reel.tags || []).map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`).join('')}</div>
+                <ul class="video-modal-chapters">${chaptersHtml}</ul>
+            </div>
+        `;
+
+        dom.videoModal.classList.add('is-open');
+        dom.videoModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeVideoModal() {
+        if (!dom.videoModal || !dom.videoBody) return;
+        dom.videoModal.classList.remove('is-open');
+        dom.videoModal.setAttribute('aria-hidden', 'true');
+        dom.videoBody.innerHTML = '';
+    }
+
+    function renderSkillsCards() {
+        const track = document.getElementById('skills-track');
+        if (!track || !window.FENIX_SKILLS) return;
+
+        const filtered = window.FENIX_SKILLS.reels.filter((r) => {
+            const okCat = state.skillCategory === 'all' || r.category === state.skillCategory;
+            const okFmt = state.skillFormat === 'all' || r.format === state.skillFormat;
+            return okCat && okFmt;
+        });
+
+        if (!filtered.length) {
+            track.innerHTML = `<div class="view-card" style="width:100%;"><p class="view-lead">No hay píldoras con este filtro todavía.</p></div>`;
+            return;
+        }
+
+        track.innerHTML = filtered
+            .map((reel) => {
+                const isVertical = reel.format === 'vertical';
+                const formatBadge = isVertical ? '9:16 · Reel' : '16:9 · Deep Dive';
+                const statusText = reel.videoUrl ? 'Listo para reproducir' : 'Preview interactivo · listo para vídeo';
+                const chaptersHtml = (reel.chapters || [])
+                    .map((ch) => `<li><span class="skill-time">${escapeHtml(ch.time)}</span><span>${escapeHtml(ch.text)}</span></li>`)
+                    .join('');
+                const tagsHtml = (reel.tags || [])
+                    .map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`)
+                    .join('');
+
+                return `
+                    <article class="view-card skill-card skill-card--${isVertical ? 'vertical' : 'horizontal'}">
+                        <div class="skill-card-layout">
+                            <div class="skill-video-frame" data-open-reel="${escapeHtml(reel.id)}" role="button" tabindex="0" aria-label="Reproducir ${escapeHtml(reel.title)}">
+                                <img src="${escapeHtml(reel.poster)}" alt="${escapeHtml(reel.title)}" loading="lazy" decoding="async">
+                                <div class="skill-frame-overlay">
+                                    <div class="skill-frame-top">
+                                        <span class="skill-badge">${formatBadge}</span>
+                                        <span class="skill-duration">${escapeHtml(reel.duration)}</span>
+                                    </div>
+                                    <span class="skill-play-btn" aria-hidden="true">▶</span>
+                                    <span class="skill-frame-status">${statusText}</span>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="skill-meta-cat">${escapeHtml(reel.categoryLabel)}</p>
+                                <h2 class="skill-title">${escapeHtml(reel.title)}</h2>
+                                <p class="skill-hook">${escapeHtml(reel.hook)}</p>
+                                <ul class="skill-chapters">${chaptersHtml}</ul>
+                                <div class="cv-tags">${tagsHtml}</div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            })
+            .join('');
+
+        track.scrollLeft = 0;
+    }
+
+    function stepSkillsTrack(delta) {
+        const track = document.getElementById('skills-track');
+        if (!track) return;
+        track.scrollBy({ left: delta * 540, behavior: 'smooth' });
+    }
+
+    function renderProjectsCards() {
+        const track = document.getElementById('projects-track');
+        if (!track || !window.FENIX_PROJECTS) return;
+
+        const filtered = window.FENIX_PROJECTS.items
+            .filter((p) => (
+                state.projectCategory === 'all' || p.category === state.projectCategory
+            ))
+            .slice()
+            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        if (!filtered.length) {
+            track.innerHTML = `<div class="view-card" style="width:100%;"><p class="view-lead">No hay proyectos en esta categoría todavía.</p></div>`;
+            return;
+        }
+
+        track.innerHTML = filtered
+            .map((p) => {
+                const mediaHtml = p.image
+                    ? `<figure class="project-media" data-lightbox-src="${escapeHtml(p.image)}" data-lightbox-caption="${escapeHtml(p.name)}">
+                           <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async">
+                       </figure>`
+                    : '';
+                const extraGalleryHtml = Array.isArray(p.gallery) && p.gallery.length
+                    ? `<div class="cv-gallery" style="margin-top:0;margin-bottom:0.85rem;">${p.gallery.map((g) => `
+                           <figure class="cv-thumb" data-lightbox-src="${escapeHtml(g.src)}" data-lightbox-caption="${escapeHtml(g.alt || p.name)}">
+                               <img src="${escapeHtml(g.src)}" alt="${escapeHtml(g.alt || p.name)}" loading="lazy" decoding="async">
+                           </figure>
+                       `).join('')}</div>`
+                    : '';
+                const tagsHtml = (p.tags || [])
+                    .map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`)
+                    .join('');
+                const liveBtn = p.liveUrl
+                    ? `<a class="project-btn project-btn--primary" href="${escapeHtml(p.liveUrl)}" target="_blank" rel="noopener noreferrer">Abrir web ↗</a>`
+                    : '';
+                const videoBtns = Array.isArray(p.videos) && p.videos.length
+                    ? p.videos.map((v, vIdx) => `
+                          <button type="button" class="project-btn" data-open-project-video="${escapeHtml(p.id)}" data-video-idx="${vIdx}">${escapeHtml(v.label || '▶ Vídeo')}</button>
+                      `).join('')
+                    : (p.videoUrl ? `<a class="project-btn" href="${escapeHtml(p.videoUrl)}" target="_blank" rel="noopener noreferrer">▶ Vídeo ↗</a>` : '');
+                const repoBtn = p.repoUrl
+                    ? `<a class="project-btn" href="${escapeHtml(p.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+                    : '';
+                const dateMeta = p.dateLabel ? `${escapeHtml(p.dateLabel)} · ` : '';
+
+                return `
+                    <article class="view-card project-card">
+                        <div>
+                            <div class="project-head">
+                                <span class="project-cat">${dateMeta}${escapeHtml(p.categoryLabel)}</span>
+                                <span class="project-status">${escapeHtml(p.status)}</span>
+                            </div>
+                            <h2 class="project-name">${escapeHtml(p.name)}</h2>
+                            ${mediaHtml}
+                            ${extraGalleryHtml}
+                            <p class="project-summary">${escapeHtml(p.summary)}</p>
+                            <div class="cv-tags">${tagsHtml}</div>
+                        </div>
+                        <div class="project-actions">
+                            ${liveBtn}
+                            ${videoBtns}
+                            ${repoBtn}
+                        </div>
+                    </article>
+                `;
+            })
+            .join('');
+
+        track.scrollLeft = 0;
+    }
+
+    function openProjectVideoModal(projectId, videoIdx) {
+        if (!dom.videoModal || !dom.videoDialog || !dom.videoBody || !window.FENIX_PROJECTS) return;
+        const project = window.FENIX_PROJECTS.items.find((p) => p.id === projectId);
+        if (!project || !Array.isArray(project.videos) || !project.videos[videoIdx]) return;
+
+        const video = project.videos[videoIdx];
+        const sep = video.embedUrl.includes('?') ? '&' : '?';
+        const src = `${video.embedUrl}${sep}autoplay=1&rel=0`;
+
+        dom.videoDialog.classList.remove('is-vertical');
+        dom.videoBody.innerHTML = `
+            <div class="video-stage is-horizontal">
+                <iframe src="${escapeHtml(src)}" title="${escapeHtml(video.title || project.name)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div>
+                <p class="skill-meta-cat">${escapeHtml(project.dateLabel || '')} · ${escapeHtml(project.categoryLabel)}</p>
+                <h2 class="skill-title" style="font-size:1.2rem;">${escapeHtml(video.title || project.name)}</h2>
+                <p class="skill-hook" style="margin-bottom:0.75rem;">${escapeHtml(project.summary)}</p>
+                ${project.videos.length > 1 ? `
+                    <div class="project-actions" style="padding-top:0.65rem;">
+                        ${project.videos.map((v, i) => `
+                            <button type="button" class="project-btn${i === videoIdx ? ' project-btn--primary' : ''}" data-open-project-video="${escapeHtml(project.id)}" data-video-idx="${i}">${escapeHtml(v.label || `▶ Vídeo ${i + 1}`)}</button>
+                        `).join('')}
+                    </div>
+                ` : ''}
+            </div>
+        `;
+
+        dom.videoModal.classList.add('is-open');
+        dom.videoModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function stepProjectsTrack(delta) {
+        const track = document.getElementById('projects-track');
+        if (!track) return;
+        track.scrollBy({ left: delta * 460, behavior: 'smooth' });
+    }
+
+    function renderProjects() {
+        if (!dom.projectsRoot || !window.FENIX_PROJECTS) return;
+        const { categories, items } = window.FENIX_PROJECTS;
+
+        const catBtns = categories
+            .map((c) => `<button type="button" class="skill-filter-btn${c.id === state.projectCategory ? ' is-active' : ''}" data-project-cat="${c.id}">${escapeHtml(c.label)}</button>`)
+            .join('');
+
+        dom.projectsRoot.innerHTML = `
+            <div class="skills-shell">
+                <div class="skills-toolbar">
+                    <div class="skills-filters" role="group" aria-label="Filtrar proyectos">
+                        ${catBtns}
+                    </div>
+                    <span class="cv-section-note">${items.length} proyectos · ecosistema fenix.ninja</span>
+                </div>
+
+                <div class="skills-track-wrap">
+                    <button type="button" id="projects-prev" class="cv-arrow prev" aria-label="Proyecto anterior">←</button>
+                    <div id="projects-track" class="skills-track"></div>
+                    <button type="button" id="projects-next" class="cv-arrow next" aria-label="Siguiente proyecto">→</button>
+                </div>
+            </div>
+        `;
+
+        renderProjectsCards();
+
+        const prevBtn = document.getElementById('projects-prev');
+        const nextBtn = document.getElementById('projects-next');
+        if (prevBtn) prevBtn.addEventListener('click', () => stepProjectsTrack(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepProjectsTrack(1));
+
+        dom.projectsRoot.addEventListener('click', (e) => {
+            const catBtn = e.target.closest('[data-project-cat]');
+            if (catBtn) {
+                state.projectCategory = catBtn.dataset.projectCat;
+                dom.projectsRoot.querySelectorAll('[data-project-cat]').forEach((b) => b.classList.toggle('is-active', b === catBtn));
+                renderProjectsCards();
+            }
+        });
+
+        window.addEventListener('wheel', (e) => {
+            if (state.currentRoute !== 'projects' || !isDesktopHorizontal()) return;
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open')) return;
+            if (e.target.closest('.nav-chips') || e.target.closest('.skills-toolbar')) return;
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+            const card = e.target.closest('.project-card');
+            if (card && card.scrollHeight > card.clientHeight + 4) {
+                const atTop = card.scrollTop <= 0 && e.deltaY < 0;
+                const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 4 && e.deltaY > 0;
+                if (!atTop && !atBottom) return;
+            }
+
+            const track = document.getElementById('projects-track');
+            if (!track) return;
+            e.preventDefault();
+            track.scrollLeft += e.deltaY * 1.25;
+        }, { passive: false });
+    }
+
+    function renderSkills() {
+        if (!dom.skillsRoot || !window.FENIX_SKILLS) return;
+        const { categories } = window.FENIX_SKILLS;
+
+        const catBtns = categories
+            .map((c) => `<button type="button" class="skill-filter-btn${c.id === state.skillCategory ? ' is-active' : ''}" data-skill-cat="${c.id}">${escapeHtml(c.label)}</button>`)
+            .join('');
+
+        dom.skillsRoot.innerHTML = `
+            <div class="skills-shell">
+                <div class="skills-toolbar">
+                    <div class="skills-filters" role="group" aria-label="Filtrar por categoría">
+                        ${catBtns}
+                    </div>
+                    <div class="skills-format-filters" role="group" aria-label="Filtrar por formato de vídeo">
+                        <button type="button" class="skill-filter-btn is-active" data-skill-fmt="all">Todos</button>
+                        <button type="button" class="skill-filter-btn" data-skill-fmt="vertical">9:16 Vertical</button>
+                        <button type="button" class="skill-filter-btn" data-skill-fmt="horizontal">16:9 Horizontal</button>
+                    </div>
+                </div>
+
+                <div class="skills-track-wrap">
+                    <button type="button" id="skills-prev" class="cv-arrow prev" aria-label="Vídeo anterior">←</button>
+                    <div id="skills-track" class="skills-track"></div>
+                    <button type="button" id="skills-next" class="cv-arrow next" aria-label="Siguiente vídeo">→</button>
+                </div>
+            </div>
+        `;
+
+        renderSkillsCards();
+
+        const prevBtn = document.getElementById('skills-prev');
+        const nextBtn = document.getElementById('skills-next');
+        if (prevBtn) prevBtn.addEventListener('click', () => stepSkillsTrack(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepSkillsTrack(1));
+
+        dom.skillsRoot.addEventListener('click', (e) => {
+            const catBtn = e.target.closest('[data-skill-cat]');
+            if (catBtn) {
+                state.skillCategory = catBtn.dataset.skillCat;
+                dom.skillsRoot.querySelectorAll('[data-skill-cat]').forEach((b) => b.classList.toggle('is-active', b === catBtn));
+                renderSkillsCards();
+                return;
+            }
+            const fmtBtn = e.target.closest('[data-skill-fmt]');
+            if (fmtBtn) {
+                state.skillFormat = fmtBtn.dataset.skillFmt;
+                dom.skillsRoot.querySelectorAll('[data-skill-fmt]').forEach((b) => b.classList.toggle('is-active', b === fmtBtn));
+                renderSkillsCards();
+                return;
+            }
+            const reelTrigger = e.target.closest('[data-open-reel]');
+            if (reelTrigger) {
+                openVideoModal(reelTrigger.dataset.openReel);
+            }
+        });
+
+        // Translate vertical mouse wheel anywhere in #skills into horizontal scroll on desktop
+        window.addEventListener('wheel', (e) => {
+            if (state.currentRoute !== 'skills' || !isDesktopHorizontal()) return;
+            if (dom.videoModal && dom.videoModal.classList.contains('is-open')) return;
+            if (e.target.closest('.nav-chips') || e.target.closest('.skills-toolbar')) return;
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+            const card = e.target.closest('.skill-card');
+            if (card && card.scrollHeight > card.clientHeight + 4) {
+                const atTop = card.scrollTop <= 0 && e.deltaY < 0;
+                const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 4 && e.deltaY > 0;
+                if (!atTop && !atBottom) return;
+            }
+
+            const track = document.getElementById('skills-track');
+            if (!track) return;
+            e.preventDefault();
+            track.scrollLeft += e.deltaY * 1.25;
+        }, { passive: false });
+    }
+
     function setEngineBadge(mode) {
         if (!dom.engineBadge || !dom.engineLabel) return;
         dom.engineBadge.dataset.state = mode;
@@ -508,6 +902,8 @@
         state.currentRoute = normalizedKey;
         document.title = route.title;
         dom.body.classList.toggle('route-cv', normalizedKey === 'cv');
+        dom.body.classList.toggle('route-skills', normalizedKey === 'skills');
+        dom.body.classList.toggle('route-projects', normalizedKey === 'projects');
         updateActiveNav(normalizedKey);
 
         // Returning to Home: hide panels, wake canvas and restore logo
@@ -584,7 +980,7 @@
             state.currentRoute = 'home';
             document.title = ROUTES.home.title;
             updateActiveNav('home');
-            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv');
+            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv', 'route-skills', 'route-projects');
             showPanel(null);
             if (window.location.hash !== ROUTES.home.hash) {
                 window.history.pushState(null, '', ROUTES.home.hash);
@@ -648,6 +1044,11 @@
                 openLightbox(trigger.dataset.lightboxSrc, trigger.dataset.lightboxCaption);
                 return;
             }
+            const projVideoBtn = e.target.closest('[data-open-project-video]');
+            if (projVideoBtn) {
+                openProjectVideoModal(projVideoBtn.dataset.openProjectVideo, Number(projVideoBtn.dataset.videoIdx || 0));
+                return;
+            }
             const routeBtn = e.target.closest('[data-go-route]');
             if (routeBtn) {
                 navigateTo(routeBtn.dataset.goRoute, { animate: true, updateHash: true });
@@ -655,10 +1056,32 @@
             }
             if (dom.lightbox && dom.lightbox.classList.contains('is-open') && e.target === dom.lightbox) {
                 closeLightbox();
+                return;
+            }
+            if (dom.videoModal && dom.videoModal.classList.contains('is-open')) {
+                if (e.target === dom.videoModal || e.target.closest('#video-modal-close')) {
+                    closeVideoModal();
+                    return;
+                }
+                const chBtn = e.target.closest('.video-modal-chapter-btn');
+                if (chBtn) {
+                    const all = dom.videoBody.querySelectorAll('.video-modal-chapter-btn');
+                    all.forEach((b) => b.classList.toggle('is-active', b === chBtn));
+                    const idx = Number(chBtn.dataset.chapterIdx || 0);
+                    const pct = Math.min(95, Math.round(((idx + 1) / Math.max(1, all.length)) * 85));
+                    const fill = document.getElementById('video-sim-fill');
+                    const cap = document.getElementById('video-sim-caption');
+                    if (fill) fill.style.width = `${pct}%`;
+                    if (cap) cap.textContent = `${chBtn.dataset.chapterTime} · ${chBtn.dataset.chapterText}`;
+                }
             }
         });
 
         document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && dom.videoModal && dom.videoModal.classList.contains('is-open')) {
+                closeVideoModal();
+                return;
+            }
             if (e.key === 'Escape' && dom.lightbox && dom.lightbox.classList.contains('is-open')) {
                 closeLightbox();
                 return;
@@ -673,6 +1096,12 @@
             } else if (!isTyping && state.currentRoute === 'cv' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
                 e.preventDefault();
                 stepCvSlide(e.key === 'ArrowRight' ? 1 : -1);
+            } else if (!isTyping && state.currentRoute === 'skills' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                stepSkillsTrack(e.key === 'ArrowRight' ? 1 : -1);
+            } else if (!isTyping && state.currentRoute === 'projects' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                stepProjectsTrack(e.key === 'ArrowRight' ? 1 : -1);
             } else if (e.key === 'Escape' && !isTyping && state.currentRoute !== 'home') {
                 navigateTo('home', { animate: false, updateHash: true });
             }
@@ -688,12 +1117,19 @@
         dom.engineLabel = document.getElementById('engine-label');
         dom.viewsShell = document.getElementById('views-shell');
         dom.cvRoot = document.getElementById('cv-root');
+        dom.skillsRoot = document.getElementById('skills-root');
+        dom.projectsRoot = document.getElementById('projects-root');
         dom.contactRoot = document.getElementById('contact-root');
         dom.lightbox = document.getElementById('image-lightbox');
         dom.lightboxImg = document.getElementById('lightbox-img');
         dom.lightboxCaption = document.getElementById('lightbox-caption');
+        dom.videoModal = document.getElementById('video-modal');
+        dom.videoDialog = document.getElementById('video-modal-dialog');
+        dom.videoBody = document.getElementById('video-modal-body');
 
         renderCV();
+        renderSkills();
+        renderProjects();
         renderContact();
 
         if (window.AICanvas && typeof AICanvas.init === 'function') {

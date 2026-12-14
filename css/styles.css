@@ -521,19 +521,25 @@ body.is-transitioning .views-shell {
     right: -14px;
 }
 
-/* Desktop: make CV view full width and lock vertical outer scroll */
+/* Desktop: make CV, Skills & Projects views full width and lock vertical outer scroll */
 @media (min-width: 901px) {
-    body.route-cv .views-shell {
+    body.route-cv .views-shell,
+    body.route-skills .views-shell,
+    body.route-projects .views-shell {
         overflow: hidden;
         padding: 4.25rem 1.5rem calc(var(--dock-height) + 1.25rem);
     }
 
-    #view-cv.view-panel {
+    #view-cv.view-panel,
+    #view-skills.view-panel,
+    #view-projects.view-panel {
         max-width: min(1280px, 94vw);
         height: 100%;
     }
 
-    #view-cv #cv-root {
+    #view-cv #cv-root,
+    #view-skills #skills-root,
+    #view-projects #projects-root {
         height: 100%;
     }
 }
@@ -1049,8 +1055,638 @@ body.is-transitioning .views-shell {
     text-align: center;
 }
 
+/* ===== SKILLS VIEW (VERTICAL 9:16 & HORIZONTAL 16:9 REELS) ===== */
+.skills-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+}
+
+.skills-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1rem;
+    padding: 0.65rem 0.9rem;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    backdrop-filter: blur(14px);
+    flex-shrink: 0;
+}
+
+.skills-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.skills-filters::-webkit-scrollbar {
+    display: none;
+}
+
+.skills-format-filters {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    flex-shrink: 0;
+}
+
+.skill-filter-btn {
+    appearance: none;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    padding: 0.38rem 0.72rem;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-filter-btn:hover {
+    color: var(--text);
+    background: rgba(242, 242, 240, 0.05);
+}
+
+.skill-filter-btn.is-active {
+    color: var(--text);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+.skills-track-wrap {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+}
+
+.skills-track {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    gap: 1.25rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 2.5rem 0.75rem;
+    width: 100%;
+    align-items: stretch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-accent) transparent;
+}
+
+/* Base skill card */
+.skill-card {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-accent) transparent;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.skill-card:hover {
+    border-color: var(--border-accent);
+}
+
+/* Vertical 9:16 card: phone-style frame on left + details on right */
+.skill-card--vertical {
+    width: min(640px, 72vw);
+}
+
+.skill-card--vertical .skill-card-layout {
+    display: grid;
+    grid-template-columns: 205px 1fr;
+    gap: 1.35rem;
+    align-items: start;
+    height: 100%;
+}
+
+/* Horizontal 16:9 card: wide video frame on top + details below */
+.skill-card--horizontal {
+    width: min(620px, 72vw);
+}
+
+.skill-card--horizontal .skill-card-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Video preview frame */
+.skill-video-frame {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #08080a;
+    cursor: pointer;
+}
+
+.skill-card--vertical .skill-video-frame {
+    aspect-ratio: 9 / 16;
+    max-height: 365px;
+    margin: 0 auto;
+}
+
+.skill-card--horizontal .skill-video-frame {
+    aspect-ratio: 16 / 9;
+    max-height: 235px;
+}
+
+.skill-video-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.72) saturate(0.95);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.skill-video-frame:hover img {
+    transform: scale(1.04);
+    filter: brightness(0.86) saturate(1.05);
+}
+
+.skill-frame-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.55) 0%, rgba(10, 10, 12, 0.1) 45%, rgba(10, 10, 12, 0.78) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.7rem;
+}
+
+.skill-frame-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.4rem;
+}
+
+.skill-badge {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(15, 15, 15, 0.82);
+    border: 1px solid var(--border-accent);
+    color: var(--accent);
+}
+
+.skill-duration {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    padding: 0.18rem 0.48rem;
+    border-radius: 6px;
+    background: rgba(15, 15, 15, 0.82);
+    color: var(--text);
+}
+
+.skill-play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    border: 2px solid var(--accent);
+    background: rgba(15, 15, 15, 0.78);
+    color: var(--text);
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding-left: 3px;
+    box-shadow: 0 0 24px rgba(242, 92, 31, 0.38);
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.skill-video-frame:hover .skill-play-btn {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--accent);
+    color: #0F0F0F;
+}
+
+.skill-frame-status {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: rgba(242, 242, 240, 0.75);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.skill-frame-status::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.skill-meta-cat {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.35rem;
+}
+
+.skill-title {
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+    margin-bottom: 0.55rem;
+}
+
+.skill-hook {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    line-height: 1.52;
+    margin-bottom: 0.85rem;
+}
+
+.skill-chapters {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    margin-bottom: 0.9rem;
+}
+
+.skill-chapters li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.skill-time {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--accent);
+    flex-shrink: 0;
+}
+
+/* Video Modal Player */
+.video-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(8, 8, 10, 0.92);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.video-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.video-modal-dialog {
+    position: relative;
+    width: min(880px, 94vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #121216;
+    border: 1px solid var(--border-accent);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+}
+
+.video-modal-dialog.is-vertical {
+    width: min(760px, 94vw);
+}
+
+.video-modal-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: rgba(15, 15, 15, 0.85);
+    color: var(--text);
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.video-modal-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.video-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+}
+
+.video-modal-dialog.is-vertical .video-modal-body {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.video-stage {
+    position: relative;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #060608;
+    border: 1px solid var(--border);
+}
+
+.video-stage.is-horizontal {
+    aspect-ratio: 16 / 9;
+}
+
+.video-stage.is-vertical {
+    aspect-ratio: 9 / 16;
+    max-height: 480px;
+}
+
+.video-stage iframe,
+.video-stage video {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    object-fit: cover;
+}
+
+.video-placeholder-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.15rem;
+    background-size: cover;
+    background-position: center;
+}
+
+.video-placeholder-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 10, 14, 0.45) 0%, rgba(10, 10, 14, 0.88) 100%);
+}
+
+.video-placeholder-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.video-sim-bar {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(242, 242, 240, 0.18);
+    overflow: hidden;
+}
+
+.video-sim-fill {
+    width: 32%;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 999px;
+    transition: width 0.35s ease;
+}
+
+.video-sim-caption {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: rgba(242, 242, 240, 0.78);
+}
+
+.video-modal-chapters {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    margin-top: 0.75rem;
+}
+
+.video-modal-chapter-btn {
+    width: 100%;
+    text-align: left;
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(24, 24, 28, 0.75);
+    color: var(--text-muted);
+    font-size: 0.83rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.video-modal-chapter-btn:hover,
+.video-modal-chapter-btn.is-active {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+/* ===== PROJECTS VIEW (HORIZONTAL DESKTOP / VERTICAL MOBILE) ===== */
+.project-card {
+    flex: 0 0 min(440px, 78vw);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-accent) transparent;
+    transition: border-color 0.2s ease;
+}
+
+.project-card:hover {
+    border-color: var(--border-accent);
+}
+
+.project-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    margin-bottom: 0.45rem;
+}
+
+.project-status {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid rgba(242, 92, 31, 0.35);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.project-cat {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.project-name {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin-bottom: 0.55rem;
+}
+
+.project-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #08080a;
+    margin-bottom: 0.85rem;
+    cursor: zoom-in;
+}
+
+.project-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.project-media:hover img {
+    transform: scale(1.03);
+}
+
+.project-summary {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    line-height: 1.58;
+    margin-bottom: 0.9rem;
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
+}
+
+.project-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.48rem 0.9rem;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    color: var(--text);
+    background: rgba(242, 242, 240, 0.04);
+    transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.project-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.project-btn--primary {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #0F0F0F;
+    font-weight: 600;
+}
+
+.project-btn--primary:hover {
+    color: #0F0F0F;
+    box-shadow: 0 6px 20px rgba(242, 92, 31, 0.35);
+}
+
 /* ===== RESPONSIVE (VERTICAL ON MOBILE <= 900px) ===== */
 @media (max-width: 900px) {
+    .project-card {
+        flex: none;
+        width: 100%;
+        overflow-y: visible;
+    }
+    .skills-track {
+        flex-direction: column;
+        overflow-x: visible;
+        overflow-y: visible;
+        padding: 0;
+    }
+
+    .skill-card--vertical,
+    .skill-card--horizontal {
+        width: 100%;
+        overflow-y: visible;
+    }
+
+    .skill-card--vertical .skill-card-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .skill-card--vertical .skill-video-frame {
+        max-width: 240px;
+    }
+
+    .skills-toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+    }
+
+    .video-modal-dialog.is-vertical .video-modal-body {
+        grid-template-columns: 1fr;
+    }
+
+    .video-stage.is-vertical {
+        max-width: 260px;
+        margin: 0 auto;
+    }
     .cv-track {
         flex-direction: column;
         overflow-x: visible;
