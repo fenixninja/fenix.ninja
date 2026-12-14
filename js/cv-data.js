@@ -129,12 +129,8 @@ window.FENIX_CV = {
                 'API propia, Webhooks y Embed con MVP validado (TRL 5, 12 empresas beta testers), origen técnico de la arquitectura WhatsApp de Camarai y WhatAuth'
             ],
             tags: ['CEO & CTO', 'Mensajería Omnicanal', 'WhatsApp API', 'Perfil Único', 'IT + OT', 'SaaS'],
-            image: null,
-            imageAlt: '',
-            sideCarousel: [
-                { src: 'src/cv/happyfan-unicorn.png', alt: 'Happy Fan — Identidad Unicornio' },
-                { src: 'src/cv/happyfan-logo.png', alt: 'Happy Fan — Plataforma de mensajería omnicanal' }
-            ]
+            image: 'src/cv/happyfan-unicorn-azul.png',
+            imageAlt: 'Happy Fan — Plataforma de mensajería omnicanal'
         },
         {
             company: 'Manusa',
