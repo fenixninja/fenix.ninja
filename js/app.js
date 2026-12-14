@@ -284,6 +284,7 @@
     }
 
     const EVO_LEVELS = [
+        { level: 6, label: 'FENIX NINJA', sub: 'Final Form · Magia Unicornio + Ingeniería' },
         { level: 5, label: 'AI ARCHITECT', sub: '2026 · Orquestación Multiagente' },
         { level: 4, label: 'AGENTS & MCP', sub: '2024–26 · Agentes, LoRA & EU AI Act' },
         { level: 3, label: 'IOT & CLOUD', sub: '2019–25 · Smart Metering, Azure & SCADA' },
@@ -316,6 +317,16 @@
                                 <stop offset="55%" stop-color="#1e222b"/>
                                 <stop offset="100%" stop-color="#0f1116"/>
                             </linearGradient>
+                            <linearGradient id="evo-ninja-armor" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2b2f3a"/>
+                                <stop offset="48%" stop-color="#14161c"/>
+                                <stop offset="100%" stop-color="#08090c"/>
+                            </linearGradient>
+                            <linearGradient id="evo-katana-blade" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff4d6"/>
+                                <stop offset="45%" stop-color="#ff8d47"/>
+                                <stop offset="100%" stop-color="#F25C1F"/>
+                            </linearGradient>
                             <linearGradient id="evo-orange-3d" x1="0%" y1="0%" x2="0%" y2="100%">
                                 <stop offset="0%" stop-color="#ff995e"/>
                                 <stop offset="50%" stop-color="#F25C1F"/>
@@ -339,8 +350,20 @@
                             </radialGradient>
                         </defs>
 
-                        <!-- 3D Ground shadow (Level 5) -->
+                        <!-- 3D Ground shadow (Level 5+) -->
                         <ellipse class="evo-l5" cx="130" cy="376" rx="78" ry="10" fill="url(#evo-floor-shadow)"/>
+
+                        <!-- Level 6: Twin Cyber-Katanas crossed behind the back -->
+                        <g class="evo-l6">
+                            <!-- Left-to-right katana -->
+                            <line x1="48" y1="84" x2="212" y2="278" stroke="url(#evo-katana-blade)" stroke-width="5" stroke-linecap="round"/>
+                            <rect x="34" y="64" width="10" height="28" rx="3" transform="rotate(-40 39 78)" fill="#181a20" stroke="#F25C1F" stroke-width="1.8"/>
+                            <rect x="44" y="80" width="16" height="4" rx="1.5" transform="rotate(-40 52 82)" fill="#F25C1F"/>
+                            <!-- Right-to-left katana -->
+                            <line x1="212" y1="84" x2="48" y2="278" stroke="url(#evo-katana-blade)" stroke-width="5" stroke-linecap="round"/>
+                            <rect x="216" y="64" width="10" height="28" rx="3" transform="rotate(40 221 78)" fill="#181a20" stroke="#F25C1F" stroke-width="1.8"/>
+                            <rect x="200" y="80" width="16" height="4" rx="1.5" transform="rotate(40 208 82)" fill="#F25C1F"/>
+                        </g>
 
                         <!-- Level 5: Fenix dorsal energy wings / thrusters behind torso -->
                         <g class="evo-l5">
@@ -388,6 +411,23 @@
                         <g class="evo-l5">
                             <circle cx="104" cy="100" r="2.8" fill="#ffffff" opacity="0.95"/>
                             <circle cx="150" cy="100" r="2.8" fill="#ffffff" opacity="0.95"/>
+                        </g>
+
+                        <!-- Level 6: Ninja headband (Hachimaki) with flowing ribbons, glowing eyes & face mask -->
+                        <g class="evo-l6">
+                            <!-- Flowing ninja ribbons -->
+                            <path d="M75 88 Q42 82 22 104 Q44 96 72 98 Z" fill="url(#evo-orange-3d)"/>
+                            <path d="M75 94 Q46 98 30 122 Q50 110 74 102 Z" fill="#F25C1F" opacity="0.85"/>
+                            <!-- Headband & forehead metal plate -->
+                            <rect x="74" y="82" width="112" height="12" rx="4" fill="url(#evo-orange-3d)"/>
+                            <rect x="112" y="80" width="36" height="16" rx="4" fill="#181a22" stroke="#F25C1F" stroke-width="1.8"/>
+                            <path d="M130 82 L133 88 L130 94 L127 88 Z" fill="#fff4cc"/>
+                            <!-- Ninja lower face mask -->
+                            <path d="M76 114 H184 V130 Q184 144 170 144 H90 Q76 144 76 130 Z" fill="#101218" stroke="#F25C1F" stroke-width="1.8"/>
+                            <path d="M98 126 H162 M106 134 H154" stroke="rgba(242,92,31,0.55)" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Fierce glowing ninja eyes -->
+                            <path d="M94 102 L118 106 L114 111 L96 108 Z" fill="url(#evo-core-3d)"/>
+                            <path d="M166 102 L142 106 L146 111 L164 108 Z" fill="url(#evo-core-3d)"/>
                         </g>
 
                         <!-- Neck + hydraulic pistons (Level 1) -->
@@ -467,7 +507,7 @@
 
                 <div id="cv-evo-slider" class="cv-evo-slider">
                     <div id="cv-evo-rail" class="cv-evo-rail"></div>
-                    <div id="cv-evo-thumb" class="cv-evo-thumb" role="slider" aria-label="Nivel de evolución" aria-valuemin="0" aria-valuemax="5" aria-valuenow="4" tabindex="0">
+                    <div id="cv-evo-thumb" class="cv-evo-thumb" role="slider" aria-label="Nivel de evolución" aria-valuemin="0" aria-valuemax="6" aria-valuenow="5" tabindex="0">
                         <span></span><span></span><span></span>
                     </div>
                     ${stepsHtml}
@@ -483,20 +523,21 @@
         const caption = document.getElementById('cv-evo-caption');
         if (!widget || !slider || !thumb) return;
 
+        const MAX_EVO_LEVEL = 6;
         const buttons = Array.from(slider.querySelectorAll('.cv-evo-step'));
-        let currentLevel = 4;
+        let currentLevel = 5;
         let direction = 1;
         let pausedByUser = false;
         let dragging = false;
 
         function setLevel(lvl) {
-            const clamped = Math.max(0, Math.min(5, Math.round(lvl)));
+            const clamped = Math.max(0, Math.min(MAX_EVO_LEVEL, Math.round(lvl)));
             currentLevel = clamped;
             widget.dataset.level = String(clamped);
             thumb.setAttribute('aria-valuenow', String(clamped));
 
-            // Top position: level 5 = top (~8%), level 0 = bottom (~92%)
-            const pct = 8 + ((5 - clamped) / 5) * 84;
+            // Top position: level 6 = top (~7%), level 0 = bottom (~93%)
+            const pct = 7 + ((MAX_EVO_LEVEL - clamped) / MAX_EVO_LEVEL) * 86;
             thumb.style.top = `${pct}%`;
 
             buttons.forEach((btn) => {
@@ -512,7 +553,7 @@
         function levelFromClientY(clientY) {
             const rect = slider.getBoundingClientRect();
             const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / Math.max(1, rect.height)));
-            return Math.round((1 - ratio) * 5);
+            return Math.round((1 - ratio) * MAX_EVO_LEVEL);
         }
 
         slider.addEventListener('click', (e) => {
@@ -548,7 +589,7 @@
 
         setInterval(() => {
             if (pausedByUser || dragging || state.currentRoute !== 'cv' || document.hidden) return;
-            if (currentLevel >= 5) direction = -1;
+            if (currentLevel >= MAX_EVO_LEVEL) direction = -1;
             else if (currentLevel <= 0) direction = 1;
             setLevel(currentLevel + direction);
         }, 1600);

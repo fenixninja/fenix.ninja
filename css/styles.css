@@ -642,15 +642,19 @@ body.is-transitioning .views-shell {
     transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
 }
 
-/* Progressive upward growth from level 0 (compact on wheels) to level 5 (full slider-height 3D Mecha) */
-.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.46); }
-.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.58); }
-.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.70); }
-.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.82); }
-.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.94); }
+/* Progressive upward growth from level 0 (compact on wheels) to level 6 (tallest FENIX NINJA) */
+.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.42); }
+.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.52); }
+.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.62); }
+.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.73); }
+.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.84); }
 .cv-evo-widget[data-level="5"] .cv-evo-svg {
-    transform: scale(1.04);
-    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
+    transform: scale(0.96);
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+}
+.cv-evo-widget[data-level="6"] .cv-evo-svg {
+    transform: scale(1.10);
+    filter: drop-shadow(0 18px 28px rgba(242, 92, 31, 0.28));
 }
 
 .cv-evo-svg .evo-signal {
@@ -708,7 +712,8 @@ body.is-transitioning .views-shell {
 .cv-evo-svg .evo-l2,
 .cv-evo-svg .evo-l3,
 .cv-evo-svg .evo-l4,
-.cv-evo-svg .evo-l5 {
+.cv-evo-svg .evo-l5,
+.cv-evo-svg .evo-l6 {
     opacity: 0;
     transform: scale(0.86);
 }
@@ -728,7 +733,8 @@ body.is-transitioning .views-shell {
 .cv-evo-widget[data-level="2"] .evo-l1,
 .cv-evo-widget[data-level="3"] .evo-l1,
 .cv-evo-widget[data-level="4"] .evo-l1,
-.cv-evo-widget[data-level="5"] .evo-l1 {
+.cv-evo-widget[data-level="5"] .evo-l1,
+.cv-evo-widget[data-level="6"] .evo-l1 {
     opacity: 1;
     transform: scale(1);
 }
@@ -741,7 +747,8 @@ body.is-transitioning .views-shell {
 .cv-evo-widget[data-level="2"] .evo-l2,
 .cv-evo-widget[data-level="3"] .evo-l2,
 .cv-evo-widget[data-level="4"] .evo-l2,
-.cv-evo-widget[data-level="5"] .evo-l2 {
+.cv-evo-widget[data-level="5"] .evo-l2,
+.cv-evo-widget[data-level="6"] .evo-l2 {
     opacity: 1;
     transform: scale(1);
 }
@@ -753,14 +760,16 @@ body.is-transitioning .views-shell {
 }
 .cv-evo-widget[data-level="3"] .evo-l3,
 .cv-evo-widget[data-level="4"] .evo-l3,
-.cv-evo-widget[data-level="5"] .evo-l3 {
+.cv-evo-widget[data-level="5"] .evo-l3,
+.cv-evo-widget[data-level="6"] .evo-l3 {
     opacity: 1;
     transform: scale(1);
 }
 
 /* Level 4: AGENTS & MCP (Flat color fills + armored pauldrons + lit eyes & orange core) */
 .cv-evo-widget[data-level="4"] .evo-l4,
-.cv-evo-widget[data-level="5"] .evo-l4 {
+.cv-evo-widget[data-level="5"] .evo-l4,
+.cv-evo-widget[data-level="6"] .evo-l4 {
     opacity: 1;
     transform: scale(1);
 }
@@ -803,7 +812,36 @@ body.is-transitioning .views-shell {
     fill: url(#evo-core-3d);
     filter: drop-shadow(0 0 12px rgba(242, 92, 31, 0.95));
 }
-.cv-evo-widget[data-level="5"] .evo-l5 {
+.cv-evo-widget[data-level="5"] .evo-l5,
+.cv-evo-widget[data-level="6"] .evo-l5 {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Level 6: FENIX NINJA (Obsidian stealth armor + twin cyber-katanas + headband & glowing eyes) */
+.cv-evo-widget[data-level="6"] .evo-stroke {
+    stroke-width: 2.3;
+    stroke: #F25C1F;
+}
+.cv-evo-widget[data-level="6"] .evo-signal {
+    stroke: rgba(242, 92, 31, 0.85);
+    stroke-width: 2.8;
+}
+.cv-evo-widget[data-level="6"] .evo-fill-panel {
+    fill: url(#evo-ninja-armor);
+}
+.cv-evo-widget[data-level="6"] .evo-fill-accent {
+    fill: url(#evo-orange-3d);
+}
+.cv-evo-widget[data-level="6"] .evo-eye-fill {
+    fill: #08090c;
+    stroke: transparent;
+}
+.cv-evo-widget[data-level="6"] .evo-core-fill {
+    fill: url(#evo-core-3d);
+    filter: drop-shadow(0 0 16px rgba(242, 92, 31, 1));
+}
+.cv-evo-widget[data-level="6"] .evo-l6 {
     opacity: 1;
     transform: scale(1);
 }
