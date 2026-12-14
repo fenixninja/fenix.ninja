@@ -7,7 +7,7 @@
         home: {
             hash: '#home',
             label: 'FNX',
-            title: 'Fenix Ninja',
+            title: 'Fénix Ríos Benítez — AI Architect | fenix.ninja',
             panelId: null
         },
         cv: {
@@ -533,10 +533,10 @@
             stageHtml = `
                 <div class="video-placeholder-stage" style="background-image:url('${escapeHtml(reel.poster || '')}')">
                     <div class="video-placeholder-content">
-                        <span class="skill-badge" style="align-self:flex-start;">${isVertical ? '9:16 · REEL PREVIEW' : '16:9 · DEEP DIVE PREVIEW'}</span>
+                        <span class="skill-badge" style="align-self:flex-start;">${isVertical ? '9:16 · REEL' : '16:9 · DEEP DIVE'}</span>
                         <div class="video-sim-bar"><div id="video-sim-fill" class="video-sim-fill"></div></div>
                         <p id="video-sim-caption" class="video-sim-caption">00:00 · ${escapeHtml(firstChapter)}</p>
-                        <p class="video-sim-caption" style="opacity:0.55;">Slot listo · pega tu videoUrl en js/skills-data.js</p>
+                        <p class="video-sim-caption" style="opacity:0.6;">Vídeo en edición · Explora los capítulos técnicos de esta píldora</p>
                     </div>
                 </div>
             `;
@@ -596,7 +596,7 @@
             .map((reel) => {
                 const isVertical = reel.format === 'vertical';
                 const formatBadge = isVertical ? '9:16 · Reel' : '16:9 · Deep Dive';
-                const statusText = reel.videoUrl ? 'Listo para reproducir' : 'Preview interactivo · listo para vídeo';
+                const statusText = reel.videoUrl ? 'Ver píldora' : 'Próximamente · Ver capítulos';
                 const chaptersHtml = (reel.chapters || [])
                     .map((ch) => `<li><span class="skill-time">${escapeHtml(ch.time)}</span><span>${escapeHtml(ch.text)}</span></li>`)
                     .join('');

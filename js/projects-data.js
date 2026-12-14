@@ -98,9 +98,9 @@ window.FENIX_PROJECTS = {
             dateLabel: '2026',
             category: 'apps',
             categoryLabel: 'Web Apps & Tools',
-            status: 'Live',
-            summary: 'Editor gráfico y fotográfico profesional de nivel escritorio ejecutado directamente en el navegador web con tecnologías web nativas.',
-            tags: ['Canvas', 'Web App', 'Image Editor', 'Zero-Install'],
+            status: 'Live · Zero-Backend',
+            summary: 'Ingeniería de rendimiento extremo en cliente: editor gráfico y fotográfico con motor de capas, histograma en tiempo real, ajustes y flujo de trabajo tipo escritorio corriendo 100% en el navegador con cero instalación, cero backend y latencia local.',
+            tags: ['Canvas Engine', 'Zero-Backend', 'Real-Time Histogram', 'Layers', 'Web App'],
             image: 'src/projects/moviola-editor.jpg',
             liveUrl: 'https://moviola.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/moviola.fenix.ninja'
