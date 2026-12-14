@@ -628,29 +628,29 @@ body.is-transitioning .views-shell {
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.75rem;
+    gap: 0.65rem;
     height: 100%;
-    padding-top: 1.25rem;
+    padding-top: 0.5rem;
 }
 
 .cv-evo-svg {
-    width: min(260px, 100%);
-    height: auto;
-    max-height: clamp(270px, 46vh, 410px);
+    height: clamp(320px, 50vh, 440px);
+    width: auto;
+    max-width: 100%;
     overflow: visible;
     transform-origin: center bottom;
     transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
 }
 
-/* Progressive upward growth from level 0 (compact on wheels) to level 5 (tall 3D AI Architect) */
-.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.5); }
-.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.62); }
-.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.74); }
-.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.86); }
-.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.98); }
+/* Progressive upward growth from level 0 (compact on wheels) to level 5 (full slider-height 3D Mecha) */
+.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.46); }
+.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.58); }
+.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.70); }
+.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.82); }
+.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.94); }
 .cv-evo-widget[data-level="5"] .cv-evo-svg {
-    transform: scale(1.12);
-    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+    transform: scale(1.04);
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.6));
 }
 
 .cv-evo-svg .evo-signal {
@@ -707,6 +707,7 @@ body.is-transitioning .views-shell {
 .cv-evo-svg .evo-l1,
 .cv-evo-svg .evo-l2,
 .cv-evo-svg .evo-l3,
+.cv-evo-svg .evo-l4,
 .cv-evo-svg .evo-l5 {
     opacity: 0;
     transform: scale(0.86);
@@ -757,7 +758,12 @@ body.is-transitioning .views-shell {
     transform: scale(1);
 }
 
-/* Level 4: AGENTS & MCP (Flat color fills + lit eyes & orange core) */
+/* Level 4: AGENTS & MCP (Flat color fills + armored pauldrons + lit eyes & orange core) */
+.cv-evo-widget[data-level="4"] .evo-l4,
+.cv-evo-widget[data-level="5"] .evo-l4 {
+    opacity: 1;
+    transform: scale(1);
+}
 .cv-evo-widget[data-level="4"] .evo-stroke {
     stroke-width: 4;
     stroke: #F2F2F0;

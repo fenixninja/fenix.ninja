@@ -304,123 +304,162 @@
         return `
             <div id="cv-evo-widget" class="cv-evo-widget" data-level="4" aria-label="Evolución técnica interactiva de Fénix Ríos">
                 <div class="cv-evo-stage">
-                    <svg class="cv-evo-svg" viewBox="0 0 220 268" role="img" aria-label="Robot evolutivo Fenix Ninja">
+                    <svg class="cv-evo-svg" viewBox="0 0 260 390" role="img" aria-label="Robot evolutivo Fenix Ninja">
                         <defs>
                             <linearGradient id="evo-metal-3d" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stop-color="#ffffff"/>
-                                <stop offset="48%" stop-color="#d7dbe3"/>
-                                <stop offset="100%" stop-color="#8790a1"/>
+                                <stop offset="46%" stop-color="#cfd5e0"/>
+                                <stop offset="100%" stop-color="#6e7789"/>
+                            </linearGradient>
+                            <linearGradient id="evo-armor-dark" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#3a404f"/>
+                                <stop offset="55%" stop-color="#1e222b"/>
+                                <stop offset="100%" stop-color="#0f1116"/>
                             </linearGradient>
                             <linearGradient id="evo-orange-3d" x1="0%" y1="0%" x2="0%" y2="100%">
-                                <stop offset="0%" stop-color="#ff9457"/>
-                                <stop offset="52%" stop-color="#F25C1F"/>
-                                <stop offset="100%" stop-color="#9e2d06"/>
+                                <stop offset="0%" stop-color="#ff995e"/>
+                                <stop offset="50%" stop-color="#F25C1F"/>
+                                <stop offset="100%" stop-color="#962904"/>
                             </linearGradient>
                             <radialGradient id="evo-core-3d" cx="38%" cy="34%" r="65%">
-                                <stop offset="0%" stop-color="#fff4cc"/>
-                                <stop offset="35%" stop-color="#ff9a3c"/>
-                                <stop offset="75%" stop-color="#F25C1F"/>
-                                <stop offset="100%" stop-color="#7c1e00"/>
+                                <stop offset="0%" stop-color="#fff6d6"/>
+                                <stop offset="32%" stop-color="#ff9a3c"/>
+                                <stop offset="72%" stop-color="#F25C1F"/>
+                                <stop offset="100%" stop-color="#7a1c00"/>
                             </radialGradient>
                             <radialGradient id="evo-eye-3d" cx="35%" cy="30%" r="70%">
-                                <stop offset="0%" stop-color="#3a4252"/>
+                                <stop offset="0%" stop-color="#3e485c"/>
                                 <stop offset="55%" stop-color="#111318"/>
                                 <stop offset="100%" stop-color="#050608"/>
                             </radialGradient>
                             <radialGradient id="evo-floor-shadow" cx="50%" cy="50%" r="50%">
-                                <stop offset="0%" stop-color="rgba(242, 92, 31, 0.34)"/>
-                                <stop offset="55%" stop-color="rgba(0, 0, 0, 0.45)"/>
+                                <stop offset="0%" stop-color="rgba(242, 92, 31, 0.38)"/>
+                                <stop offset="58%" stop-color="rgba(0, 0, 0, 0.5)"/>
                                 <stop offset="100%" stop-color="rgba(0, 0, 0, 0)"/>
                             </radialGradient>
                         </defs>
 
                         <!-- 3D Ground shadow (Level 5) -->
-                        <ellipse class="evo-l5" cx="110" cy="254" rx="56" ry="8" fill="url(#evo-floor-shadow)"/>
+                        <ellipse class="evo-l5" cx="130" cy="376" rx="78" ry="10" fill="url(#evo-floor-shadow)"/>
 
-                        <!-- Level 5 aura / unicorn spark -->
+                        <!-- Level 5: Fenix dorsal energy wings / thrusters behind torso -->
                         <g class="evo-l5">
-                            <path d="M110 8 L114 21 L127 25 L114 29 L110 42 L106 29 L93 25 L106 21 Z" fill="url(#evo-core-3d)"/>
+                            <path d="M84 152 L22 106 L34 146 L14 166 L68 188 Z" fill="url(#evo-armor-dark)" stroke="#F25C1F" stroke-width="2"/>
+                            <path d="M74 158 L32 126 L42 154 L70 174 Z" fill="url(#evo-orange-3d)" opacity="0.88"/>
+                            <path d="M176 152 L238 106 L226 146 L246 166 L192 188 Z" fill="url(#evo-armor-dark)" stroke="#F25C1F" stroke-width="2"/>
+                            <path d="M186 158 L228 126 L218 154 L190 174 Z" fill="url(#evo-orange-3d)" opacity="0.88"/>
                         </g>
 
-                        <!-- Level 3 signal waves (IoT / Cloud) -->
+                        <!-- Level 5: Multi-agent orbital halo & unicorn spark -->
+                        <g class="evo-l5">
+                            <ellipse cx="130" cy="34" rx="58" ry="13" fill="none" stroke="rgba(242, 92, 31, 0.5)" stroke-width="1.8" stroke-dasharray="5 5"/>
+                            <circle cx="74" cy="37" r="4.5" fill="url(#evo-core-3d)"/>
+                            <circle cx="186" cy="37" r="4.5" fill="url(#evo-core-3d)"/>
+                            <circle cx="130" cy="47" r="3.5" fill="#ffffff"/>
+                            <path d="M130 6 L135 20 L149 25 L135 30 L130 44 L125 30 L111 25 L125 20 Z" fill="url(#evo-core-3d)"/>
+                        </g>
+
+                        <!-- Level 3: Signal waves (IoT / Cloud) -->
                         <g class="evo-l3">
-                            <path class="evo-stroke evo-signal" d="M62 32 A64 64 0 0 1 158 32" opacity="0.45"/>
-                            <path class="evo-stroke evo-signal" d="M76 42 A46 46 0 0 1 144 42" opacity="0.72"/>
+                            <path class="evo-stroke evo-signal" d="M76 54 A72 72 0 0 1 184 54" opacity="0.45"/>
+                            <path class="evo-stroke evo-signal" d="M92 64 A52 52 0 0 1 168 64" opacity="0.72"/>
                         </g>
 
-                        <!-- Level 2 Cyborg side sensors / ears -->
+                        <!-- Level 2: Cyborg side sensors + cranial antenna -->
                         <g class="evo-l2">
-                            <rect class="evo-fill-panel evo-stroke" x="45" y="68" width="12" height="34" rx="5"/>
-                            <rect class="evo-fill-panel evo-stroke" x="163" y="68" width="12" height="34" rx="5"/>
+                            <path class="evo-stroke evo-signal" d="M168 82 C194 74 198 54 186 44"/>
+                            <circle class="evo-core-fill evo-stroke" cx="186" cy="44" r="5"/>
+                            <rect class="evo-fill-panel evo-stroke" x="62" y="92" width="13" height="38" rx="5"/>
+                            <rect class="evo-fill-panel evo-stroke" x="185" y="92" width="13" height="38" rx="5"/>
                         </g>
 
                         <!-- Head (Level 0 base) -->
-                        <rect class="evo-fill-panel evo-stroke" x="57" y="54" width="106" height="62" rx="14"/>
-                        <rect class="evo-fill-accent" x="61" y="96" width="98" height="16" rx="4"/>
-                        <line class="evo-stroke" x1="72" y1="98" x2="148" y2="98"/>
-                        <!-- 3D head specular highlight (Level 5) -->
-                        <path class="evo-l5 evo-highlight" d="M70 61 H150" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round"/>
+                        <rect class="evo-fill-panel evo-stroke" x="75" y="76" width="110" height="68" rx="16"/>
+                        <rect class="evo-fill-accent" x="80" y="122" width="100" height="17" rx="5"/>
+                        <line class="evo-stroke" x1="92" y1="124" x2="168" y2="124"/>
+                        <!-- 3D helmet crest & specular highlight (Level 5) -->
+                        <path class="evo-l5" d="M112 76 L118 66 H142 L148 76 Z" fill="url(#evo-orange-3d)" stroke="#F25C1F" stroke-width="1.5"/>
+                        <path class="evo-l5" d="M90 84 H170" stroke="rgba(255,255,255,0.75)" stroke-width="3" stroke-linecap="round"/>
 
                         <!-- Eyes (Level 0 base) -->
-                        <circle class="evo-eye-fill evo-stroke" cx="88" cy="79" r="9"/>
-                        <circle class="evo-eye-fill evo-stroke" cx="132" cy="79" r="9"/>
+                        <circle class="evo-eye-fill evo-stroke" cx="107" cy="103" r="10"/>
+                        <circle class="evo-eye-fill evo-stroke" cx="153" cy="103" r="10"/>
                         <!-- 3D optical lens glints (Level 5) -->
                         <g class="evo-l5">
-                            <circle cx="85" cy="76" r="2.6" fill="#ffffff" opacity="0.9"/>
-                            <circle cx="129" cy="76" r="2.6" fill="#ffffff" opacity="0.9"/>
+                            <circle cx="104" cy="100" r="2.8" fill="#ffffff" opacity="0.95"/>
+                            <circle cx="150" cy="100" r="2.8" fill="#ffffff" opacity="0.95"/>
                         </g>
 
-                        <!-- Neck (Level 1) -->
+                        <!-- Neck + hydraulic pistons (Level 1) -->
                         <g class="evo-l1">
-                            <rect class="evo-fill-panel evo-stroke" x="96" y="116" width="28" height="12" rx="3"/>
+                            <rect class="evo-fill-panel evo-stroke" x="114" y="144" width="32" height="16" rx="4"/>
+                            <line class="evo-l4 evo-stroke" x1="106" y1="146" x2="102" y2="160" opacity="0.8"/>
+                            <line class="evo-l4 evo-stroke" x1="154" y1="146" x2="158" y2="160" opacity="0.8"/>
                         </g>
 
-                        <!-- Torso (Level 0 base) -->
-                        <rect class="evo-fill-panel evo-stroke" x="62" y="128" width="96" height="66" rx="12"/>
-                        <rect class="evo-fill-accent" x="66" y="132" width="88" height="22" rx="6"/>
-                        <rect class="evo-fill-accent" x="66" y="176" width="88" height="14" rx="4"/>
-                        <!-- 3D torso bevel highlight (Level 5) -->
-                        <path class="evo-l5 evo-highlight" d="M74 134 H146" stroke="rgba(255,255,255,0.55)" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Torso (Level 0 base — heroic V-taper silhouette) -->
+                        <path class="evo-fill-panel evo-stroke" d="M76 160 H184 L176 246 Q174 256 164 256 H96 Q86 256 84 246 Z"/>
+                        <path class="evo-fill-accent" d="M82 165 H178 L174 194 H86 Z"/>
+                        <rect class="evo-fill-accent" x="92" y="232" width="76" height="18" rx="5"/>
+                        <!-- 3D armored chest plates & specular bevel (Level 5) -->
+                        <g class="evo-l5">
+                            <path d="M84 166 H176" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M90 218 L106 230 H154 L170 218" fill="none" stroke="rgba(242,92,31,0.55)" stroke-width="2"/>
+                        </g>
 
-                        <!-- Level 3 Core Reactor -->
+                        <!-- Level 3: Arc Reactor Core -->
                         <g class="evo-l3">
-                            <circle class="evo-core-fill evo-stroke" cx="110" cy="158" r="17"/>
-                            <circle class="evo-l5" cx="110" cy="158" r="21" fill="none" stroke="rgba(242, 92, 31, 0.45)" stroke-width="2" stroke-dasharray="6 4"/>
+                            <circle class="evo-core-fill evo-stroke" cx="130" cy="198" r="20"/>
+                            <circle class="evo-l5" cx="130" cy="198" r="25" fill="none" stroke="rgba(242, 92, 31, 0.55)" stroke-width="2" stroke-dasharray="6 4"/>
                         </g>
 
-                        <!-- Level 1 Arms & Joints -->
+                        <!-- Level 4/5: Muscular Mecha Pauldrons (Armored Shoulders) -->
+                        <g class="evo-l4">
+                            <path class="evo-fill-accent evo-stroke" d="M44 164 Q56 146 80 154 L78 184 H46 Q40 176 44 164 Z"/>
+                            <path class="evo-fill-accent evo-stroke" d="M216 164 Q204 146 180 154 L182 184 H214 Q220 176 216 164 Z"/>
+                        </g>
+
+                        <!-- Level 1: Arms, Biceps, Forearms & Gauntlets -->
                         <g class="evo-l1">
                             <!-- Left arm -->
-                            <line class="evo-stroke" x1="48" y1="142" x2="62" y2="142"/>
-                            <rect class="evo-fill-panel evo-stroke" x="36" y="142" width="14" height="58" rx="6"/>
-                            <circle class="evo-fill-panel evo-stroke" cx="43" cy="172" r="6"/>
-                            <rect class="evo-fill-accent evo-stroke" x="35" y="200" width="16" height="14" rx="4"/>
+                            <rect class="evo-fill-panel evo-stroke" x="48" y="178" width="24" height="38" rx="9"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="60" cy="222" r="9"/>
+                            <rect class="evo-fill-panel evo-stroke" x="45" y="228" width="28" height="44" rx="10"/>
+                            <rect class="evo-fill-accent evo-stroke" x="47" y="272" width="24" height="20" rx="6"/>
                             <!-- Right arm -->
-                            <line class="evo-stroke" x1="158" y1="142" x2="172" y2="142"/>
-                            <rect class="evo-fill-panel evo-stroke" x="170" y="142" width="14" height="58" rx="6"/>
-                            <circle class="evo-fill-panel evo-stroke" cx="177" cy="172" r="6"/>
-                            <rect class="evo-fill-accent evo-stroke" x="169" y="200" width="16" height="14" rx="4"/>
+                            <rect class="evo-fill-panel evo-stroke" x="188" y="178" width="24" height="38" rx="9"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="200" cy="222" r="9"/>
+                            <rect class="evo-fill-panel evo-stroke" x="187" y="228" width="28" height="44" rx="10"/>
+                            <rect class="evo-fill-accent evo-stroke" x="189" y="272" width="24" height="20" rx="6"/>
+                        </g>
+
+                        <!-- Level 5: Forearm energy blades / wrist artifacts -->
+                        <g class="evo-l5">
+                            <rect x="38" y="240" width="7" height="24" rx="3" fill="url(#evo-orange-3d)"/>
+                            <rect x="215" y="240" width="7" height="24" rx="3" fill="url(#evo-orange-3d)"/>
                         </g>
 
                         <!-- Level 0 only: Wheels (basic electronics robot) -->
                         <g class="evo-l0-only">
-                            <line class="evo-stroke" x1="82" y1="208" x2="138" y2="208"/>
-                            <circle class="evo-fill-panel evo-stroke" cx="82" cy="208" r="14"/>
-                            <circle class="evo-stroke" cx="82" cy="208" r="3.5"/>
-                            <circle class="evo-fill-panel evo-stroke" cx="138" cy="208" r="14"/>
-                            <circle class="evo-stroke" cx="138" cy="208" r="3.5"/>
+                            <line class="evo-stroke" x1="94" y1="274" x2="166" y2="274"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="94" cy="274" r="18"/>
+                            <circle class="evo-stroke" cx="94" cy="274" r="4.5"/>
+                            <circle class="evo-fill-panel evo-stroke" cx="166" cy="274" r="18"/>
+                            <circle class="evo-stroke" cx="166" cy="274" r="4.5"/>
                         </g>
 
-                        <!-- Level 1 Legs & Boots -->
+                        <!-- Level 1: Armored Legs, Knee Pistons & Heavy Boots -->
                         <g class="evo-l1">
                             <!-- Left leg -->
-                            <rect class="evo-fill-panel evo-stroke" x="78" y="194" width="16" height="32" rx="5"/>
-                            <circle class="evo-fill-panel evo-stroke" cx="86" cy="212" r="6"/>
-                            <rect class="evo-fill-accent evo-stroke" x="68" y="226" width="34" height="16" rx="7"/>
+                            <rect class="evo-fill-panel evo-stroke" x="90" y="256" width="28" height="44" rx="9"/>
+                            <circle class="evo-fill-accent evo-stroke" cx="104" cy="304" r="10"/>
+                            <rect class="evo-fill-panel evo-stroke" x="87" y="310" width="32" height="38" rx="9"/>
+                            <rect class="evo-fill-accent evo-stroke" x="76" y="346" width="48" height="22" rx="9"/>
                             <!-- Right leg -->
-                            <rect class="evo-fill-panel evo-stroke" x="126" y="194" width="16" height="32" rx="5"/>
-                            <circle class="evo-fill-panel evo-stroke" cx="134" cy="212" r="6"/>
-                            <rect class="evo-fill-accent evo-stroke" x="118" y="226" width="34" height="16" rx="7"/>
+                            <rect class="evo-fill-panel evo-stroke" x="142" y="256" width="28" height="44" rx="9"/>
+                            <circle class="evo-fill-accent evo-stroke" cx="156" cy="304" r="10"/>
+                            <rect class="evo-fill-panel evo-stroke" x="141" y="310" width="32" height="38" rx="9"/>
+                            <rect class="evo-fill-accent evo-stroke" x="136" y="346" width="48" height="22" rx="9"/>
                         </g>
                     </svg>
                     <p id="cv-evo-caption" class="cv-evo-caption"><strong>AGENTS &amp; MCP</strong> · 2024–26 · Agentes, LoRA &amp; EU AI Act</p>
