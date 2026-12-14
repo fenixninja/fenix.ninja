@@ -269,6 +269,10 @@
         const timelineSlidesHtml = timeline
             .map((item, idx) => {
                 const hasImage = Boolean(item.image);
+                const hasGallery = Array.isArray(item.images) && item.images.length > 0;
+                const hasSideCarousel = Array.isArray(item.sideCarousel) && item.sideCarousel.length > 0;
+                const isBottomImage = hasImage && item.imagePosition === 'bottom';
+                const hasRightMedia = hasSideCarousel || (hasImage && !isBottomImage);
                 const highlightsHtml = item.highlights && item.highlights.length
                     ? `<ul class="cv-highlights">${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
                     : '';
@@ -279,9 +283,30 @@
                     ? `<a class="cv-ext-link" href="${escapeHtml(item.link.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(item.link.label)}</a>`
                     : '';
                 const mediaHtml = hasImage
-                    ? `<figure class="cv-thumb" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-caption="${escapeHtml(item.imageAlt || item.company)}">
+                    ? `<figure class="${isBottomImage ? 'cv-banner' : 'cv-thumb'}" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-caption="${escapeHtml(item.imageAlt || item.company)}">
                            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.company)}" loading="lazy" decoding="async">
                        </figure>`
+                    : '';
+                const sideCarouselHtml = hasSideCarousel
+                    ? `<div class="cv-mini-carousel" data-mini-carousel="0">
+                           ${item.sideCarousel.map((img, i) => `
+                               <figure class="cv-mini-slide${i === 0 ? ' is-active' : ''}" data-lightbox-src="${escapeHtml(img.src)}" data-lightbox-caption="${escapeHtml(img.alt || item.company)}">
+                                   <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || item.company)}" loading="lazy" decoding="async">
+                               </figure>
+                           `).join('')}
+                           <button type="button" class="cv-mini-nav prev" data-mini-step="-1" aria-label="Foto anterior">‹</button>
+                           <button type="button" class="cv-mini-nav next" data-mini-step="1" aria-label="Siguiente foto">›</button>
+                           <div class="cv-mini-dots">
+                               ${item.sideCarousel.map((_, i) => `<button type="button" class="cv-mini-dot${i === 0 ? ' is-active' : ''}" data-mini-goto="${i}" aria-label="Foto ${i + 1}"></button>`).join('')}
+                           </div>
+                       </div>`
+                    : '';
+                const galleryHtml = hasGallery
+                    ? `<div class="cv-gallery">${item.images.map((img) => `
+                           <figure class="cv-thumb" data-lightbox-src="${escapeHtml(img.src)}" data-lightbox-caption="${escapeHtml(img.alt || item.company)}">
+                               <img src="${escapeHtml(img.src)}" alt="${escapeHtml(img.alt || item.company)}" loading="lazy" decoding="async">
+                           </figure>
+                       `).join('')}</div>`
                     : '';
 
                 return `
@@ -290,7 +315,7 @@
                             <span class="cv-period">${escapeHtml(item.period)}</span>
                             <span class="cv-location">${escapeHtml(item.location)}</span>
                         </div>
-                        <div class="cv-exp-body${hasImage ? '' : ' no-image'}">
+                        <div class="cv-exp-body${hasRightMedia ? '' : ' no-image'}">
                             <div>
                                 <h2 class="cv-company">${escapeHtml(item.company)}</h2>
                                 <p class="cv-role">${escapeHtml(item.role)}</p>
@@ -299,8 +324,10 @@
                                 ${tagsHtml}
                                 ${linkHtml}
                             </div>
-                            ${mediaHtml}
+                            ${hasSideCarousel ? sideCarouselHtml : (isBottomImage ? '' : mediaHtml)}
                         </div>
+                        ${isBottomImage ? mediaHtml : ''}
+                        ${galleryHtml}
                     </article>
                 `;
             })
@@ -371,6 +398,48 @@
         `;
 
         bindCvTimelineInteractions();
+        initMiniCarousels();
+    }
+
+    function initMiniCarousels() {
+        const carousels = document.querySelectorAll('.cv-mini-carousel');
+        carousels.forEach((el) => {
+            const slides = Array.from(el.querySelectorAll('.cv-mini-slide'));
+            const dots = Array.from(el.querySelectorAll('.cv-mini-dot'));
+            if (slides.length < 2) return;
+
+            let index = 0;
+            let hovered = false;
+
+            const show = (next) => {
+                index = (next + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+                dots.forEach((d, i) => d.classList.toggle('is-active', i === index));
+            };
+
+            el.addEventListener('click', (e) => {
+                const stepBtn = e.target.closest('[data-mini-step]');
+                if (stepBtn) {
+                    e.stopPropagation();
+                    show(index + Number(stepBtn.dataset.miniStep));
+                    return;
+                }
+                const gotoBtn = e.target.closest('[data-mini-goto]');
+                if (gotoBtn) {
+                    e.stopPropagation();
+                    show(Number(gotoBtn.dataset.miniGoto));
+                }
+            });
+
+            el.addEventListener('mouseenter', () => { hovered = true; });
+            el.addEventListener('mouseleave', () => { hovered = false; });
+
+            setInterval(() => {
+                if (!hovered && state.currentRoute === 'cv' && !document.hidden) {
+                    show(index + 1);
+                }
+            }, 4500);
+        });
     }
 
     function renderContact() {

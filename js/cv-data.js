@@ -55,7 +55,7 @@ window.FENIX_CV = {
     timeline: [
         {
             company: 'WhatAuth',
-            role: 'Building WhatAuth.com · Autónomo',
+            role: 'Building WhatAuth.com',
             period: 'Sep 2026 — Actualidad',
             location: 'En remoto',
             summary: 'Plataforma de autenticación passwordless y captación de leads verificados a través de WhatsApp: el usuario escanea un QR o pulsa un botón y queda verificado sin contraseñas, sin email de confirmación y sin costes de SMS OTP.',
@@ -70,8 +70,9 @@ window.FENIX_CV = {
                 label: 'whatauth.com',
                 url: 'https://whatauth.com'
             },
-            image: null,
-            imageAlt: ''
+            image: 'src/cv/whatauth-2026.jpg',
+            imageAlt: 'WhatAuth — Instant Message Auth',
+            imagePosition: 'bottom'
         },
         {
             company: 'Camarai',
@@ -84,8 +85,17 @@ window.FENIX_CV = {
                 'CEO - Cofundador (Ene 2024 — Actualidad): IA conversacional, fine-tuning de modelos y liderazgo de equipos'
             ],
             tags: ['CEO', 'SaaS', 'IA Conversacional', 'Fine-tuning', 'WhatsApp QR', 'TPV Cloud', 'Liderazgo'],
-            image: null,
-            imageAlt: ''
+            link: {
+                label: 'camarai.es',
+                url: 'https://camarai.es'
+            },
+            image: 'src/cv/camarai-2025.jpg',
+            imageAlt: 'Camarai — Inteligencia artificial para restaurantes y franquicias',
+            imagePosition: 'bottom',
+            sideCarousel: [
+                { src: 'src/cv/camarai-team.jpg', alt: 'Equipo cofundador de Camarai' },
+                { src: 'src/cv/camarai-tarta.jpg', alt: 'Celebración Camarai' }
+            ]
         },
         {
             company: 'DXC Technology',
@@ -99,7 +109,12 @@ window.FENIX_CV = {
             ],
             tags: ['IoT Architect', 'Sistemas embebidos', 'Cloud', 'RPA', 'IA', 'Fine-tuning'],
             image: null,
-            imageAlt: ''
+            imageAlt: '',
+            images: [
+                { src: 'src/cv/dxc-1.jpg', alt: 'DXC Technology — Módulo IoT y sensor en depósito de gas' },
+                { src: 'src/cv/dxc-2.jpg', alt: 'DXC Technology — Instalación IoT de telemetría en tanque de gas' },
+                { src: 'src/cv/dxc-3.jpg', alt: 'DXC Technology — Detalle de sensor de medición en campo' }
+            ]
         },
         {
             company: 'Manusa',
@@ -115,7 +130,10 @@ window.FENIX_CV = {
             ],
             tags: ['ESP32', 'STM32', 'FreeRTOS', 'Azure IoT', 'Python', 'C++', 'Ionic'],
             image: 'src/cv/manusa-2019.jpg',
-            imageAlt: 'Fénix Ríos en Manusa (2019-2022)'
+            imageAlt: 'Fénix Ríos en Manusa (2019-2022)',
+            images: [
+                { src: 'src/cv/manusa-bottom.jpg', alt: 'Manusa — Despliegue IoT de accesos inteligentes' }
+            ]
         },
         {
             company: 'Indra',
