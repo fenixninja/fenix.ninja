@@ -143,6 +143,15 @@
             this.context.clearRect(0, 0, this.width, this.height);
         }
 
+        fade(alpha = 0.18) {
+            const ctx = this.context;
+            ctx.save();
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+            ctx.fillRect(0, 0, this.width, this.height);
+            ctx.restore();
+        }
+
         blendBackground(background, opacity = 0.08) {
             const ctx = this.context;
             ctx.globalCompositeOperation = 'source-over';
@@ -336,6 +345,7 @@
 
             bgLayer.onResize(drawGrid);
             mainLayer.onResize(prepaint);
+            bgLayer.renderIntoView(container);
             mainLayer.renderIntoView(container);
 
             shapeLayer.onResize(() => {
@@ -744,7 +754,7 @@
 
     function prepaint() {
         drawGrid();
-        mainLayer.blendBackground(bgLayer.canvas, 1);
+        mainLayer.clear();
     }
 
     function render(now) {
@@ -753,7 +763,7 @@
             return;
         }
 
-        mainLayer.blendBackground(bgLayer.canvas, 0.08);
+        mainLayer.fade(0.18);
         drawItems(now);
         activateRandom(now);
 
@@ -766,7 +776,7 @@
             rafId = requestAnimationFrame(render);
         } else {
             // Canvas is clean and idle -> 0% CPU until next transition or interaction
-            mainLayer.blendBackground(bgLayer.canvas, 1);
+            mainLayer.clear();
             rafId = null;
         }
     }
