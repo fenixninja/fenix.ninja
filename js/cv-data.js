@@ -18,38 +18,38 @@ window.FENIX_CV = {
     },
     competencies: [
         {
-            title: 'Agentes e IA (LinkedIn)',
+            title: 'Arquitectura de IA & Multiagente',
             items: [
-                'Agentes inteligentes, sistemas multiagente y orquestación de agentes',
-                'Open Agentic Web, arquitectura de IA, LLM y modelos de decisión',
-                'IA conversacional, Fine-tuning, LoRA, RAG, LangChain, MCP y API de OpenAI',
-                'Soberanía de datos y cumplimiento del Reglamento de IA Europeo (EU AI Act)'
+                'Orquestación de agentes autónomos, sistemas multiagente y Open Agentic Web',
+                'Fine-tuning, LoRA, RAG, modelos de decisión e IA conversacional en producción',
+                'Servidores MCP, LangChain, API de OpenAI y guardrails deterministas',
+                'Soberanía de datos y compliance-as-code bajo el EU AI Act'
             ]
         },
         {
-            title: 'Voz, Backend & Cloud',
+            title: 'Voz, Producto & Backend',
             items: [
-                'Voz: TTS (Text-to-Speech) y reconocimiento de voz',
+                'Interfaces de voz en tiempo real: TTS (Text-to-Speech) y reconocimiento de voz',
                 'Python, FastAPI, Docker, MongoDB, REST, JavaScript y Node.js',
-                'Integraciones WhatsApp, IoT, Cloud y sistemas embebidos',
-                'Liderazgo de equipos, consultoría e I+D de prototipos'
+                'Flujos transaccionales por WhatsApp, Cloud e infraestructura IoT escalable',
+                'Liderazgo técnico de equipos, estrategia de producto e I+D de alto impacto'
             ]
         },
         {
-            title: 'Hardware, PLC, Micro y OS',
+            title: 'Hardware, Firmware & Embebidos',
             items: [
-                'ESP32, STM32, Arduino, Microchip 8/16/32 bit, AVR',
-                'Linux Embedded, Raspberry Pi, FreeRTOS',
-                'PLC Siemens y Schneider · Comandos AT, ESC/POS, PCB'
+                'Diseño electrónico y firmware en ESP32, STM32, Arduino, AVR y Microchip 8/16/32 bit',
+                'Linux Embedded, Raspberry Pi y sistemas en tiempo real con FreeRTOS',
+                'Automatización industrial (PLC Siemens y Schneider), comandos AT, ESC/POS y PCB'
             ]
         },
         {
-            title: 'Ingeniería C++, Metodologías y QA',
+            title: 'Ingeniería C++, Arquitectura & QA',
             items: [
                 'C / C++, Qt, QML, Ionic, Flutter, SQL, Git y arquitectura de bases de datos',
-                'Viabilidad técnica/económica, toma de requisitos y diagramas de arquitectura',
-                'UML, Unit Testing, Pair Programming, Kanban, Scrum/Lean',
-                'QA de bajo nivel: memoria, punteros nulos/muertos, límites y STL seguro'
+                'Análisis de viabilidad técnica/económica, toma de requisitos y diagramas de sistema',
+                'UML, Unit Testing, Pair Programming, Kanban y Scrum/Lean',
+                'QA de bajo nivel en sistemas críticos: memoria, punteros, límites y STL seguro'
             ]
         }
     ],
