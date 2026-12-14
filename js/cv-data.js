@@ -1,54 +1,55 @@
 window.FENIX_CV = {
     profile: {
-        name: 'Fénix Ríos',
+        name: 'Fénix Ríos Benítez',
         handle: 'fenix.ninja',
-        tagline: 'Ingeniero Electrónico Industrial · Software, Firmware, IoT & IA · aka Fénix / Fénix Binario',
-        intro: 'Te contaré todo acerca de mi evolución de una manera amena y sin relleno, ¡espero no saltarme muchos detalles! Si me buscas en internet probablemente me encuentres como Fénix o Fénix Binario.',
+        tagline: 'AI Architect · Orquestación Multiagente, IoT & Embebidos · Tarragona, España · aka Fénix / Fénix Binario',
+        intro: 'Ocho horas orquestando y poniendo la carga cognitiva para que, después de esas ocho horas, el autómata continúe ejecutando. Si en algún caso me necesita, la orquestación no fuerza la finalización: lo deja sin terminar, y al día siguiente mejoro el proceso para que no vuelva a ocurrir. La parte de magia la pone el unicornio; el resto es ingeniería.',
         avatar: 'src/cv/avatar-fenix-ico.png',
         heroMedia: 'src/cv/evolution-cv.gif',
         qualities: [
-            'Diseño de circuitos electrónicos',
-            'Programación en C, C++, Arduino, Python, Dart y JavaScript',
-            'Firmware sobre microcontroladores ESP32, Atmel, Microchip, ST e Hitachi',
-            'Capturar, procesar y mostrar DATOS',
-            'Creación y diseño de Apps',
-            'Diseño y fabricación de dispositivos IoT',
-            'Creación y diseño de Robots',
-            'Dispositivos para la salud y tecnología Cyborg'
+            'Orquestación multiagente & Open Agentic Web',
+            'Inteligencia adaptativa · Fine-tuning / LoRA · RAG · MCP',
+            'Soberanía de datos & EU AI Act',
+            'Voz: TTS & reconocimiento de voz',
+            'Python · FastAPI · Docker · LangChain · Node.js',
+            'Firmware ESP32 / STM32 / FreeRTOS & Diseño electrónico',
+            'IoT, Cloud, Robótica y dispositivos Cyborg'
         ]
     },
     competencies: [
         {
-            title: 'Industrias y Desempeño',
+            title: 'Agentes e IA (LinkedIn)',
             items: [
-                'Desarrollo de software, electrotécnica, automática e IoT',
-                'Consultoría, Investigación y Desarrollo de prototipos',
-                'Viabilidad técnica y económica',
-                'Toma de requisitos, análisis funcional y diagramas de arquitectura'
+                'Agentes inteligentes, sistemas multiagente y orquestación de agentes',
+                'Open Agentic Web, arquitectura de IA, LLM y modelos de decisión',
+                'IA conversacional, Fine-tuning, LoRA, RAG, LangChain, MCP y API de OpenAI',
+                'Soberanía de datos y cumplimiento del Reglamento de IA Europeo (EU AI Act)'
             ]
         },
         {
-            title: 'Ingeniería de Software',
+            title: 'Voz, Backend & Cloud',
             items: [
-                'Arquitectura software y de bases de datos',
-                'C / C++, Python, JavaScript, SQL, Git',
-                'Qt, QML, Ionic, Flutter',
-                'Protocolos y comandos: AT, ESC/POS, PCB'
+                'Voz: TTS (Text-to-Speech) y reconocimiento de voz',
+                'Python, FastAPI, Docker, MongoDB, REST, JavaScript y Node.js',
+                'Integraciones WhatsApp, IoT, Cloud y sistemas embebidos',
+                'Liderazgo de equipos, consultoría e I+D de prototipos'
             ]
         },
         {
-            title: 'PLC, Microcontroladores y OS',
+            title: 'Hardware, PLC, Micro y OS',
             items: [
                 'ESP32, STM32, Arduino, Microchip 8/16/32 bit, AVR',
                 'Linux Embedded, Raspberry Pi, FreeRTOS',
-                'PLC Siemens y Schneider'
+                'PLC Siemens y Schneider · Comandos AT, ESC/POS, PCB'
             ]
         },
         {
-            title: 'Metodologías y QA Testing',
+            title: 'Ingeniería C++, Metodologías y QA',
             items: [
-                'UML, Unit Testing, Pair Programming, R.A.D., Kanban, Scrum/Lean, Canvas',
-                'QA de bajo nivel: gestión de memoria, punteros nulos/muertos, desbordamientos, límites y uso seguro de STL'
+                'C / C++, Qt, QML, Ionic, Flutter, SQL, Git y arquitectura de bases de datos',
+                'Viabilidad técnica/económica, toma de requisitos y diagramas de arquitectura',
+                'UML, Unit Testing, Pair Programming, Kanban, Scrum/Lean',
+                'QA de bajo nivel: memoria, punteros nulos/muertos, límites y STL seguro'
             ]
         }
     ],
@@ -115,6 +116,19 @@ window.FENIX_CV = {
                 { src: 'src/cv/dxc-2.jpg', alt: 'DXC Technology — Instalación IoT de telemetría en tanque de gas' },
                 { src: 'src/cv/dxc-3.jpg', alt: 'DXC Technology — Detalle de sensor de medición en campo' }
             ]
+        },
+        {
+            company: 'Happy Fan',
+            role: 'CEO',
+            period: '2022 — 2024',
+            location: 'España',
+            summary: 'Dirección ejecutiva y liderazgo de producto y tecnología.',
+            highlights: [
+                'Dirección general, estrategia tecnológica y liderazgo de equipos'
+            ],
+            tags: ['CEO', 'Liderazgo', 'Producto', 'Estrategia'],
+            image: null,
+            imageAlt: ''
         },
         {
             company: 'Manusa',
@@ -253,8 +267,8 @@ window.FENIX_CV = {
     ],
     education: {
         institution: 'Universidad de Jaén (UJA)',
-        degree: 'Grado en Ingeniería Electrónica Industrial (E.P.S. Jaén)',
-        year: '2005',
+        degree: 'Grado en Ingeniería Electrónica Industrial (E.P.S. Jaén) · Electrónica, robótica y mecatrónica · Retos en curso: Cognizant Open Agentic Web Challenge y Twilio Voice AI Hackathon',
+        year: '2010 — 2013',
         image: 'src/cv/estudiante-2009.jpg',
         imageAlt: 'Etapa universitaria en la Universidad de Jaén'
     },
