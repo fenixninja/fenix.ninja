@@ -849,10 +849,10 @@
                             <span class="dot"></span>
                             <span>status: available · Tarragona, España / Remoto</span>
                         </div>
-                        <p class="view-eyebrow">#contact · Condiciones de impacto</p>
-                        <h1 class="view-title">¿Hablamos de arquitectura o producto?</h1>
+                        <p class="view-eyebrow">#contact · Abierto a nuevas oportunidades</p>
+                        <h1 class="view-title">¿Hablamos de tu equipo o producto?</h1>
                         <p class="view-lead">
-                            Sin recursos se contrata un programador; con recursos, un sistema de producción con agentes que aprende del criterio de tu empresa y sigue trabajando cuando la jornada termina.
+                            Más allá de escribir código, disfruto ayudando a equipos a llevar la IA y los agentes a producción con criterio, seguridad y sin humo. Si buscáis a alguien técnico, resolutivo y con visión de producto, me encantará conoceros.
                         </p>
 
                         <div class="contact-pillars">
