@@ -87,22 +87,15 @@
         </div>
     </div>
 
-    <!-- Command Dock: clickable chips + terminal input -->
+    <!-- Command Dock: terminal input on top + all command/nav chips below -->
     <nav class="command-dock" aria-label="Navegación y comandos">
-        <div class="nav-chips" role="tablist">
-            <button type="button" class="nav-chip is-active" data-route="home">#home</button>
-            <button type="button" class="nav-chip" data-route="cv">#cv</button>
-            <button type="button" class="nav-chip" data-route="skills">#skills</button>
-            <button type="button" class="nav-chip" data-route="contact">#contact</button>
-        </div>
-
         <div class="terminal-bar">
             <span class="terminal-prompt">fenix@ninja:~$</span>
             <input
                 type="text"
                 id="ai-input"
                 class="ai-command-input"
-                placeholder="escribe #cv, #skills, #contact, #galaxy o #help..."
+                placeholder="escribe #cv, #skills, #contact, #galaxy o cualquier texto..."
                 autocomplete="off"
                 spellcheck="false"
                 aria-label="Barra de comandos"
@@ -110,7 +103,19 @@
             <span class="terminal-kbd">/</span>
         </div>
 
-        <div id="command-feedback" class="command-feedback">Escribe #cv, #skills, #contact o #help</div>
+        <div class="nav-chips" role="tablist">
+            <button type="button" class="nav-chip is-active" data-route="home">#home</button>
+            <button type="button" class="nav-chip" data-route="cv">#cv</button>
+            <button type="button" class="nav-chip" data-route="skills">#skills</button>
+            <button type="button" class="nav-chip" data-route="contact">#contact</button>
+            <span class="nav-sep" aria-hidden="true"></span>
+            <button type="button" class="nav-chip nav-chip--fx" data-command="#galaxy">#galaxy</button>
+            <button type="button" class="nav-chip nav-chip--fx" data-command="#ring">#ring</button>
+            <button type="button" class="nav-chip nav-chip--fx" data-command="#countdown">#countdown</button>
+            <button type="button" class="nav-chip nav-chip--fx" data-command="#queue">#queue</button>
+            <button type="button" class="nav-chip nav-chip--fx" data-command="#explode">#explode</button>
+            <button type="button" class="nav-chip nav-chip--fx" data-command="#clear">#clear</button>
+        </div>
     </nav>
 
     <!-- Scripts -->

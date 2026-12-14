@@ -181,12 +181,15 @@
             if (state.currentRoute !== 'cv' || !isDesktopHorizontal()) return;
             if (dom.lightbox && dom.lightbox.classList.contains('is-open')) return;
 
-            // If user is scrolling inside the top timeline bar itself, scroll that bar horizontally
+            // If user is scrolling inside the top timeline bar or bottom command chips, scroll them horizontally
             if (e.target.closest('#cv-top-timeline')) {
                 if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
                     e.preventDefault();
                     nav.scrollLeft += e.deltaY;
                 }
+                return;
+            }
+            if (e.target.closest('.nav-chips')) {
                 return;
             }
 
@@ -603,6 +606,23 @@
                 if (target) navigateTo(target, { animate: true, updateHash: true });
             });
         });
+
+        document.querySelectorAll('.nav-chip[data-command]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                const cmd = chip.dataset.command;
+                if (cmd) executeCommand(cmd);
+            });
+        });
+
+        const navChips = document.querySelector('.nav-chips');
+        if (navChips) {
+            navChips.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+                    e.preventDefault();
+                    navChips.scrollLeft += e.deltaY;
+                }
+            }, { passive: false });
+        }
 
         if (dom.input) {
             dom.input.addEventListener('keydown', (e) => {
