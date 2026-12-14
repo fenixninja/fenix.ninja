@@ -634,21 +634,28 @@ body.is-transitioning .views-shell {
 }
 
 .cv-evo-svg {
-    width: min(215px, 100%);
+    width: min(260px, 100%);
     height: auto;
-    max-height: clamp(210px, 36vh, 310px);
+    max-height: clamp(270px, 46vh, 410px);
     overflow: visible;
     transform-origin: center bottom;
-    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s ease;
 }
 
-/* Progressive upward growth from level 0 (compact) to level 5 (full scale) */
-.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.56); }
-.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.68); }
-.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.78); }
-.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.88); }
-.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.96); }
-.cv-evo-widget[data-level="5"] .cv-evo-svg { transform: scale(1.06); }
+/* Progressive upward growth from level 0 (compact on wheels) to level 5 (tall 3D AI Architect) */
+.cv-evo-widget[data-level="0"] .cv-evo-svg { transform: scale(0.5); }
+.cv-evo-widget[data-level="1"] .cv-evo-svg { transform: scale(0.62); }
+.cv-evo-widget[data-level="2"] .cv-evo-svg { transform: scale(0.74); }
+.cv-evo-widget[data-level="3"] .cv-evo-svg { transform: scale(0.86); }
+.cv-evo-widget[data-level="4"] .cv-evo-svg { transform: scale(0.98); }
+.cv-evo-widget[data-level="5"] .cv-evo-svg {
+    transform: scale(1.12);
+    filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+}
+
+.cv-evo-svg .evo-signal {
+    fill: none !important;
+}
 
 /* Smooth transitions across all robot parts */
 .cv-evo-svg [class^="evo-"] {
@@ -768,23 +775,27 @@ body.is-transitioning .views-shell {
     fill: #F25C1F;
 }
 
-/* Level 5: AI ARCHITECT (Glyph solid iconic mode + orange neon glow) */
+/* Level 5: AI ARCHITECT (3D metallic ceramic + volumetric orange core + optical eyes) */
 .cv-evo-widget[data-level="5"] .evo-stroke {
-    stroke-width: 2.5;
+    stroke-width: 2.2;
     stroke: #F25C1F;
 }
+.cv-evo-widget[data-level="5"] .evo-signal {
+    stroke: rgba(242, 92, 31, 0.7);
+    stroke-width: 2.8;
+}
 .cv-evo-widget[data-level="5"] .evo-fill-panel {
-    fill: #F2F2F0;
+    fill: url(#evo-metal-3d);
 }
 .cv-evo-widget[data-level="5"] .evo-fill-accent {
-    fill: #F25C1F;
+    fill: url(#evo-orange-3d);
 }
 .cv-evo-widget[data-level="5"] .evo-eye-fill {
-    fill: #0F0F0F;
+    fill: url(#evo-eye-3d);
 }
 .cv-evo-widget[data-level="5"] .evo-core-fill {
-    fill: #F25C1F;
-    filter: drop-shadow(0 0 10px rgba(242, 92, 31, 0.9));
+    fill: url(#evo-core-3d);
+    filter: drop-shadow(0 0 12px rgba(242, 92, 31, 0.95));
 }
 .cv-evo-widget[data-level="5"] .evo-l5 {
     opacity: 1;
@@ -804,16 +815,17 @@ body.is-transitioning .views-shell {
     font-weight: 600;
 }
 
-/* Vertical slider rail on the right */
+/* Vertical slider rail on the right (tall, matching full card height) */
 .cv-evo-slider {
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 0.2rem;
-    padding: 0.35rem 0 0.35rem 1.65rem;
+    padding: 0.45rem 0 0.45rem 1.65rem;
     height: 100%;
-    max-height: 290px;
+    min-height: 330px;
+    max-height: clamp(340px, 54vh, 470px);
 }
 
 .cv-evo-rail {
