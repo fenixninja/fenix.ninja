@@ -816,16 +816,84 @@
 
     function renderContact() {
         if (!dom.contactRoot || !window.FENIX_CV || !window.FENIX_CV.links) return;
-        const linksHtml = window.FENIX_CV.links
+        const waMsg = 'Hola Fénix, vengo desde fenix.ninja y me gustaría hablar contigo sobre un proyecto de IA / arquitectura.';
+        const waUrl = `https://wa.me/34627118121?text=${encodeURIComponent(waMsg)}`;
+
+        const primaryUrls = new Set([
+            'https://linkedin.com/in/fenixbinario',
+            'https://github.com/fenixninja'
+        ]);
+        const primaryLinks = window.FENIX_CV.links.filter((l) => primaryUrls.has(l.url));
+        const secondaryLinks = window.FENIX_CV.links.filter((l) => !primaryUrls.has(l.url));
+
+        const primaryHtml = primaryLinks
             .map((item) => `
                 <a class="contact-link" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">
                     <strong>${escapeHtml(item.label)}</strong>
-                    <span>${escapeHtml(item.handle)}</span>
+                    <span>${escapeHtml(item.handle)} ↗</span>
                 </a>
             `)
             .join('');
 
-        dom.contactRoot.innerHTML = `<div class="contact-grid">${linksHtml}</div>`;
+        const secondaryHtml = secondaryLinks
+            .map((item) => `
+                <a class="contact-chip" href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.label)} ↗</a>
+            `)
+            .join('');
+
+        dom.contactRoot.innerHTML = `
+            <div class="view-card">
+                <div class="contact-layout">
+                    <div>
+                        <div class="contact-status">
+                            <span class="dot"></span>
+                            <span>status: available · Tarragona, España / Remoto</span>
+                        </div>
+                        <p class="view-eyebrow">#contact · Condiciones de impacto</p>
+                        <h1 class="view-title">¿Hablamos de arquitectura o producto?</h1>
+                        <p class="view-lead">
+                            Sin recursos se contrata un programador; con recursos, un sistema de producción con agentes que aprende del criterio de tu empresa y sigue trabajando cuando la jornada termina.
+                        </p>
+
+                        <div class="contact-pillars">
+                            <div class="contact-pillar">
+                                <h3>01 · Arquitectura Multiagente &amp; MCP</h3>
+                                <p>Orquestación de agentes autónomos en producción, fine-tuning/LoRA y guardrails deterministas.</p>
+                            </div>
+                            <div class="contact-pillar">
+                                <h3>02 · EU AI Act &amp; Soberanía de datos</h3>
+                                <p>Cumplimiento técnico accionable (AESIA / Compliance-as-Code) sin frenar el roadmap de producto.</p>
+                            </div>
+                            <div class="contact-pillar">
+                                <h3>03 · Producto End-to-End (IA / WhatsApp / IoT)</h3>
+                                <p>De prototipo hardware o MVP hasta plataforma escalable en producción con integración real.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-right">
+                        <div class="contact-walink-card">
+                            <span class="contact-walink-eyebrow">WAlink Directo · WhatsApp</span>
+                            <a class="contact-qr-box" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Abrir chat de WhatsApp con Fénix Ríos">
+                                <img src="src/contact-walink-qr.png" alt="Código QR WAlink para escribir por WhatsApp a Fénix Ríos" loading="lazy" decoding="async">
+                            </a>
+                            <p class="contact-walink-note">
+                                Escanea el QR desde tu móvil o pulsa el botón para abrir WhatsApp con un mensaje ya preparado.
+                            </p>
+                            <a class="btn-accent" href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">💬 Escribir por WhatsApp ↗</a>
+                        </div>
+
+                        <div class="contact-primary-links">
+                            ${primaryHtml}
+                        </div>
+
+                        <div class="contact-secondary-chips">
+                            ${secondaryHtml}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
     }
 
     function openVideoModal(reelId) {
