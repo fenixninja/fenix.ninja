@@ -119,16 +119,16 @@ window.FENIX_CV = {
         },
         {
             company: 'Happy Fan',
-            role: 'CEO & Founder',
+            role: 'CEO & CTO · Founder',
             period: '2022 — 2024',
             location: 'España',
-            summary: 'Plataforma SaaS de mensajería omnicanal y fidelización digital que conecta redes sociales, web y operación real para capitalizar cada interacción del cliente en una FanBase medible.',
+            summary: 'SaaS diseñado para convertir el gasto en redes sociales en inversión medible: une mundo físico y digital (IT + OT) creando un perfil único de cliente que suma compras reales e interacciones sociales, con mensajería omnicanal que canaliza chats, comentarios y menciones directamente hacia la operación de la empresa.',
             highlights: [
-                'Atención al cliente y mensajería omnicanal multiplataforma integrando WhatsApp API, Instagram API y Facebook API',
-                'Plataforma SaaS con API propia, Webhooks y Embed para cruzar compras reales con actividad social y medir ROI/fidelización',
-                'MVP validado (TRL 5) con 12 empresas beta testers, sentando las bases de automatización por WhatsApp que evolucionarían hacia Camarai y WhatAuth'
+                'Mensajería omnicanal multiplataforma (WhatsApp API, Instagram API, Facebook API) para atender al cliente desde cualquier canal sin derivarlo a formularios ni teléfonos',
+                'Perfil único de cliente y FanBase: cruza compras tangibles con valor intangible en redes sociales para medir ROI y activar recompensas orgánicas',
+                'API propia, Webhooks y Embed con MVP validado (TRL 5, 12 empresas beta testers), origen técnico de la arquitectura WhatsApp de Camarai y WhatAuth'
             ],
-            tags: ['CEO', 'Mensajería Omnicanal', 'WhatsApp API', 'Instagram/FB API', 'SaaS', 'Webhooks'],
+            tags: ['CEO & CTO', 'Mensajería Omnicanal', 'WhatsApp API', 'Perfil Único', 'IT + OT', 'SaaS'],
             image: null,
             imageAlt: '',
             sideCarousel: [
