@@ -119,16 +119,22 @@ window.FENIX_CV = {
         },
         {
             company: 'Happy Fan',
-            role: 'CEO',
+            role: 'CEO & Founder',
             period: '2022 — 2024',
             location: 'España',
-            summary: 'Dirección ejecutiva y liderazgo de producto y tecnología.',
+            summary: 'Plataforma SaaS de mensajería omnicanal y fidelización digital que conecta redes sociales, web y operación real para capitalizar cada interacción del cliente en una FanBase medible.',
             highlights: [
-                'Dirección general, estrategia tecnológica y liderazgo de equipos'
+                'Atención al cliente y mensajería omnicanal multiplataforma integrando WhatsApp API, Instagram API y Facebook API',
+                'Plataforma SaaS con API propia, Webhooks y Embed para cruzar compras reales con actividad social y medir ROI/fidelización',
+                'MVP validado (TRL 5) con 12 empresas beta testers, sentando las bases de automatización por WhatsApp que evolucionarían hacia Camarai y WhatAuth'
             ],
-            tags: ['CEO', 'Liderazgo', 'Producto', 'Estrategia'],
+            tags: ['CEO', 'Mensajería Omnicanal', 'WhatsApp API', 'Instagram/FB API', 'SaaS', 'Webhooks'],
             image: null,
-            imageAlt: ''
+            imageAlt: '',
+            sideCarousel: [
+                { src: 'src/cv/happyfan-unicorn.png', alt: 'Happy Fan — Identidad Unicornio' },
+                { src: 'src/cv/happyfan-logo.png', alt: 'Happy Fan — Plataforma de mensajería omnicanal' }
+            ]
         },
         {
             company: 'Manusa',
