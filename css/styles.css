@@ -527,14 +527,16 @@ body.is-transitioning .views-shell {
 @media (min-width: 961px) {
     body.route-cv .views-shell,
     body.route-skills .views-shell,
-    body.route-projects .views-shell {
+    body.route-projects .views-shell,
+    body.route-finetune .views-shell {
         overflow: hidden;
         padding: 4.25rem 0 calc(var(--dock-height) + 1.25rem);
     }
 
     #view-cv.view-panel,
     #view-skills.view-panel,
-    #view-projects.view-panel {
+    #view-projects.view-panel,
+    #view-finetune.view-panel {
         max-width: 100%;
         width: 100%;
         height: 100%;
@@ -542,7 +544,8 @@ body.is-transitioning .views-shell {
 
     #view-cv #cv-root,
     #view-skills #skills-root,
-    #view-projects #projects-root {
+    #view-projects #projects-root,
+    #view-finetune #finetune-root {
         height: 100%;
     }
 
@@ -2254,6 +2257,40 @@ body.is-transitioning .views-shell {
 .project-btn--primary:hover {
     color: #0F0F0F;
     box-shadow: 0 6px 20px rgba(242, 92, 31, 0.35);
+}
+
+/* ===== FINETUNE MODEL SPECS GRID ===== */
+.finetune-specs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+    margin: 0 0 0.9rem 0;
+}
+
+.finetune-spec {
+    background: rgba(242, 242, 240, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.45rem 0.65rem;
+}
+
+.finetune-spec dt {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+}
+
+.finetune-spec dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Medium screens (<= 1120px): stack profile hero so the robot widget gets full width */

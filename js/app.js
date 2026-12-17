@@ -29,6 +29,12 @@
             title: 'Proyectos — Fenix Ninja',
             panelId: 'view-projects'
         },
+        finetune: {
+            hash: '#lab-ai',
+            label: 'LAB-AI',
+            title: 'Lab-AI — Fenix Ninja',
+            panelId: 'view-finetune'
+        },
         contact: {
             hash: '#contact',
             label: 'CONTACT',
@@ -55,6 +61,18 @@
         projects: 'projects',
         proyecto: 'projects',
         proyectos: 'projects',
+        'lab-ai': 'finetune',
+        labai: 'finetune',
+        lab: 'finetune',
+        'ai-lab': 'finetune',
+        ailab: 'finetune',
+        finetune: 'finetune',
+        finetuning: 'finetune',
+        ft: 'finetune',
+        models: 'finetune',
+        modelos: 'finetune',
+        hf: 'finetune',
+        huggingface: 'finetune',
         contact: 'contact',
         contacto: 'contact'
     };
@@ -76,6 +94,7 @@
         skillCategory: 'all',
         skillFormat: 'all',
         projectCategory: 'all',
+        finetuneCategory: 'all',
         lightboxItems: [],
         lightboxIndex: 0
     };
@@ -92,6 +111,7 @@
         cvRoot: null,
         skillsRoot: null,
         projectsRoot: null,
+        finetuneRoot: null,
         contactRoot: null,
         lightbox: null,
         lightboxImg: null,
@@ -1221,6 +1241,179 @@
         }, { passive: false });
     }
 
+    function finetuneMatchesCategory(item, catId) {
+        if (catId === 'all') return true;
+        if (Array.isArray(item.categories)) return item.categories.includes(catId);
+        return item.category === catId;
+    }
+
+    function renderFinetuneCards() {
+        const track = document.getElementById('finetune-track');
+        if (!track || !window.FENIX_FINETUNE) return;
+
+        const filtered = window.FENIX_FINETUNE.items
+            .filter((item) => finetuneMatchesCategory(item, state.finetuneCategory))
+            .slice()
+            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        if (!filtered.length) {
+            track.innerHTML = `<div class="view-card" style="width:100%;"><p class="view-lead">No hay modelos en esta categoría todavía.</p></div>`;
+            return;
+        }
+
+        track.innerHTML = filtered
+            .map((m) => {
+                const allImages = [];
+                if (m.image) allImages.push({ src: m.image, caption: m.name });
+                if (Array.isArray(m.gallery)) {
+                    m.gallery.forEach((g) => allImages.push({ src: g.src, caption: g.alt || m.name }));
+                }
+                const mediaHtml = m.image
+                    ? `<figure class="project-media" data-open-finetune-gallery="${escapeHtml(m.id)}" data-gallery-idx="0">
+                           <img src="${escapeHtml(m.image)}" alt="${escapeHtml(m.name)}" loading="lazy" decoding="async">
+                       </figure>`
+                    : '';
+                const specsHtml = Array.isArray(m.specs) && m.specs.length
+                    ? `<dl class="finetune-specs">${m.specs.map((s) => `
+                           <div class="finetune-spec">
+                               <dt>${escapeHtml(s.label)}</dt>
+                               <dd>${escapeHtml(s.value)}</dd>
+                           </div>
+                       `).join('')}</dl>`
+                    : '';
+                const featuresHtml = Array.isArray(m.features) && m.features.length
+                    ? `<ul class="project-features">${m.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+                    : '';
+                const tagsHtml = (m.tags || [])
+                    .map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`)
+                    .join('');
+
+                // Botones opcionales: solo se renderizan los configurados en el ítem
+                const actionButtons = [];
+                if (m.hfUrl) {
+                    actionButtons.push(`<a class="project-btn project-btn--primary" href="${escapeHtml(m.hfUrl)}" target="_blank" rel="noopener noreferrer">Hugging Face ↗</a>`);
+                }
+                if (m.colabUrl) {
+                    actionButtons.push(`<a class="project-btn${actionButtons.length ? '' : ' project-btn--primary'}" href="${escapeHtml(m.colabUrl)}" target="_blank" rel="noopener noreferrer">Google Colab ↗</a>`);
+                }
+                if (m.kaggleUrl) {
+                    actionButtons.push(`<a class="project-btn" href="${escapeHtml(m.kaggleUrl)}" target="_blank" rel="noopener noreferrer">Kaggle ↗</a>`);
+                }
+                if (m.demoUrl) {
+                    actionButtons.push(`<a class="project-btn" href="${escapeHtml(m.demoUrl)}" target="_blank" rel="noopener noreferrer">Abrir demo ↗</a>`);
+                }
+                if (m.repoUrl) {
+                    actionButtons.push(`<a class="project-btn" href="${escapeHtml(m.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`);
+                }
+                if (allImages.length > 1) {
+                    actionButtons.push(`<button type="button" class="project-btn" data-open-finetune-gallery="${escapeHtml(m.id)}" data-gallery-idx="0">🖼 Ver galería (${allImages.length})</button>`);
+                }
+                if (Array.isArray(m.extraLinks) && m.extraLinks.length) {
+                    m.extraLinks.forEach((lnk) => {
+                        actionButtons.push(`<a class="project-btn" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}</a>`);
+                    });
+                }
+
+                const actionsHtml = actionButtons.length
+                    ? `<div class="project-actions">${actionButtons.join('')}</div>`
+                    : '';
+                const dateMeta = m.dateLabel ? `${escapeHtml(m.dateLabel)} · ` : '';
+
+                return `
+                    <article class="view-card project-card finetune-card">
+                        <div>
+                            <div class="project-head">
+                                <span class="project-cat">${dateMeta}${escapeHtml(m.categoryLabel)}</span>
+                                <span class="project-status">${escapeHtml(m.status)}</span>
+                            </div>
+                            <h2 class="project-name">${escapeHtml(m.name)}</h2>
+                            ${mediaHtml}
+                            ${specsHtml}
+                            <p class="project-summary">${escapeHtml(m.summary)}</p>
+                            ${featuresHtml}
+                            <div class="cv-tags">${tagsHtml}</div>
+                        </div>
+                        ${actionsHtml}
+                    </article>
+                `;
+            })
+            .join('');
+
+        track.scrollLeft = 0;
+    }
+
+    function stepFinetuneTrack(delta) {
+        const track = document.getElementById('finetune-track');
+        if (!track) return;
+        track.scrollBy({ left: delta * 460, behavior: 'smooth' });
+    }
+
+    function renderFinetune() {
+        if (!dom.finetuneRoot || !window.FENIX_FINETUNE) return;
+        const { categories, items } = window.FENIX_FINETUNE;
+
+        const catBtns = categories
+            .map((c) => {
+                const count = items.filter((item) => finetuneMatchesCategory(item, c.id)).length;
+                return `<button type="button" class="skill-filter-btn${c.id === state.finetuneCategory ? ' is-active' : ''}" data-finetune-cat="${c.id}">${escapeHtml(c.label)} (${count})</button>`;
+            })
+            .join('');
+
+        const countLabel = items.length === 1 ? '1 modelo' : `${items.length} modelos`;
+
+        dom.finetuneRoot.innerHTML = `
+            <div class="skills-shell">
+                <div class="skills-toolbar">
+                    <div class="skills-filters" role="group" aria-label="Filtrar modelos de Lab-AI">
+                        ${catBtns}
+                    </div>
+                    <span class="cv-section-note">${countLabel} · Lab-AI · fenix.ninja</span>
+                </div>
+
+                <div class="skills-track-wrap">
+                    <button type="button" id="finetune-prev" class="cv-arrow prev" aria-label="Modelo anterior">←</button>
+                    <div id="finetune-track" class="skills-track"></div>
+                    <button type="button" id="finetune-next" class="cv-arrow next" aria-label="Siguiente modelo">→</button>
+                </div>
+            </div>
+        `;
+
+        renderFinetuneCards();
+
+        const prevBtn = document.getElementById('finetune-prev');
+        const nextBtn = document.getElementById('finetune-next');
+        if (prevBtn) prevBtn.addEventListener('click', () => stepFinetuneTrack(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepFinetuneTrack(1));
+
+        dom.finetuneRoot.addEventListener('click', (e) => {
+            const catBtn = e.target.closest('[data-finetune-cat]');
+            if (catBtn) {
+                state.finetuneCategory = catBtn.dataset.finetuneCat;
+                dom.finetuneRoot.querySelectorAll('[data-finetune-cat]').forEach((b) => b.classList.toggle('is-active', b === catBtn));
+                renderFinetuneCards();
+            }
+        });
+
+        window.addEventListener('wheel', (e) => {
+            if (state.currentRoute !== 'finetune' || !isDesktopHorizontal()) return;
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open')) return;
+            if (e.target.closest('.nav-chips') || e.target.closest('.skills-toolbar')) return;
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+            const card = e.target.closest('.project-card');
+            if (card && card.scrollHeight > card.clientHeight + 4) {
+                const atTop = card.scrollTop <= 0 && e.deltaY < 0;
+                const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 4 && e.deltaY > 0;
+                if (!atTop && !atBottom) return;
+            }
+
+            const track = document.getElementById('finetune-track');
+            if (!track) return;
+            e.preventDefault();
+            track.scrollLeft += e.deltaY * 1.25;
+        }, { passive: false });
+    }
+
     function renderSkills() {
         if (!dom.skillsRoot || !window.FENIX_SKILLS) return;
 
@@ -1370,6 +1563,7 @@
         dom.body.classList.toggle('route-cv', normalizedKey === 'cv');
         dom.body.classList.toggle('route-skills', normalizedKey === 'skills');
         dom.body.classList.toggle('route-projects', normalizedKey === 'projects');
+        dom.body.classList.toggle('route-finetune', normalizedKey === 'finetune');
         updateActiveNav(normalizedKey);
 
         // Returning to Home: hide panels, wake canvas and restore logo
@@ -1378,7 +1572,7 @@
             dom.body.classList.remove('has-view', 'is-transitioning');
             showPanel(null);
             setEngineBadge('live');
-            setFeedback('Escribe #cv, #skills, #contact o #help');
+            setFeedback('Escribe #cv, #skills, #projects, #lab-ai, #contact o #help');
 
             if (window.AICanvas) {
                 AICanvas.resume();
@@ -1432,7 +1626,7 @@
         const withoutHash = lower.replace(/^#/, '');
 
         if (withoutHash === 'help' || withoutHash === '?') {
-            setFeedback('Rutas: #home #cv #skills #contact · FX: #galaxy #ring #countdown #explode #clear');
+            setFeedback('Rutas: #home #cv #skills #projects #lab-ai #contact · FX: #galaxy #ring #countdown #explode #clear');
             return;
         }
 
@@ -1446,7 +1640,7 @@
             state.currentRoute = 'home';
             document.title = ROUTES.home.title;
             updateActiveNav('home');
-            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv', 'route-skills', 'route-projects');
+            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv', 'route-skills', 'route-projects', 'route-finetune');
             showPanel(null);
             if (window.location.hash !== ROUTES.home.hash) {
                 window.history.pushState(null, '', ROUTES.home.hash);
@@ -1515,6 +1709,19 @@
                         proj.gallery.forEach((g) => items.push({ src: g.src, caption: g.alt || proj.name }));
                     }
                     openLightboxGallery(items, Number(projGalleryTrigger.dataset.galleryIdx || 0));
+                }
+                return;
+            }
+            const finetuneGalleryTrigger = e.target.closest('[data-open-finetune-gallery]');
+            if (finetuneGalleryTrigger && window.FENIX_FINETUNE) {
+                const model = window.FENIX_FINETUNE.items.find((m) => m.id === finetuneGalleryTrigger.dataset.openFinetuneGallery);
+                if (model) {
+                    const items = [];
+                    if (model.image) items.push({ src: model.image, caption: model.name });
+                    if (Array.isArray(model.gallery)) {
+                        model.gallery.forEach((g) => items.push({ src: g.src, caption: g.alt || model.name }));
+                    }
+                    openLightboxGallery(items, Number(finetuneGalleryTrigger.dataset.galleryIdx || 0));
                 }
                 return;
             }
@@ -1603,6 +1810,9 @@
             } else if (!isTyping && state.currentRoute === 'projects' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
                 e.preventDefault();
                 stepProjectsTrack(e.key === 'ArrowRight' ? 1 : -1);
+            } else if (!isTyping && state.currentRoute === 'finetune' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                stepFinetuneTrack(e.key === 'ArrowRight' ? 1 : -1);
             } else if (e.key === 'Escape' && !isTyping && state.currentRoute !== 'home') {
                 navigateTo('home', { animate: false, updateHash: true });
             }
@@ -1620,6 +1830,7 @@
         dom.cvRoot = document.getElementById('cv-root');
         dom.skillsRoot = document.getElementById('skills-root');
         dom.projectsRoot = document.getElementById('projects-root');
+        dom.finetuneRoot = document.getElementById('finetune-root');
         dom.contactRoot = document.getElementById('contact-root');
         dom.lightbox = document.getElementById('image-lightbox');
         dom.lightboxImg = document.getElementById('lightbox-img');
@@ -1634,6 +1845,7 @@
         renderCV();
         renderSkills();
         renderProjects();
+        renderFinetune();
         renderContact();
 
         if (window.AICanvas && typeof AICanvas.init === 'function') {
