@@ -30,9 +30,11 @@ window.FENIX_CORPORATE = {
                 '11 cápsulas narradas con voz clonada Fenix (eleven_v4) activadas al pasar el ratón (hover-hold) con subtítulos karaoke estilo Reel.'
             ],
             tags: ['ROI', 'FinOps', 'Agentes IA', 'Sprint 5 días', 'EU AI Act', 'RGPD', 'HITL', 'MCP', 'Voz Fenix'],
+            voiceId: 'corp-roi-ai',
             demoUrl: 'https://roi-ai.corporate.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/ROI-AI',
             extraLinks: [
+                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' },
                 { label: 'Suite EU AI Act ↗', url: 'https://europa.fenix.ninja/herramientas' }
             ]
         }

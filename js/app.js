@@ -1348,12 +1348,21 @@
                             <p class="project-summary">${escapeHtml(m.summary)}</p>
                             ${featuresHtml}
                             <div class="cv-tags">${tagsHtml}</div>
+                            ${m.voiceId ? `<div class="card-voice-slot" data-voice-key="${escapeHtml(m.voiceId)}"></div>` : ''}
                         </div>
                         ${actionsHtml}
                     </article>
                 `;
             })
             .join('');
+
+        if (window.CORP_AUDIO && window.FENIX_VOICE_DATA) {
+            track.querySelectorAll('.card-voice-slot[data-voice-key]').forEach((slot) => {
+                const item = window.FENIX_VOICE_DATA[slot.dataset.voiceKey];
+                const card = slot.closest('.project-card');
+                if (item && card) window.CORP_AUDIO.mount(slot, item, { compact: true, hoverZoneEl: card });
+            });
+        }
 
         track.scrollLeft = 0;
     }
@@ -1503,12 +1512,21 @@
                             <p class="project-summary">${escapeHtml(item.summary)}</p>
                             ${featuresHtml}
                             <div class="cv-tags">${tagsHtml}</div>
+                            ${item.voiceId ? `<div class="card-voice-slot" data-voice-key="${escapeHtml(item.voiceId)}"></div>` : ''}
                         </div>
                         ${actionsHtml}
                     </article>
                 `;
             })
             .join('');
+
+        if (window.CORP_AUDIO && window.FENIX_VOICE_DATA) {
+            track.querySelectorAll('.card-voice-slot[data-voice-key]').forEach((slot) => {
+                const vItem = window.FENIX_VOICE_DATA[slot.dataset.voiceKey];
+                const card = slot.closest('.project-card');
+                if (vItem && card) window.CORP_AUDIO.mount(slot, vItem, { compact: true, hoverZoneEl: card });
+            });
+        }
 
         track.scrollLeft = 0;
     }

@@ -31,6 +31,7 @@ window.FENIX_FINETUNE = {
                 'Entrenamiento optimizado con precisión mixta (mixed_float16), salida float32, acumulación de gradientes y CosineDecay con warmup.'
             ],
             tags: ['Cross-Encoder', 'Fine-Tuning', 'Keras', 'KerasHub', 'TensorFlow', 'DeBERTa-v3', 'Hugging Face', 'scikit-learn', 'Mixed Precision', 'Swap + TTA', 'LLM-as-a-Judge'],
+            voiceId: 'lab-llm-judge',
             // Botones opcionales: solo se muestran en la tarjeta los que tengan URL definida
             hfUrl: 'https://huggingface.co/FenixBinario/fenix-ninja-llm-preference-classifier',
             colabUrl: null,
