@@ -20,7 +20,7 @@ window.FENIX_CORPORATE = {
                 { label: 'Subdominio', value: 'roi-ai.corporate.fenix.ninja' },
                 { label: 'Simulador', value: 'FinOps 36m · Multiplicador Agéntico' },
                 { label: 'Metodología', value: 'BUILD–LAUNCH–MANAGE + Sprint 5d' },
-                { label: 'Voz & UX', value: '11 audios Fenix (hover) + Reel CC' }
+                { label: 'Audio', value: '74 cápsulas interactivas + CC' }
             ],
             summary: 'Suite ejecutiva interactiva para pasar de pilotos aislados a despliegues de apps y agentes de IA en producción con retorno medible. Incluye simulador FinOps a 36 meses, asistente de arquitectura y runtime, Sprint IA de 5 días, auditoría inalterable RGPD / EU AI Act y 12 prompts de producción.',
             features: [
@@ -29,7 +29,7 @@ window.FENIX_CORPORATE = {
                 'Auditoría append-only, matriz HITL, radar de madurez 6 ejes y puente directo a la suite EU AI Act en europa.fenix.ninja.',
                 '11 cápsulas narradas con voz clonada Fenix (eleven_v4) activadas al pasar el ratón (hover-hold) con subtítulos karaoke estilo Reel.'
             ],
-            tags: ['ROI', 'FinOps', 'Agentes IA', 'Sprint 5 días', 'EU AI Act', 'RGPD', 'HITL', 'MCP', 'Voz Fenix'],
+            tags: ['ROI', 'FinOps', 'Agentes IA', 'Sprint 5 días', 'EU AI Act', 'RGPD', 'HITL', 'MCP', 'Audio Briefing'],
             voiceId: 'corp-roi-ai',
             demoUrl: 'https://roi-ai.corporate.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/ROI-AI',
