@@ -20,7 +20,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=20261217b">
+    <link rel="stylesheet" href="css/styles.css?v=20261217d">
 </head>
 <body>
     <!-- Canvas background / transition engine -->
@@ -62,6 +62,11 @@
             <div id="finetune-root"></div>
         </section>
 
+        <!-- #corporate -->
+        <section id="view-corporate" class="view-panel" aria-label="Corporate — ROI y Estrategia IA">
+            <div id="corporate-root"></div>
+        </section>
+
         <!-- #contact -->
         <section id="view-contact" class="view-panel" aria-label="Contacto">
             <div id="contact-root"></div>
@@ -98,7 +103,7 @@
                 type="text"
                 id="ai-input"
                 class="ai-command-input"
-                placeholder="comando (#cv, #projects, #lab-ai, #skills, #contact) o escribe texto..."
+                placeholder="comando (#cv, #projects, #lab-ai, #corporate, #skills, #contact) o escribe texto..."
                 autocomplete="off"
                 spellcheck="false"
                 aria-label="Barra de comandos"
@@ -112,6 +117,7 @@
             <button type="button" class="nav-chip" data-route="skills">#skills</button>
             <button type="button" class="nav-chip" data-route="projects">#projects</button>
             <button type="button" class="nav-chip" data-route="finetune">#Lab-AI</button>
+            <button type="button" class="nav-chip" data-route="corporate">#corporate</button>
             <button type="button" class="nav-chip" data-route="contact">#contact</button>
             <span class="nav-sep" aria-hidden="true"></span>
             <button type="button" class="nav-chip nav-chip--fx" data-command="#clear">#clear</button>
@@ -129,6 +135,7 @@
     <script src="js/skills-data.js?v=20261214"></script>
     <script src="js/projects-data.js?v=20261214f"></script>
     <script src="js/finetune-data.js?v=20261217c"></script>
-    <script src="js/app.js?v=20261217c"></script>
+    <script src="js/corporate-data.js?v=20261217d"></script>
+    <script src="js/app.js?v=20261217d"></script>
 </body>
 </html>

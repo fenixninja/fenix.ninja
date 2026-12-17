@@ -35,6 +35,12 @@
             title: 'Lab-AI — Fenix Ninja',
             panelId: 'view-finetune'
         },
+        corporate: {
+            hash: '#corporate',
+            label: 'CORPORATE',
+            title: 'Corporate — Fenix Ninja',
+            panelId: 'view-corporate'
+        },
         contact: {
             hash: '#contact',
             label: 'CONTACT',
@@ -73,6 +79,14 @@
         modelos: 'finetune',
         hf: 'finetune',
         huggingface: 'finetune',
+        corporate: 'corporate',
+        corp: 'corporate',
+        empresa: 'corporate',
+        empresas: 'corporate',
+        roi: 'corporate',
+        'roi-ai': 'corporate',
+        roiai: 'corporate',
+        finops: 'corporate',
         contact: 'contact',
         contacto: 'contact'
     };
@@ -95,6 +109,7 @@
         skillFormat: 'all',
         projectCategory: 'all',
         finetuneCategory: 'all',
+        corporateCategory: 'all',
         lightboxItems: [],
         lightboxIndex: 0
     };
@@ -112,6 +127,7 @@
         skillsRoot: null,
         projectsRoot: null,
         finetuneRoot: null,
+        corporateRoot: null,
         contactRoot: null,
         lightbox: null,
         lightboxImg: null,
@@ -1414,6 +1430,161 @@
         }, { passive: false });
     }
 
+    function corporateMatchesCategory(item, catId) {
+        if (catId === 'all') return true;
+        if (Array.isArray(item.categories)) return item.categories.includes(catId);
+        return item.category === catId;
+    }
+
+    function renderCorporateCards() {
+        const track = document.getElementById('corporate-track');
+        if (!track || !window.FENIX_CORPORATE) return;
+
+        const filtered = window.FENIX_CORPORATE.items
+            .filter((item) => corporateMatchesCategory(item, state.corporateCategory))
+            .slice()
+            .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+        if (!filtered.length) {
+            track.innerHTML = `<div class="view-card" style="width:100%;"><p class="view-lead">No hay soluciones corporativas en esta categoría todavía.</p></div>`;
+            return;
+        }
+
+        track.innerHTML = filtered
+            .map((item) => {
+                const mediaHtml = item.image
+                    ? `<figure class="project-media" data-lightbox-src="${escapeHtml(item.image)}" data-lightbox-caption="${escapeHtml(item.name)}">
+                           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy" decoding="async">
+                       </figure>`
+                    : '';
+                const specsHtml = Array.isArray(item.specs) && item.specs.length
+                    ? `<dl class="finetune-specs">${item.specs.map((s) => `
+                           <div class="finetune-spec">
+                               <dt>${escapeHtml(s.label)}</dt>
+                               <dd>${escapeHtml(s.value)}</dd>
+                           </div>
+                       `).join('')}</dl>`
+                    : '';
+                const featuresHtml = Array.isArray(item.features) && item.features.length
+                    ? `<ul class="project-features">${item.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('')}</ul>`
+                    : '';
+                const tagsHtml = (item.tags || [])
+                    .map((t) => `<span class="cv-tag">${escapeHtml(t)}</span>`)
+                    .join('');
+
+                const actionButtons = [];
+                if (item.demoUrl) {
+                    actionButtons.push(`<a class="project-btn project-btn--primary" href="${escapeHtml(item.demoUrl)}" target="_blank" rel="noopener noreferrer">Abrir ROI-AI ↗</a>`);
+                }
+                if (item.repoUrl) {
+                    actionButtons.push(`<a class="project-btn" href="${escapeHtml(item.repoUrl)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`);
+                }
+                if (Array.isArray(item.extraLinks) && item.extraLinks.length) {
+                    item.extraLinks.forEach((lnk) => {
+                        actionButtons.push(`<a class="project-btn" href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(lnk.label)}</a>`);
+                    });
+                }
+
+                const actionsHtml = actionButtons.length
+                    ? `<div class="project-actions">${actionButtons.join('')}</div>`
+                    : '';
+                const dateMeta = item.dateLabel ? `${escapeHtml(item.dateLabel)} · ` : '';
+
+                return `
+                    <article class="view-card project-card finetune-card">
+                        <div>
+                            <div class="project-head">
+                                <span class="project-cat">${dateMeta}${escapeHtml(item.categoryLabel)}</span>
+                                <span class="project-status">${escapeHtml(item.status)}</span>
+                            </div>
+                            <h2 class="project-name">${escapeHtml(item.name)}</h2>
+                            ${mediaHtml}
+                            ${specsHtml}
+                            <p class="project-summary">${escapeHtml(item.summary)}</p>
+                            ${featuresHtml}
+                            <div class="cv-tags">${tagsHtml}</div>
+                        </div>
+                        ${actionsHtml}
+                    </article>
+                `;
+            })
+            .join('');
+
+        track.scrollLeft = 0;
+    }
+
+    function stepCorporateTrack(delta) {
+        const track = document.getElementById('corporate-track');
+        if (!track) return;
+        track.scrollBy({ left: delta * 460, behavior: 'smooth' });
+    }
+
+    function renderCorporate() {
+        if (!dom.corporateRoot || !window.FENIX_CORPORATE) return;
+        const { categories, items } = window.FENIX_CORPORATE;
+
+        const catBtns = categories
+            .map((c) => {
+                const count = items.filter((item) => corporateMatchesCategory(item, c.id)).length;
+                return `<button type="button" class="skill-filter-btn${c.id === state.corporateCategory ? ' is-active' : ''}" data-corporate-cat="${c.id}">${escapeHtml(c.label)} (${count})</button>`;
+            })
+            .join('');
+
+        const countLabel = items.length === 1 ? '1 plataforma' : `${items.length} plataformas`;
+
+        dom.corporateRoot.innerHTML = `
+            <div class="skills-shell">
+                <div class="skills-toolbar">
+                    <div class="skills-filters" role="group" aria-label="Filtrar soluciones Corporate">
+                        ${catBtns}
+                    </div>
+                    <span class="cv-section-note">${countLabel} · corporate.fenix.ninja</span>
+                </div>
+
+                <div class="skills-track-wrap">
+                    <button type="button" id="corporate-prev" class="cv-arrow prev" aria-label="Elemento anterior">←</button>
+                    <div id="corporate-track" class="skills-track"></div>
+                    <button type="button" id="corporate-next" class="cv-arrow next" aria-label="Siguiente elemento">→</button>
+                </div>
+            </div>
+        `;
+
+        renderCorporateCards();
+
+        const prevBtn = document.getElementById('corporate-prev');
+        const nextBtn = document.getElementById('corporate-next');
+        if (prevBtn) prevBtn.addEventListener('click', () => stepCorporateTrack(-1));
+        if (nextBtn) nextBtn.addEventListener('click', () => stepCorporateTrack(1));
+
+        dom.corporateRoot.addEventListener('click', (e) => {
+            const catBtn = e.target.closest('[data-corporate-cat]');
+            if (catBtn) {
+                state.corporateCategory = catBtn.dataset.corporateCat;
+                dom.corporateRoot.querySelectorAll('[data-corporate-cat]').forEach((b) => b.classList.toggle('is-active', b === catBtn));
+                renderCorporateCards();
+            }
+        });
+
+        window.addEventListener('wheel', (e) => {
+            if (state.currentRoute !== 'corporate' || !isDesktopHorizontal()) return;
+            if (dom.lightbox && dom.lightbox.classList.contains('is-open')) return;
+            if (e.target.closest('.nav-chips') || e.target.closest('.skills-toolbar')) return;
+            if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+
+            const card = e.target.closest('.project-card');
+            if (card && card.scrollHeight > card.clientHeight + 4) {
+                const atTop = card.scrollTop <= 0 && e.deltaY < 0;
+                const atBottom = card.scrollTop + card.clientHeight >= card.scrollHeight - 4 && e.deltaY > 0;
+                if (!atTop && !atBottom) return;
+            }
+
+            const track = document.getElementById('corporate-track');
+            if (!track) return;
+            e.preventDefault();
+            track.scrollLeft += e.deltaY * 1.25;
+        }, { passive: false });
+    }
+
     function renderSkills() {
         if (!dom.skillsRoot || !window.FENIX_SKILLS) return;
 
@@ -1564,6 +1735,7 @@
         dom.body.classList.toggle('route-skills', normalizedKey === 'skills');
         dom.body.classList.toggle('route-projects', normalizedKey === 'projects');
         dom.body.classList.toggle('route-finetune', normalizedKey === 'finetune');
+        dom.body.classList.toggle('route-corporate', normalizedKey === 'corporate');
         updateActiveNav(normalizedKey);
 
         // Returning to Home: hide panels, wake canvas and restore logo
@@ -1572,7 +1744,7 @@
             dom.body.classList.remove('has-view', 'is-transitioning');
             showPanel(null);
             setEngineBadge('live');
-            setFeedback('Escribe #cv, #skills, #projects, #lab-ai, #contact o #help');
+            setFeedback('Escribe #cv, #skills, #projects, #lab-ai, #corporate, #contact o #help');
 
             if (window.AICanvas) {
                 AICanvas.resume();
@@ -1626,7 +1798,7 @@
         const withoutHash = lower.replace(/^#/, '');
 
         if (withoutHash === 'help' || withoutHash === '?') {
-            setFeedback('Rutas: #home #cv #skills #projects #lab-ai #contact · FX: #galaxy #ring #countdown #explode #clear');
+            setFeedback('Rutas: #home #cv #skills #projects #lab-ai #corporate #contact · FX: #galaxy #ring #countdown #explode #clear');
             return;
         }
 
@@ -1640,7 +1812,7 @@
             state.currentRoute = 'home';
             document.title = ROUTES.home.title;
             updateActiveNav('home');
-            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv', 'route-skills', 'route-projects', 'route-finetune');
+            dom.body.classList.remove('has-view', 'is-transitioning', 'route-cv', 'route-skills', 'route-projects', 'route-finetune', 'route-corporate');
             showPanel(null);
             if (window.location.hash !== ROUTES.home.hash) {
                 window.history.pushState(null, '', ROUTES.home.hash);
@@ -1813,6 +1985,9 @@
             } else if (!isTyping && state.currentRoute === 'finetune' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
                 e.preventDefault();
                 stepFinetuneTrack(e.key === 'ArrowRight' ? 1 : -1);
+            } else if (!isTyping && state.currentRoute === 'corporate' && isDesktopHorizontal() && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+                e.preventDefault();
+                stepCorporateTrack(e.key === 'ArrowRight' ? 1 : -1);
             } else if (e.key === 'Escape' && !isTyping && state.currentRoute !== 'home') {
                 navigateTo('home', { animate: false, updateHash: true });
             }
@@ -1831,6 +2006,7 @@
         dom.skillsRoot = document.getElementById('skills-root');
         dom.projectsRoot = document.getElementById('projects-root');
         dom.finetuneRoot = document.getElementById('finetune-root');
+        dom.corporateRoot = document.getElementById('corporate-root');
         dom.contactRoot = document.getElementById('contact-root');
         dom.lightbox = document.getElementById('image-lightbox');
         dom.lightboxImg = document.getElementById('lightbox-img');
@@ -1846,6 +2022,7 @@
         renderSkills();
         renderProjects();
         renderFinetune();
+        renderCorporate();
         renderContact();
 
         if (window.AICanvas && typeof AICanvas.init === 'function') {

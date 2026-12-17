@@ -528,7 +528,8 @@ body.is-transitioning .views-shell {
     body.route-cv .views-shell,
     body.route-skills .views-shell,
     body.route-projects .views-shell,
-    body.route-finetune .views-shell {
+    body.route-finetune .views-shell,
+    body.route-corporate .views-shell {
         overflow: hidden;
         padding: 4.25rem 0 calc(var(--dock-height) + 1.25rem);
     }
@@ -536,7 +537,8 @@ body.is-transitioning .views-shell {
     #view-cv.view-panel,
     #view-skills.view-panel,
     #view-projects.view-panel,
-    #view-finetune.view-panel {
+    #view-finetune.view-panel,
+    #view-corporate.view-panel {
         max-width: 100%;
         width: 100%;
         height: 100%;
@@ -545,7 +547,8 @@ body.is-transitioning .views-shell {
     #view-cv #cv-root,
     #view-skills #skills-root,
     #view-projects #projects-root,
-    #view-finetune #finetune-root {
+    #view-finetune #finetune-root,
+    #view-corporate #corporate-root {
         height: 100%;
     }
 
