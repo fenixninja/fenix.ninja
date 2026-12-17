@@ -66,6 +66,35 @@ window.FENIX_CORPORATE = {
             extraLinks: [
                 { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
             ]
+        },
+        {
+            id: 'corporate-ai-mcp',
+            name: 'corporate-ai-mcp · Servidor MCP FinOps & QualityOps',
+            date: '2026-12-17',
+            dateLabel: 'Dic 2026',
+            category: 'strategy',
+            categories: ['roi', 'strategy', 'compliance'],
+            categoryLabel: 'MCP Server · 100 % Local (0 bytes out)',
+            status: 'Open Source · MIT',
+            image: null,
+            specs: [
+                { label: 'Herramientas', value: '8 tools deterministas + 2 prompts' },
+                { label: 'Auditoría', value: 'Escáner local de repos QualityOps' },
+                { label: 'FinOps', value: 'ROI 36m · Payback · Sprint 5 días' },
+                { label: 'Privacidad', value: 'stdio 100 % local · 0 bytes out' }
+            ],
+            summary: 'Servidor MCP (Model Context Protocol) 100 % local y determinista que lleva las calculadoras de ROI-AI y el auditor de QualityOps directamente a Cursor, Claude Desktop, VS Code y Antigravity sin enviar datos fuera de tu máquina.',
+            features: [
+                'Auditoría local de repositorios (CI/CD, tests, lockfiles, higiene de secretos .env, AppSec y gobernanza) en modo solo lectura.',
+                'Cálculo exacto de ROI a 36 meses, coste anual del ruido de alertas AppSec, banda DORA y validación de matrices RACI.',
+                'Generador de esquemas JSON append-only con prev_hash, redacción PII y políticas HITL listas para producción.'
+            ],
+            tags: ['MCP', 'stdio', 'FinOps', 'QualityOps', 'AppSec', 'DORA', '0 bytes out', 'TypeScript'],
+            demoUrl: 'https://corporate.fenix.ninja/',
+            repoUrl: 'https://github.com/fenixninja/corporate-ai-mcp',
+            extraLinks: [
+                { label: 'eu-ai-act-mcp ↗', url: 'https://github.com/fenixninja/eu-ai-act-mcp' }
+            ]
         }
     ]
 };
