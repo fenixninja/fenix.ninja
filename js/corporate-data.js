@@ -37,6 +37,35 @@ window.FENIX_CORPORATE = {
                 { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' },
                 { label: 'Suite EU AI Act ↗', url: 'https://europa.fenix.ninja/herramientas' }
             ]
+        },
+        {
+            id: 'qualityops-2026',
+            name: 'QualityOps 2026 · Calidad, QA IA y AppSec',
+            date: '2026-12-17',
+            dateLabel: 'Dic 2026',
+            category: 'compliance',
+            categories: ['compliance', 'strategy', 'roi'],
+            categoryLabel: 'Ingeniería · QA IA & AppSec',
+            status: 'Live · corporate.fenix.ninja',
+            image: null,
+            specs: [
+                { label: 'Subdominio', value: 'qualityops.corporate.fenix.ninja' },
+                { label: 'Laboratorios', value: 'Ruido alertas · Radar · DORA' },
+                { label: 'Seguridad IA', value: 'OWASP LLM + Matriz RACI' },
+                { label: 'Audio', value: '11 cápsulas interactivas + CC' }
+            ],
+            summary: 'Plataforma ejecutiva y técnica para controlar la calidad y la seguridad cuando más de la mitad del código se genera con IA. Incluye calculadoras de coste de falsos positivos y fuga de defectos, flujo SDD/TDD, matriz RACI editable, evaluador DORA y auditoría append-only.',
+            features: [
+                'Lente de Rol Ejecutivo (CTO, QA Lead, CISO, Staff Dev) y radiografía visual 10×10 del pulso de calidad 2026.',
+                'Calculadora anual del coste del ruido de alertas (49 % falsos positivos) y fuga de defectos a producción.',
+                'Radar de madurez QualityOps (6 ejes), evaluador DORA, matriz OWASP para código/agentes IA y 14 prompts operativos.'
+            ],
+            tags: ['QualityOps', 'QA IA', 'AppSec', 'DORA', 'OWASP LLM', 'RACI', 'Audio Briefing'],
+            demoUrl: 'https://qualityops.corporate.fenix.ninja/',
+            repoUrl: 'https://github.com/fenixninja/qualityops',
+            extraLinks: [
+                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
+            ]
         }
     ]
 };
