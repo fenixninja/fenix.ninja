@@ -3,10 +3,10 @@
 window.FENIX_VOICE_DATA = {
   'corp-roi-ai': {
     id: 'corp-roi-ai',
-    title: 'Pitch · ROI-AI (corporate.fenix.ninja)',
-    src: 'src/audio/corp-roi-ai.mp3',
+    title: 'Pitch · Retorno de IA en Equipos (corporate.fenix.ninja)',
+    src: 'src/audio/corp-roi-ai.mp3?v=2',
     script:
-      '[warmly] ROI-AI nace para responder una pregunta directa de cualquier comité de dirección: cuándo devuelve dinero un agente de inteligencia artificial. [confident] Incluye simulador FinOps a treinta y seis meses, sprint de cinco días, auditoría inalterable y puente directo con nuestra suite europea.'
+      '[curious] ¿Cuánto dinero devuelve de verdad implementar inteligencia artificial en tus equipos... y en cuántos meses se paga sola? [confident] Esta plataforma nace justo para responderlo con números reales: simulador financiero a tres años, sprint de cinco días para validar el primer flujo, auditoría inalterable y conexión directa con nuestra suite europea.'
   },
   'lab-llm-judge': {
     id: 'lab-llm-judge',
