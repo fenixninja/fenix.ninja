@@ -95,6 +95,35 @@ window.FENIX_CORPORATE = {
             extraLinks: [
                 { label: 'eu-ai-act-mcp ↗', url: 'https://github.com/fenixninja/eu-ai-act-mcp' }
             ]
+        },
+        {
+            id: 'streaming-rag',
+            name: 'Streaming RAG & Datos Vivos en Producción',
+            date: '2026-12-18',
+            dateLabel: 'Dic 2026',
+            category: 'strategy',
+            categories: ['strategy', 'compliance'],
+            categoryLabel: 'Arquitectura · Datos Vivos & RAG',
+            status: 'Live · corporate.fenix.ninja',
+            image: null,
+            specs: [
+                { label: 'Subdominio', value: 'rag.corporate.fenix.ninja' },
+                { label: 'Retrieval', value: 'Híbrido (Denso + BM25 + RRF)' },
+                { label: 'Seguridad', value: 'ACL Pre-filtro · Sin zombis' },
+                { label: 'Audio', value: '7 cápsulas interactivas + CC' }
+            ],
+            summary: 'Arquitectura abierta agnóstica de proveedor para alimentar agentes con datos frescos en tiempo real: chunking, tombstones, caché semántica, presupuesto de latencia, evaluación RAGAS/Recall@K y permisos en pre-filtro.',
+            features: [
+                'Criterio pragmático cero humo: cuándo basta un webhook + pgvector y cuándo compensa CDC + streaming.',
+                'Laboratorios interactivos de Chunking, Búsqueda Híbrida, Caché Semántica, Waterfall de latencia y OpenTelemetry.',
+                '14 prompts de producción, 32 conceptos clave y plan pragmático de despliegue en 90 días.'
+            ],
+            tags: ['RAG', 'Data Streaming', 'Hybrid Search', 'RAGAS', 'OpenTelemetry', 'ACL Pre-filter'],
+            demoUrl: 'https://rag.corporate.fenix.ninja/',
+            repoUrl: 'https://github.com/fenixninja/rag',
+            extraLinks: [
+                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
+            ]
         }
     ]
 };
