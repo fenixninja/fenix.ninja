@@ -37,3 +37,13 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 3. **`css/styles.css`**: añadir `body.route-<ruta> .views-shell`, `#view-<ruta>.view-panel` y `#view-<ruta> #<ruta>-root` dentro de `@media (min-width: 961px)`.
 4. **Botones de tarjetas**: siempre opcionales/configurables por ítem (no forzar botones cuya URL sea `null` o no esté definida).
 5. **Verificación**: revisar `grep` de las rutas hermanas (`route-projects`, `view-projects`) para no dejar ninguna regla CSS/JS atrás antes de entregar.
+
+## 5. Reglas de Voz, Copywriting y Diseño de Audio (`fenix.ninja` y subdominios)
+- **Copywriting para el oído (español natural):**
+  - **Prohibido** escribir siglas toscas o literales en los guiones (nunca decir `ROI-AI`, `PDF`, `HTML`, `guía` ni URLs crudas). Expresar el concepto de forma directa y humana (*«calcular el retorno real de implementar inteligencia artificial en tus equipos»*, *«el retorno»*).
+  - Usar ElevenLabs `eleven_v4` (`ELEVENLABS_VOICE_ID=go2sPdhRA6jSLdwGHf8d`, `mp3_44100_128`, `language_code: "es"`, `stability: 0.50`, `similarity_boost: 0.78`) con Audio Tags (`[warmly]`, `[curious]`, `[confident]`, `[serious]`, `[dramatic]`, `[softly]`) y limpiar `[...]` en subtítulos y transcripciones.
+- **Diseño visual del reproductor (minimalista ejecutivo):**
+  - **Prohibido** mostrar badges redundantes o cutres como `VOZ FENIX` o pills de estado (`HOVER / FOCUS`) en el reproductor, chips, specs o métricas. En metadatos usar solo *Audio Briefing* o *Cápsulas de audio*.
+  - Composición obligatoria de cabecera: botón circular **Play/Pause** (`#F25C1F`) + **micro-ecualizador animado de 3 barras** (`.voice-eq` en `#F25C1F`) + título limpio.
+  - Controles: barra de progreso a 60 fps, `-10s`, `+10s`, velocidad (`1x / 1.25x / 1.5x / 2x`), `CC` (subtítulos karaoke Reel con palabra activa en `#F25C1F`) y `Texto` desplegable.
+  - Comportamiento: motor singleton global (nunca se solapan dos voces) con **Hover + Focus estricto (hold)**, reanudación en el segundo exacto donde se pausó y fijado manual al pulsar Play.
