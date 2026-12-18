@@ -47,3 +47,10 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
   - Composición obligatoria de cabecera: botón circular **Play/Pause** (`#F25C1F`) + **micro-ecualizador animado de 3 barras** (`.voice-eq` en `#F25C1F`) + título limpio.
   - Controles: barra de progreso a 60 fps, `-10s`, `+10s`, velocidad (`1x / 1.25x / 1.5x / 2x`), `CC` (subtítulos karaoke Reel con palabra activa en `#F25C1F`) y `Texto` desplegable.
   - Comportamiento: motor singleton global (nunca se solapan dos voces) con **Hover + Focus estricto (hold)**, reanudación en el segundo exacto donde se pausó y fijado manual al pulsar Play.
+
+## 6. Sistema Responsive Fluido (`fenix-shell`, `360px` → `2560×1440` / 4K) para subdominios
+- **Contenedor fluido único:** usar `.fenix-shell` (`width: 100%; max-width: min(1840px, 95vw); margin-inline: auto; padding-inline: clamp(14px, 2.2vw, 40px);`) y `overflow-x: clip` en `html, body`. Nunca fijar `1240px / 1280px` dejando huecos muertos en QHD/4K.
+- **5 tramos de densidad:** `<=640px` (móvil 1 col), `641–1024px` (tablet 2 cols), `1025–1599px` (FHD 2–3 cols), `>=1600px` (QHD `2560×1440` 3–4 cols + tipografía fluida `clamp()`), `>=2200px` (Ultrawide/4K).
+- **Header compacto (`<=64px`) + Drawer móvil:** en `<=1024px`, la navegación multipestaña se despliega desde un botón menú / drawer limpio (patrón `europa.fenix.ninja`); nunca bloquear `130–210px` con un header sticky gigante ni poner heroes de `500px+` sobre la barra de navegación.
+- **SVGs y tablas legibles:** `min-width` legible en móvil dentro de `.svg-wrap` / `.table-wrap` con pista visual táctil (`← desliza →`); en QHD escalan al 100% del contenedor.
+- **Verificación obligatoria:** auditoría Playwright en 6 resoluciones (`360×800`, `390×844`, `768×1024`, `1280×720`, `1920×1080`, `2560×1440`) con `0px` de overflow y `0` errores JS.
