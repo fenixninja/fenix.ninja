@@ -78,7 +78,7 @@ window.FENIX_CORPORATE = {
             status: 'Open Source · MIT',
             image: null,
             specs: [
-                { label: 'Herramientas', value: '8 tools deterministas + 2 prompts' },
+                { label: 'Herramientas', value: '10 tools deterministas + 2 prompts' },
                 { label: 'Auditoría', value: 'Escáner local de repos QualityOps' },
                 { label: 'FinOps', value: 'ROI 36m · Payback · Sprint 5 días' },
                 { label: 'Privacidad', value: 'stdio 100 % local · 0 bytes out' }
@@ -87,7 +87,7 @@ window.FENIX_CORPORATE = {
             features: [
                 'Auditoría local de repositorios (CI/CD, tests, lockfiles, higiene de secretos .env, AppSec y gobernanza) en modo solo lectura.',
                 'Cálculo exacto de ROI a 36 meses, coste anual del ruido de alertas AppSec, banda DORA y validación de matrices RACI.',
-                'Generador de esquemas JSON append-only con prev_hash, redacción PII y políticas HITL listas para producción.'
+                'Generador de esquemas JSON append-only con prev_hash, evaluador CISO de Pentesting Agéntico (4 miedos 2026) y scorecard de proveedores IA.'
             ],
             tags: ['MCP', 'stdio', 'FinOps', 'QualityOps', 'AppSec', 'DORA', '0 bytes out', 'TypeScript'],
             demoUrl: 'https://corporate.fenix.ninja/',
