@@ -52,5 +52,11 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 - **Contenedor fluido único:** usar `.fenix-shell` (`width: 100%; max-width: min(1840px, 95vw); margin-inline: auto; padding-inline: clamp(14px, 2.2vw, 40px);`) y `overflow-x: clip` en `html, body`. Nunca fijar `1240px / 1280px` dejando huecos muertos en QHD/4K.
 - **5 tramos de densidad:** `<=640px` (móvil 1 col), `641–1024px` (tablet 2 cols), `1025–1599px` (FHD 2–3 cols), `>=1600px` (QHD `2560×1440` 3–4 cols + tipografía fluida `clamp()`), `>=2200px` (Ultrawide/4K).
 - **Header compacto (`<=64px`) + Drawer móvil:** en `<=1024px`, la navegación multipestaña se despliega desde un botón menú / drawer limpio (patrón `europa.fenix.ninja`); nunca bloquear `130–210px` con un header sticky gigante ni poner heroes de `500px+` sobre la barra de navegación.
-- **SVGs y tablas legibles:** `min-width` legible en móvil dentro de `.svg-wrap` / `.table-wrap` con pista visual táctil (`← desliza →`); en QHD escalan al 100% del contenedor.
+- **SVGs y tablas legibles:** `min-width` legible en móvil dentro de `.svg-wrap` / `.table-wrap` con pista visual táctil (`← desliza →`); en QHD escalan con tope `max-width` limpio (`640–960px`) para evitar textos sobredimensionados y usando siempre pistas oscuras (`rgba(242,242,240,0.08)`), nunca `#F1F5F9` claro bajo texto `#F2F2F0`.
+- **Botones de navegación y filtros cuadrados:** usar `border-radius: 8px` (nunca píldoras `999px`) y logo oficial `src/logo_unicorn-bg.png` en las cabeceras de todos los subdominios.
 - **Verificación obligatoria:** auditoría Playwright en 6 resoluciones (`360×800`, `390×844`, `768×1024`, `1280×720`, `1920×1080`, `2560×1440`) con `0px` de overflow y `0` errores JS.
+
+## 7. CV Interactivo — Capacidades & Stack 2026 (`#cv-slide-stack`)
+- Definido en `js/cv-data.js` (`stackDomains` y `stackConcepts`, 26 conceptos curados en 6 dominios) y renderizado por `initCvStackInspector()` en `js/app.js`.
+- **Patrón obligatorio:** panel inspector dividido — arriba filtros de dominio + botones de conceptos (`8px`) y abajo visor fijo de 3 bloques (*Qué es · Impacto en producción · Prueba viva* con enlace directo a la suite live o repo correspondiente).
+- Para añadir o actualizar un concepto basta editar `stackConcepts` en `js/cv-data.js` y subir `?v=YYYYMMDDx` en `index.html`.
