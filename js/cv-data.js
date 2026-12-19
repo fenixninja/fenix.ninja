@@ -16,6 +16,257 @@ window.FENIX_CV = {
             'IoT, Cloud, Robótica y dispositivos Cyborg'
         ]
     },
+    stackDomains: [
+        { id: 'all', label: 'Todos (26)' },
+        { id: 'ia', label: 'IA & Agentes' },
+        { id: 'finops', label: 'FinOps & ROI' },
+        { id: 'appsec', label: 'QualityOps & AppSec' },
+        { id: 'rag', label: 'Streaming RAG' },
+        { id: 'eu', label: 'EU AI Act' },
+        { id: 'core', label: 'Hardware & Core' }
+    ],
+    stackConcepts: [
+        // 1. IA & Agentes (5)
+        {
+            id: 'mcp',
+            domain: 'ia',
+            label: 'MCP (0 bytes out)',
+            what: 'Model Context Protocol: estándar abierto para conectar IDEs y agentes con herramientas deterministas y fuentes de datos locales.',
+            impact: 'Diseño servidores MCP 100 % locales en TypeScript (stdio) que ejecutan auditorías, FinOps y checklists sin enviar código ni datos sensibles fuera de la máquina.',
+            proofLabel: 'corporate-ai-mcp (10 tools)',
+            proofUrl: 'https://github.com/fenixninja/corporate-ai-mcp'
+        },
+        {
+            id: 'hitl',
+            domain: 'ia',
+            label: 'Guardrails & HITL',
+            what: 'Human-in-the-Loop determinista: barreras de ejecución que pausan acciones irreversibles, financieras o críticas hasta obtener firma humana.',
+            impact: 'Separo la exploración del agente de la decisión final: el 81 % de equipos activos exige control humano antes de actuar en producción.',
+            proofLabel: 'QualityOps · Gobernanza IA',
+            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+        },
+        {
+            id: 'lora',
+            domain: 'ia',
+            label: 'Fine-Tuning & LoRA',
+            what: 'Adaptación ligera de pesos de un LLM mediante matrices de bajo rango para fijar estilo, formato estructurado o terminología de dominio.',
+            impact: 'Lo aplico únicamente para tono y estructura estable; nunca para hechos cambiantes (evitando olvido catastrófico), delegando el conocimiento vivo a RAG.',
+            proofLabel: 'Laboratorio #finetune',
+            proofUrl: 'https://fenix.ninja/#finetune'
+        },
+        {
+            id: 'multiagent',
+            domain: 'ia',
+            label: 'Multi-Agente & A2A',
+            what: 'Orquestación de agentes especializados que descomponen tareas complejas y se comunican con protocolos estándar (MCP y Agent-to-Agent).',
+            impact: 'Solo despliego multi-agente cuando un workflow determinista no basta; aplico límites de pasos, circuit breakers y presupuestos estrictos por tarea.',
+            proofLabel: 'ROI-AI · Arquitectura',
+            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+        },
+        {
+            id: 'voice-rt',
+            domain: 'ia',
+            label: 'Voz Tiempo Real (TTS)',
+            what: 'Interfaces conversacionales de baja latencia combinando reconocimiento de voz, síntesis neuronal y sincronización de subtítulos palabra a palabra.',
+            impact: 'Implemento motores de Audio Briefing en el ecosistema fenix.ninja con activación por foco, barra a 60 fps y cero dependencia de frameworks pesados.',
+            proofLabel: 'Hub corporate.fenix.ninja',
+            proofUrl: 'https://corporate.fenix.ninja/'
+        },
+        // 2. FinOps & ROI (4)
+        {
+            id: 'roi-36m',
+            domain: 'finops',
+            label: 'ROI IA a 36 meses',
+            what: 'Modelado financiero de retorno real incluyendo CAPEX, mantenimiento, multiplicador de tokens de agentes, payback y cost-to-serve unitario.',
+            impact: 'Convierte debates de «innovación» en business cases defendibles ante CFOs, separando pilotos de PowerPoint de flujos rentables en producción.',
+            proofLabel: 'Simulador ROI-AI 36m',
+            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+        },
+        {
+            id: 'model-routing',
+            domain: 'finops',
+            label: 'Model Routing',
+            what: 'Enrutamiento dinámico que envía consultas simples a modelos económicos rápidos y reserva modelos de razonamiento solo para casos complejos.',
+            impact: 'Reduce entre un 40 % y un 70 % la factura mensual de inferencia sin degradar calidad ni precisión en tareas críticas.',
+            proofLabel: 'ROI-AI · FinOps',
+            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+        },
+        {
+            id: 'prompt-caching',
+            domain: 'finops',
+            label: 'Prompt & Semantic Cache',
+            what: 'Reutilización de prefijos de sistema y respuestas previas con alta similitud coseno en Redis o tópicos compactados por tenant_id.',
+            impact: 'Recorta la latencia P95 por debajo del segundo y evita pagar dos veces por razonar el mismo contexto corporativo.',
+            proofLabel: 'Streaming RAG · Caché',
+            proofUrl: 'https://rag.corporate.fenix.ninja/'
+        },
+        {
+            id: 'sprint-5d',
+            domain: 'finops',
+            label: 'Sprint IA de 5 días',
+            what: 'Metodología de aterrizaje rápido (Lunes Entender → Viernes Testear) con métrica unitaria, umbral HITL y criterio Go/No-Go desde el día 1.',
+            impact: 'Evita meses de arquitectura especulativa validando viabilidad técnica, costes y adopción real en una sola semana.',
+            proofLabel: 'ROI-AI · Sprint 5 días',
+            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+        },
+        // 3. QualityOps & AppSec (5)
+        {
+            id: 'agentic-pentest',
+            domain: 'appsec',
+            label: 'Pentesting Agéntico',
+            what: 'Uso controlado de agentes IA para profundizar en lógica de negocio y zonas sin explorar en AppSec bajo supervisión humana (HITL).',
+            impact: 'Resuelve el 55 % de Shadow AI ofensivo atacando los 4 miedos CISO: privacidad (41 %), scope (30 %), evidencias (23 %) y control humano (81 %).',
+            proofLabel: 'QualityOps · AppSec 2026',
+            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+        },
+        {
+            id: 'append-only',
+            domain: 'appsec',
+            label: 'Trazas Append-Only',
+            what: 'Registro inalterable de auditoría externo al LLM con cadena hash (prev_hash + firma), redacción PII y spans OpenTelemetry.',
+            impact: 'Garantiza evidencia forense verificable de cada decisión, chunk recuperado y acción de un agente sin depender del autodiagnóstico del modelo.',
+            proofLabel: 'QualityOps · Trazas JSON',
+            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+        },
+        {
+            id: 'dora-gates',
+            domain: 'appsec',
+            label: 'DORA & Quality Gates',
+            what: 'Integración de métricas DORA (frecuencia, lead time, CFR, MTTR) con puertas automáticas de calidad y seguridad en CI/CD.',
+            impact: 'Frena la fuga de defectos y el 49 % de ruido de falsos positivos en equipos donde más del 53 % del código ya es asistido por IA.',
+            proofLabel: 'QualityOps · Labs DORA',
+            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+        },
+        {
+            id: 'raci-nhi',
+            domain: 'appsec',
+            label: 'RACI & Identidades NHI',
+            what: 'Gobierno explícito de riesgo de release (1 Accountable por decisión) combinado con tokens efímeros OIDC de mínimo privilegio para agentes.',
+            impact: 'Elimina API keys eternas y zonas grises entre ingeniería, QA y AppSec al desplegar flujos autónomos.',
+            proofLabel: 'QualityOps · Matriz RACI',
+            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+        },
+        {
+            id: 'owasp-llm',
+            domain: 'appsec',
+            label: 'OWASP LLM & Slopsquatting',
+            what: 'Defensa frente a Prompt Injection indirecta, fuga de PII, agencia excesiva y paquetes alucinados por LLMs en dependencias.',
+            impact: 'Blinda pipelines de código IA con SBOM, verificación de dependencias, delimitadores de contexto y escaneo automatizado en PR.',
+            proofLabel: 'QualityOps · OWASP IA',
+            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+        },
+        // 4. Streaming RAG (4)
+        {
+            id: 'cdc-tombstones',
+            domain: 'rag',
+            label: 'CDC & Tombstones',
+            what: 'Captura de cambios en tiempo real (Debezium/Kafka/Flink) propagando eventos DELETE (tombstones) al Vector Store.',
+            impact: 'Erradica los «embeddings zombis» y asegura cumplimiento del derecho al olvido (RGPD) cuando los datos mutan cada segundo.',
+            proofLabel: 'Streaming RAG · Ingesta',
+            proofUrl: 'https://rag.corporate.fenix.ninja/'
+        },
+        {
+            id: 'hybrid-rrf',
+            domain: 'rag',
+            label: 'Búsqueda Híbrida (RRF)',
+            what: 'Combinación de búsqueda semántica densa y léxica BM25 fusionadas con Reciprocal Rank Fusion y Cross-Encoder Reranking.',
+            impact: 'Recupera con precisión tanto intención semántica como códigos exactos, SKUs o números de expediente donde los embeddings puros fallan.',
+            proofLabel: 'Streaming RAG · Simulador RRF',
+            proofUrl: 'https://rag.corporate.fenix.ninja/'
+        },
+        {
+            id: 'acl-prefilter',
+            domain: 'rag',
+            label: 'ACL Pre-Filtering',
+            what: 'Aplicación de permisos por rol y tenant directamente dentro del índice vectorial antes del ranking y del prompt.',
+            impact: 'Impide fugas de documentos confidenciales hacia el LLM que el post-filtrado tradicional no puede evitar.',
+            proofLabel: 'Streaming RAG · Seguridad ACL',
+            proofUrl: 'https://rag.corporate.fenix.ninja/'
+        },
+        {
+            id: 'ragas-eval',
+            domain: 'rag',
+            label: 'RAGAS & Faithfulness',
+            what: 'Evaluación continua en CI/CD (Golden Dataset + Recall@K, MRR, nDCG y fidelidad al contexto) para detectar regresiones silenciosas.',
+            impact: 'Bloquea despliegues automáticamente si cae la fidelidad o suben las alucinaciones tras cambiar chunking o modelo.',
+            proofLabel: 'Streaming RAG · Evaluación',
+            proofUrl: 'https://rag.corporate.fenix.ninja/'
+        },
+        // 5. EU AI Act & Legal (4)
+        {
+            id: 'ria-class',
+            domain: 'eu',
+            label: 'Clasificación RIA',
+            what: 'Árbol de decisión del Reglamento (UE) 2024/1689 para determinar rol (Proveedor/Responsable), exclusiones Art. 2 y nivel de riesgo.',
+            impact: 'Evita bloqueos legales de última hora identificando obligaciones de Alto Riesgo y EIDF/FRIA desde la fase de diseño.',
+            proofLabel: 'Europa · Clasificador RIA',
+            proofUrl: 'https://europa.fenix.ninja/herramientas'
+        },
+        {
+            id: 'aesia-508',
+            domain: 'eu',
+            label: 'Checklists AESIA (508)',
+            what: 'Autoevaluación estructurada de 508 medidas de madurez (L1–L9) alineadas con las guías oficiales de la AESIA.',
+            impact: 'Traduce artículos legales en controles de ingeniería medibles, trazables y exportables para auditoría interna.',
+            proofLabel: 'Europa · 12 Checklists',
+            proofUrl: 'https://europa.fenix.ninja/herramientas/checklists'
+        },
+        {
+            id: 'anexo-iv',
+            domain: 'eu',
+            label: 'Anexo IV & Custodia 10a',
+            what: 'Documentación técnica obligatoria de sistemas de Alto Riesgo y custodia de evidencias durante 10 años con trazabilidad de cambios.',
+            impact: 'Integra Compliance-as-Code en el repositorio para generar artefactos auditables sin frenar entregas.',
+            proofLabel: 'europa.fenix.ninja',
+            proofUrl: 'https://europa.fenix.ninja/'
+        },
+        {
+            id: 'local-first',
+            domain: 'eu',
+            label: 'Soberanía & Local-First',
+            what: 'Arquitecturas 100 % client-side o privadas donde los datos críticos nunca abandonan el dispositivo ni entrenan modelos externos.',
+            impact: 'Responde directamente a la barrera nº 1 del mercado (41 % privacidad y residencia de datos) en banca, industria y sector público.',
+            proofLabel: 'Hub corporate.fenix.ninja',
+            proofUrl: 'https://corporate.fenix.ninja/'
+        },
+        // 6. Hardware & Core (4)
+        {
+            id: 'embedded-rtos',
+            domain: 'core',
+            label: 'ESP32 / STM32 / FreeRTOS',
+            what: 'Ingeniería de firmware en tiempo real sobre microcontroladores de 8/16/32 bits, Linux Embedded y comunicaciones IoT.',
+            impact: 'Aporta disciplina de recursos limitados, latencia determinista y fiabilidad física a sistemas modernos de IA y automatización.',
+            proofLabel: 'Proyectos Hardware',
+            proofUrl: 'https://fenix.ninja/#projects'
+        },
+        {
+            id: 'cpp-qa',
+            domain: 'core',
+            label: 'C / C++ & QA Crítico',
+            what: 'Desarrollo de sistemas de alto rendimiento con C/C++, Qt/QML y control estricto de memoria, límites, punteros y tests unitarios.',
+            impact: 'Base de ingeniería rigurosa que explica el enfoque determinista y «cero humo» aplicado hoy a agentes y QualityOps.',
+            proofLabel: 'Perfil técnico #cv',
+            proofUrl: 'https://fenix.ninja/#cv'
+        },
+        {
+            id: 'backend-stack',
+            domain: 'core',
+            label: 'Python / FastAPI / Node',
+            what: 'Backend moderno en Python, FastAPI, TypeScript/Node.js, Docker, SQL/MongoDB, webhooks y autenticación passwordless.',
+            impact: 'En producción en plataformas como WhatAuth (miles de descargas SDK, puesto 20 Meta Global AI Hackathon) y suites corporativas.',
+            proofLabel: 'WhatAuth.com',
+            proofUrl: 'https://whatauth.com'
+        },
+        {
+            id: 'robotics-pcb',
+            domain: 'core',
+            label: 'Robótica & Electrónica PCB',
+            what: 'Diseño electrónico, esquemáticos PCB, automatización industrial (PLC Siemens/Schneider) y dispositivos wearables/Cyborg.',
+            impact: 'Capacidad poco común de recorrer toda la pila desde el silicio y el sensor físico hasta el agente de IA y el ROI ejecutivo.',
+            proofLabel: 'Skills & Demos #skills',
+            proofUrl: 'https://fenix.ninja/#skills'
+        }
+    ],
     competencies: [
         {
             title: 'Arquitectura de IA & Multiagente',

@@ -634,21 +634,14 @@
 
     function renderCV() {
         if (!dom.cvRoot || !window.FENIX_CV) return;
-        const { profile, competencies, timeline, education } = window.FENIX_CV;
+        const { profile, stackDomains = [], stackConcepts = [], timeline, education } = window.FENIX_CV;
 
         const qualitiesHtml = profile.qualities
             .map((q) => `<span class="cv-pill">${escapeHtml(q)}</span>`)
             .join('');
 
-        const competenciesHtml = competencies
-            .map((group) => `
-                <article class="cv-comp-card">
-                    <h3>${escapeHtml(group.title)}</h3>
-                    <ul>
-                        ${group.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}
-                    </ul>
-                </article>
-            `)
+        const stackDomainsHtml = stackDomains
+            .map((d, i) => `<button type="button" class="cv-stack-filter${i === 0 ? ' is-active' : ''}" data-stack-domain="${escapeHtml(d.id)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${escapeHtml(d.label)}</button>`)
             .join('');
 
         // Top timeline nodes
@@ -771,10 +764,16 @@
 
                         <section id="cv-slide-stack" class="view-card cv-slide is-wide">
                             <div class="cv-section-head">
-                                <h2 class="cv-section-title">Capacidades &amp; Stack</h2>
-                                <span class="cv-section-note">Hardware · Firmware · Software · QA</span>
+                                <h2 class="cv-section-title">Capacidades &amp; Stack 2026</h2>
+                                <span class="cv-section-note">${stackConcepts.length} conceptos interactivos · Pulsa para inspeccionar</span>
                             </div>
-                            <div class="cv-competencies">${competenciesHtml}</div>
+                            <div class="cv-stack-shell">
+                                <div class="cv-stack-filters" role="group" aria-label="Filtrar capacidades por dominio">
+                                    ${stackDomainsHtml}
+                                </div>
+                                <div id="cv-stack-buttons" class="cv-stack-buttons" role="listbox" aria-label="Conceptos de stack"></div>
+                                <div id="cv-stack-inspector" class="cv-stack-inspector" aria-live="polite"></div>
+                            </div>
                         </section>
 
                         ${timelineSlidesHtml}
@@ -805,8 +804,88 @@
         `;
 
         bindCvTimelineInteractions();
+        initCvStackInspector(stackDomains, stackConcepts);
         initMiniCarousels();
         initEvolutionWidget();
+    }
+
+    function initCvStackInspector(domains, concepts) {
+        const slide = document.getElementById('cv-slide-stack');
+        const btnWrap = document.getElementById('cv-stack-buttons');
+        const inspector = document.getElementById('cv-stack-inspector');
+        if (!slide || !btnWrap || !inspector || !concepts.length) return;
+
+        const domainMap = Object.fromEntries(domains.map((d) => [d.id, d.label]));
+        let activeDomain = 'all';
+        let activeId = concepts[0].id;
+
+        const renderInspector = (item) => {
+            if (!item) return;
+            const isInternal = item.proofUrl && item.proofUrl.startsWith('https://fenix.ninja/#');
+            const internalRoute = isInternal ? item.proofUrl.split('#')[1] : '';
+            const ctaHtml = isInternal
+                ? `<button type="button" class="cv-insp-cta" data-go-route="${escapeHtml(internalRoute)}">${escapeHtml(item.proofLabel)} →</button>`
+                : `<a href="${escapeHtml(item.proofUrl)}" target="_blank" rel="noopener noreferrer" class="cv-insp-cta">${escapeHtml(item.proofLabel)} ↗</a>`;
+
+            inspector.innerHTML = `
+                <div class="cv-insp-head">
+                    <span class="cv-insp-domain">${escapeHtml(domainMap[item.domain] || item.domain)}</span>
+                    <h3 class="cv-insp-title">${escapeHtml(item.label)}</h3>
+                </div>
+                <div class="cv-insp-grid">
+                    <div class="cv-insp-block">
+                        <span class="cv-insp-lbl">Qué es</span>
+                        <p>${escapeHtml(item.what)}</p>
+                    </div>
+                    <div class="cv-insp-block">
+                        <span class="cv-insp-lbl">Impacto en producción</span>
+                        <p>${escapeHtml(item.impact)}</p>
+                    </div>
+                    <div class="cv-insp-block is-proof">
+                        <span class="cv-insp-lbl">Prueba viva</span>
+                        <p>Implementado y verificable en el ecosistema fenix.ninja.</p>
+                        ${ctaHtml}
+                    </div>
+                </div>
+            `;
+        };
+
+        const renderButtons = () => {
+            const list = activeDomain === 'all'
+                ? concepts
+                : concepts.filter((c) => c.domain === activeDomain);
+            if (!list.some((c) => c.id === activeId) && list.length) {
+                activeId = list[0].id;
+            }
+            btnWrap.innerHTML = list
+                .map((c) => {
+                    const isOn = c.id === activeId;
+                    return `<button type="button" class="cv-concept-btn${isOn ? ' is-active' : ''}" data-concept-id="${escapeHtml(c.id)}" aria-selected="${isOn ? 'true' : 'false'}">${escapeHtml(c.label)}</button>`;
+                })
+                .join('');
+            renderInspector(list.find((c) => c.id === activeId) || list[0]);
+        };
+
+        slide.addEventListener('click', (e) => {
+            const domBtn = e.target.closest('[data-stack-domain]');
+            if (domBtn) {
+                activeDomain = domBtn.dataset.stackDomain;
+                slide.querySelectorAll('[data-stack-domain]').forEach((b) => {
+                    const on = b === domBtn;
+                    b.classList.toggle('is-active', on);
+                    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+                renderButtons();
+                return;
+            }
+            const cBtn = e.target.closest('[data-concept-id]');
+            if (cBtn) {
+                activeId = cBtn.dataset.conceptId;
+                renderButtons();
+            }
+        });
+
+        renderButtons();
     }
 
     function initMiniCarousels() {

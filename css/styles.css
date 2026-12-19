@@ -994,6 +994,180 @@ body.is-transitioning .views-shell {
     gap: 0.9rem;
 }
 
+/* Interactive Stack Inspector (Capacidades & Stack 2026) */
+.cv-stack-shell {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.cv-stack-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.cv-stack-filter {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: rgba(242, 242, 240, 0.03);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.38rem 0.72rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.cv-stack-filter:hover {
+    color: var(--text);
+    border-color: var(--border-accent);
+}
+
+.cv-stack-filter.is-active {
+    background: var(--accent);
+    color: #0F0F0F;
+    border-color: var(--accent);
+    font-weight: 700;
+}
+
+.cv-stack-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.42rem;
+}
+
+.cv-concept-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.42rem 0.72rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.cv-concept-btn:hover {
+    border-color: var(--border-accent);
+    background: rgba(242, 92, 31, 0.08);
+    transform: translateY(-1px);
+}
+
+.cv-concept-btn.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: 0 0 14px rgba(242, 92, 31, 0.18);
+}
+
+.cv-stack-inspector {
+    background: rgba(12, 12, 14, 0.92);
+    border: 1px solid var(--border-accent);
+    border-radius: 12px;
+    padding: 0.95rem 1.05rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cv-insp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.55rem;
+}
+
+.cv-insp-domain {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--border-accent);
+    padding: 0.18rem 0.52rem;
+    border-radius: 6px;
+}
+
+.cv-insp-title {
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    margin: 0;
+}
+
+.cv-insp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.7rem;
+}
+
+.cv-insp-block {
+    background: rgba(24, 24, 28, 0.78);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0.7rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.cv-insp-block.is-proof {
+    border-color: var(--border-accent);
+    background: rgba(242, 92, 31, 0.06);
+    justify-content: space-between;
+}
+
+.cv-insp-lbl {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+.cv-insp-block p {
+    margin: 0;
+    font-size: 0.79rem;
+    color: var(--text-muted);
+    line-height: 1.48;
+}
+
+.cv-insp-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    padding: 0.42rem 0.7rem;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #0F0F0F;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: filter 0.16s ease;
+}
+
+.cv-insp-cta:hover {
+    filter: brightness(1.08);
+}
+
 .cv-comp-card {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -2377,7 +2551,8 @@ body.is-transitioning .views-shell {
     .cv-hero,
     .cv-exp-body,
     .cv-edu,
-    .cv-competencies {
+    .cv-competencies,
+    .cv-insp-grid {
         grid-template-columns: 1fr;
     }
 
