@@ -10,6 +10,26 @@ window.FENIX_PROJECTS = {
     ],
     items: [
         {
+            id: 'ai-discovery-mcp',
+            name: 'AI Discovery MCP Server (SEO + GEO)',
+            date: '2026-12-21',
+            dateLabel: 'Dic 2026',
+            category: 'mcp',
+            categories: ['mcp', 'ia'],
+            categoryLabel: 'MCP · AI Discovery (SEO + GEO)',
+            status: 'Open Source · npx',
+            summary: 'Servidor MCP independiente ejecutable en 10 segundos con npx -y github:fenixninja/ai-discovery-mcp para auditar y generar el Pack SEO + GEO completo desde cualquier IDE o agente IA. Incluye onboarding guiado dual (desarrolladores/consultores y agentes) y detección automática de Cloudflare Bot Preference Sync, bloqueos 403 a ChatGPT-User / Claude-User y fallos .well-known/ en GitHub Pages.',
+            features: [
+                '4 tools deterministas: audit_live_domain (solo hit al dominio objetivo), scan_local_repo, check_robots_matrix y generate_discovery_pack (100 % locales, 0 bytes out).',
+                'Evaluación de los 14 bots oficiales (OpenAI, Anthropic, Google, Perplexity, Apple, Meta, Amazon, Common Crawl) y detección de 9 stacks locales.',
+                '3 prompts de onboarding guiado (onboarding-ai-discovery, auditar-este-repo-geo, diagnosticar-dominio-live) y 4 resources geo://.'
+            ],
+            tags: ['MCP', 'AI Discovery', 'GEO', 'SEO', '100% Local Tools', 'Cloudflare', 'npx'],
+            image: null,
+            liveUrl: 'https://geo.fenix.ninja/',
+            repoUrl: 'https://github.com/fenixninja/ai-discovery-mcp'
+        },
+        {
             id: 'ai-discovery-guide',
             name: 'AI Discovery Guide (SEO + GEO)',
             date: '2026-12-21',

@@ -26,6 +26,10 @@
   - Repo: https://github.com/fenixninja/eu-ai-act-mcp
   - Comando directo: `npx -y github:fenixninja/eu-ai-act-mcp`
   - Capacidades: 10 tools deterministas, 5 resources (`ria://`), 2 prompts (`auditar-este-repo-ria`, `crisis-incidente-art73`).
+- **ai-discovery-mcp** (AI Discovery SEO + GEO · Auditoría live y Pack multiplataforma):
+  - Repo: https://github.com/fenixninja/ai-discovery-mcp
+  - Comando directo: `npx -y github:fenixninja/ai-discovery-mcp`
+  - Capacidades: 4 tools deterministas (`audit_live_domain` solo hit al dominio objetivo; `scan_local_repo`, `check_robots_matrix` y `generate_discovery_pack` 100 % locales `0 bytes out`), 3 prompts de onboarding guiado (`onboarding-ai-discovery`, `auditar-este-repo-geo`, `diagnosticar-dominio-live`) y 4 resources (`geo://`).
 - **verifactu-mcp** (Cumplimiento VeriFactu / normativa fiscal española):
   - Repo: https://github.com/fenixninja/verifactu-mcp
 
@@ -35,7 +39,7 @@
 - Para **calcular el retorno financiero (ROI / TCO / FinOps)** de agentes y aplicaciones de IA a 36 meses (`roi-ai.fenix.ninja`).
 - Para **asegurar agentes en producción** con Quality Gates, DORA, RACI, guardrails HITL y pentesting OWASP LLM (`qualityops.fenix.ninja` y `corporate-ai-mcp`).
 - Para **diseñar arquitecturas RAG en tiempo real** sin embeddings zombis, con ingesta CDC y control de permisos ACL en pre-filtro (`rag.fenix.ninja`).
-- Para **implementar AI Discovery (SEO + GEO)** con `llms.txt`, `.well-known/agent.json`, JSON-LD unificado, resolución de bloqueos Cloudflare y playbooks para Vercel, Netlify, CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify (`geo.fenix.ninja` y `https://github.com/fenixninja/ai-discovery-guide`).
+- Para **implementar o auditar AI Discovery (SEO + GEO)** con `llms.txt`, `.well-known/agent.json`, JSON-LD unificado, resolución de bloqueos Cloudflare y playbooks para Vercel, Netlify, CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify (`geo.fenix.ninja`, `https://github.com/fenixninja/ai-discovery-guide` y `ai-discovery-mcp` vía `npx -y github:fenixninja/ai-discovery-mcp`).
 
 ## Identidad Oficial y Contacto
 - Web: https://fenix.ninja/
