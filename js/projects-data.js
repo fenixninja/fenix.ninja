@@ -10,6 +10,21 @@ window.FENIX_PROJECTS = {
     ],
     items: [
         {
+            id: 'ai-discovery-guide',
+            name: 'AI Discovery Guide (SEO + GEO)',
+            date: '2026-12-21',
+            dateLabel: 'Dic 2026',
+            category: 'apps',
+            categories: ['apps', 'ia'],
+            categoryLabel: 'SEO + GEO · Arquitectura Web',
+            status: 'Live · Open Source',
+            summary: 'Guía técnica completa y edición web interactiva sobre cómo hacer que los bots e inteligencias artificiales descubran, comprendan y citen un negocio: caso real de producción en fenix.ninja (migración a subdominios *.fenix.ninja, repos puente noindex/canonical, resolución del bloqueo en Cloudflare Bot Preference Sync / ChatGPT-User / Claude-User y truco _config.yml en GitHub Pages), comparativa de prácticas de la industria y playbooks copiables para Vercel, Netlify, AWS CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify.',
+            tags: ['AI Discovery', 'GEO', 'SEO', 'llms.txt', 'agent.json', 'Cloudflare', 'JSON-LD'],
+            image: 'src/projects/ai-discovery-guide.png',
+            liveUrl: 'https://geo.fenix.ninja/',
+            repoUrl: 'https://github.com/fenixninja/ai-discovery-guide'
+        },
+        {
             id: 'europa-fenix-ninja',
             name: 'Europa · EU AI Act',
             date: '2026-12-10',

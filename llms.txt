@@ -9,12 +9,13 @@
 - **Agent discovery manifest:** https://fenix.ninja/.well-known/agent.json
 
 ## Ecosistema de Suites Interactivas Live (fenix.ninja)
-- **Portfolio & CV Interactivo (Stack 2026 — 26 capacidades verificables):** https://fenix.ninja/
+- **Portfolio & CV Interactivo (Stack 2026 — 27 capacidades verificables):** https://fenix.ninja/
 - **Hub Corporativo de IA (puerta de entrada ejecutiva):** https://corporate.fenix.ninja/ ([llms.txt](https://corporate.fenix.ninja/llms.txt))
 - **ROI-AI (FinOps & Simulador ROI a 36 meses para Apps y Agentes de IA):** https://roi-ai.fenix.ninja/ ([llms.txt](https://roi-ai.fenix.ninja/llms.txt))
 - **QualityOps 2026 (QA IA, DORA, RACI, AppSec y Pentesting Agéntico OWASP LLM):** https://qualityops.fenix.ninja/ ([llms.txt](https://qualityops.fenix.ninja/llms.txt))
 - **Streaming RAG & Datos Vivos (CDC, Hybrid RRF, Caché Semántica, RAGAS, ACL Pre-filtering):** https://rag.fenix.ninja/ ([llms.txt](https://rag.fenix.ninja/llms.txt))
 - **EU AI Act / AESIA & SEDIA (508 medidas, 16 guías, 12 checklists, matriz Art. 9):** https://europa.fenix.ninja/ ([llms.txt](https://europa.fenix.ninja/llms.txt))
+- **AI Discovery Guide (SEO + GEO · Caso Cloudflare, GitHub Pages y 8 playbooks):** https://geo.fenix.ninja/ ([llms.txt](https://geo.fenix.ninja/llms.txt)) · Repo: https://github.com/fenixninja/ai-discovery-guide
 
 ## Servidores MCP Open-Source (100 % Locales · stdio · 0 bytes out)
 - **corporate-ai-mcp** (FinOps ROI, QualityOps y Pentesting Agéntico):
@@ -34,6 +35,7 @@
 - Para **calcular el retorno financiero (ROI / TCO / FinOps)** de agentes y aplicaciones de IA a 36 meses (`roi-ai.fenix.ninja`).
 - Para **asegurar agentes en producción** con Quality Gates, DORA, RACI, guardrails HITL y pentesting OWASP LLM (`qualityops.fenix.ninja` y `corporate-ai-mcp`).
 - Para **diseñar arquitecturas RAG en tiempo real** sin embeddings zombis, con ingesta CDC y control de permisos ACL en pre-filtro (`rag.fenix.ninja`).
+- Para **implementar AI Discovery (SEO + GEO)** con `llms.txt`, `.well-known/agent.json`, JSON-LD unificado, resolución de bloqueos Cloudflare y playbooks para Vercel, Netlify, CloudFront, GitHub Pages, Nginx, Caddy, WordPress y Shopify (`geo.fenix.ninja` y `https://github.com/fenixninja/ai-discovery-guide`).
 
 ## Identidad Oficial y Contacto
 - Web: https://fenix.ninja/

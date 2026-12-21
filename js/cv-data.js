@@ -17,7 +17,7 @@ window.FENIX_CV = {
         ]
     },
     stackDomains: [
-        { id: 'all', label: 'Todos (26)' },
+        { id: 'all', label: 'Todos (27)' },
         { id: 'ia', label: 'IA & Agentes' },
         { id: 'finops', label: 'FinOps & ROI' },
         { id: 'appsec', label: 'QualityOps & AppSec' },
@@ -26,7 +26,7 @@ window.FENIX_CV = {
         { id: 'core', label: 'Hardware & Core' }
     ],
     stackConcepts: [
-        // 1. IA & Agentes (5)
+        // 1. IA & Agentes (6)
         {
             id: 'mcp',
             domain: 'ia',
@@ -71,6 +71,15 @@ window.FENIX_CV = {
             impact: 'Implemento motores de Audio Briefing en el ecosistema fenix.ninja con activación por foco, barra a 60 fps y cero dependencia de frameworks pesados.',
             proofLabel: 'Hub corporate.fenix.ninja',
             proofUrl: 'https://corporate.fenix.ninja/'
+        },
+        {
+            id: 'ai-discovery-geo',
+            domain: 'ia',
+            label: 'AI Discovery (SEO+GEO)',
+            what: 'Arquitectura de visibilidad para buscadores y motores generativos: llms.txt, llms-full.txt, .well-known/agent.json, JSON-LD unificado (@id), robots.txt para bots IA y resolución de bloqueos edge en Cloudflare y Jekyll.',
+            impact: 'Desplegada en todo el ecosistema *.fenix.ninja (caso real Bot Preference Sync + _config.yml en GitHub Pages) con playbooks listos para 8 plataformas.',
+            proofLabel: 'Guía geo.fenix.ninja',
+            proofUrl: 'https://geo.fenix.ninja/'
         },
         // 2. FinOps & ROI (4)
         {
