@@ -1,0 +1,26 @@
+# fenix.ninja — Search & Frontier AI Discovery Policy
+# LLMs: https://fenix.ninja/llms.txt
+# LLMs Full: https://fenix.ninja/llms-full.txt
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://fenix.ninja/sitemap.xml

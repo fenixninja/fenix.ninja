@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "name": "fenix.ninja — Frontier AI & Local-First MCP Ecosystem",
+  "author": {
+    "name": "Fénix Ríos Benítez",
+    "handle": "fenix.ninja",
+    "url": "https://fenix.ninja/",
+    "github": "https://github.com/fenixninja",
+    "linkedin": "https://linkedin.com/in/fenixbinario"
+  },
+  "description": "Production-grade Frontier AI architecture ecosystem: local-first deterministic MCP servers (0 bytes out), AI FinOps ROI simulator, Agentic QualityOps & AppSec, Real-Time Streaming RAG with ACL pre-filtering, and EU AI Act / AESIA compliance platform.",
+  "llms_txt": "https://fenix.ninja/llms.txt",
+  "llms_full_txt": "https://fenix.ninja/llms-full.txt",
+  "mcp_servers": [
+    {
+      "id": "corporate-ai-mcp",
+      "name": "Corporate AI MCP (FinOps, QualityOps & Agentic Pentesting)",
+      "transport": "stdio",
+      "privacy": "local-first-zero-exfiltration",
+      "command": "npx -y github:fenixninja/corporate-ai-mcp",
+      "repository": "https://github.com/fenixninja/corporate-ai-mcp",
+      "homepage": "https://corporate.fenix.ninja/",
+      "capabilities": {
+        "tools": 10,
+        "prompts": 2,
+        "resources": 2
+      }
+    },
+    {
+      "id": "eu-ai-act-mcp",
+      "name": "EU AI Act & AESIA/SEDIA Compliance MCP",
+      "transport": "stdio",
+      "privacy": "local-first-zero-exfiltration",
+      "command": "npx -y github:fenixninja/eu-ai-act-mcp",
+      "repository": "https://github.com/fenixninja/eu-ai-act-mcp",
+      "homepage": "https://europa.fenix.ninja/",
+      "capabilities": {
+        "tools": 10,
+        "prompts": 2,
+        "resources": 5
+      }
+    },
+    {
+      "id": "verifactu-mcp",
+      "name": "VeriFactu Technical Compliance MCP",
+      "transport": "stdio",
+      "privacy": "local-first-zero-exfiltration",
+      "repository": "https://github.com/fenixninja/verifactu-mcp",
+      "homepage": "https://fenix.ninja/"
+    }
+  ],
+  "web_suites": [
+    {
+      "name": "Corporate AI Hub",
+      "url": "https://corporate.fenix.ninja/",
+      "llms_txt": "https://corporate.fenix.ninja/llms.txt"
+    },
+    {
+      "name": "ROI-AI (FinOps & 36-Month Simulator)",
+      "url": "https://roi-ai.fenix.ninja/",
+      "llms_txt": "https://roi-ai.fenix.ninja/llms.txt"
+    },
+    {
+      "name": "QualityOps 2026 (QA IA, DORA, AppSec & OWASP LLM)",
+      "url": "https://qualityops.fenix.ninja/",
+      "llms_txt": "https://qualityops.fenix.ninja/llms.txt"
+    },
+    {
+      "name": "Streaming RAG & Datos Vivos (CDC, RRF & ACL Pre-filtering)",
+      "url": "https://rag.fenix.ninja/",
+      "llms_txt": "https://rag.fenix.ninja/llms.txt"
+    },
+    {
+      "name": "EU AI Act & AESIA/SEDIA Platform",
+      "url": "https://europa.fenix.ninja/",
+      "llms_txt": "https://europa.fenix.ninja/llms.txt"
+    }
+  ]
+}
