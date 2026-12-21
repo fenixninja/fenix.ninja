@@ -43,7 +43,7 @@ window.FENIX_CV = {
             what: 'Human-in-the-Loop determinista: barreras de ejecución que pausan acciones irreversibles, financieras o críticas hasta obtener firma humana.',
             impact: 'Separo la exploración del agente de la decisión final: el 81 % de equipos activos exige control humano antes de actuar en producción.',
             proofLabel: 'QualityOps · Gobernanza IA',
-            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+            proofUrl: 'https://qualityops.fenix.ninja/'
         },
         {
             id: 'lora',
@@ -61,7 +61,7 @@ window.FENIX_CV = {
             what: 'Orquestación de agentes especializados que descomponen tareas complejas y se comunican con protocolos estándar (MCP y Agent-to-Agent).',
             impact: 'Solo despliego multi-agente cuando un workflow determinista no basta; aplico límites de pasos, circuit breakers y presupuestos estrictos por tarea.',
             proofLabel: 'ROI-AI · Arquitectura',
-            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+            proofUrl: 'https://roi-ai.fenix.ninja/'
         },
         {
             id: 'voice-rt',
@@ -80,7 +80,7 @@ window.FENIX_CV = {
             what: 'Modelado financiero de retorno real incluyendo CAPEX, mantenimiento, multiplicador de tokens de agentes, payback y cost-to-serve unitario.',
             impact: 'Convierte debates de «innovación» en business cases defendibles ante CFOs, separando pilotos de PowerPoint de flujos rentables en producción.',
             proofLabel: 'Simulador ROI-AI 36m',
-            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+            proofUrl: 'https://roi-ai.fenix.ninja/'
         },
         {
             id: 'model-routing',
@@ -89,7 +89,7 @@ window.FENIX_CV = {
             what: 'Enrutamiento dinámico que envía consultas simples a modelos económicos rápidos y reserva modelos de razonamiento solo para casos complejos.',
             impact: 'Reduce entre un 40 % y un 70 % la factura mensual de inferencia sin degradar calidad ni precisión en tareas críticas.',
             proofLabel: 'ROI-AI · FinOps',
-            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+            proofUrl: 'https://roi-ai.fenix.ninja/'
         },
         {
             id: 'prompt-caching',
@@ -98,7 +98,7 @@ window.FENIX_CV = {
             what: 'Reutilización de prefijos de sistema y respuestas previas con alta similitud coseno en Redis o tópicos compactados por tenant_id.',
             impact: 'Recorta la latencia P95 por debajo del segundo y evita pagar dos veces por razonar el mismo contexto corporativo.',
             proofLabel: 'Streaming RAG · Caché',
-            proofUrl: 'https://rag.corporate.fenix.ninja/'
+            proofUrl: 'https://rag.fenix.ninja/'
         },
         {
             id: 'sprint-5d',
@@ -107,7 +107,7 @@ window.FENIX_CV = {
             what: 'Metodología de aterrizaje rápido (Lunes Entender → Viernes Testear) con métrica unitaria, umbral HITL y criterio Go/No-Go desde el día 1.',
             impact: 'Evita meses de arquitectura especulativa validando viabilidad técnica, costes y adopción real en una sola semana.',
             proofLabel: 'ROI-AI · Sprint 5 días',
-            proofUrl: 'https://roi-ai.corporate.fenix.ninja/'
+            proofUrl: 'https://roi-ai.fenix.ninja/'
         },
         // 3. QualityOps & AppSec (5)
         {
@@ -117,7 +117,7 @@ window.FENIX_CV = {
             what: 'Uso controlado de agentes IA para profundizar en lógica de negocio y zonas sin explorar en AppSec bajo supervisión humana (HITL).',
             impact: 'Resuelve el 55 % de Shadow AI ofensivo atacando los 4 miedos CISO: privacidad (41 %), scope (30 %), evidencias (23 %) y control humano (81 %).',
             proofLabel: 'QualityOps · AppSec 2026',
-            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+            proofUrl: 'https://qualityops.fenix.ninja/'
         },
         {
             id: 'append-only',
@@ -126,7 +126,7 @@ window.FENIX_CV = {
             what: 'Registro inalterable de auditoría externo al LLM con cadena hash (prev_hash + firma), redacción PII y spans OpenTelemetry.',
             impact: 'Garantiza evidencia forense verificable de cada decisión, chunk recuperado y acción de un agente sin depender del autodiagnóstico del modelo.',
             proofLabel: 'QualityOps · Trazas JSON',
-            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+            proofUrl: 'https://qualityops.fenix.ninja/'
         },
         {
             id: 'dora-gates',
@@ -135,7 +135,7 @@ window.FENIX_CV = {
             what: 'Integración de métricas DORA (frecuencia, lead time, CFR, MTTR) con puertas automáticas de calidad y seguridad en CI/CD.',
             impact: 'Frena la fuga de defectos y el 49 % de ruido de falsos positivos en equipos donde más del 53 % del código ya es asistido por IA.',
             proofLabel: 'QualityOps · Labs DORA',
-            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+            proofUrl: 'https://qualityops.fenix.ninja/'
         },
         {
             id: 'raci-nhi',
@@ -144,7 +144,7 @@ window.FENIX_CV = {
             what: 'Gobierno explícito de riesgo de release (1 Accountable por decisión) combinado con tokens efímeros OIDC de mínimo privilegio para agentes.',
             impact: 'Elimina API keys eternas y zonas grises entre ingeniería, QA y AppSec al desplegar flujos autónomos.',
             proofLabel: 'QualityOps · Matriz RACI',
-            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+            proofUrl: 'https://qualityops.fenix.ninja/'
         },
         {
             id: 'owasp-llm',
@@ -153,7 +153,7 @@ window.FENIX_CV = {
             what: 'Defensa frente a Prompt Injection indirecta, fuga de PII, agencia excesiva y paquetes alucinados por LLMs en dependencias.',
             impact: 'Blinda pipelines de código IA con SBOM, verificación de dependencias, delimitadores de contexto y escaneo automatizado en PR.',
             proofLabel: 'QualityOps · OWASP IA',
-            proofUrl: 'https://qualityops.corporate.fenix.ninja/'
+            proofUrl: 'https://qualityops.fenix.ninja/'
         },
         // 4. Streaming RAG (4)
         {
@@ -163,7 +163,7 @@ window.FENIX_CV = {
             what: 'Captura de cambios en tiempo real (Debezium/Kafka/Flink) propagando eventos DELETE (tombstones) al Vector Store.',
             impact: 'Erradica los «embeddings zombis» y asegura cumplimiento del derecho al olvido (RGPD) cuando los datos mutan cada segundo.',
             proofLabel: 'Streaming RAG · Ingesta',
-            proofUrl: 'https://rag.corporate.fenix.ninja/'
+            proofUrl: 'https://rag.fenix.ninja/'
         },
         {
             id: 'hybrid-rrf',
@@ -172,7 +172,7 @@ window.FENIX_CV = {
             what: 'Combinación de búsqueda semántica densa y léxica BM25 fusionadas con Reciprocal Rank Fusion y Cross-Encoder Reranking.',
             impact: 'Recupera con precisión tanto intención semántica como códigos exactos, SKUs o números de expediente donde los embeddings puros fallan.',
             proofLabel: 'Streaming RAG · Simulador RRF',
-            proofUrl: 'https://rag.corporate.fenix.ninja/'
+            proofUrl: 'https://rag.fenix.ninja/'
         },
         {
             id: 'acl-prefilter',
@@ -181,7 +181,7 @@ window.FENIX_CV = {
             what: 'Aplicación de permisos por rol y tenant directamente dentro del índice vectorial antes del ranking y del prompt.',
             impact: 'Impide fugas de documentos confidenciales hacia el LLM que el post-filtrado tradicional no puede evitar.',
             proofLabel: 'Streaming RAG · Seguridad ACL',
-            proofUrl: 'https://rag.corporate.fenix.ninja/'
+            proofUrl: 'https://rag.fenix.ninja/'
         },
         {
             id: 'ragas-eval',
@@ -190,7 +190,7 @@ window.FENIX_CV = {
             what: 'Evaluación continua en CI/CD (Golden Dataset + Recall@K, MRR, nDCG y fidelidad al contexto) para detectar regresiones silenciosas.',
             impact: 'Bloquea despliegues automáticamente si cae la fidelidad o suben las alucinaciones tras cambiar chunking o modelo.',
             proofLabel: 'Streaming RAG · Evaluación',
-            proofUrl: 'https://rag.corporate.fenix.ninja/'
+            proofUrl: 'https://rag.fenix.ninja/'
         },
         // 5. EU AI Act & Legal (4)
         {

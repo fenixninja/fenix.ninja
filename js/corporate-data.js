@@ -17,7 +17,7 @@ window.FENIX_CORPORATE = {
             status: 'Live · corporate.fenix.ninja',
             image: null,
             specs: [
-                { label: 'Subdominio', value: 'roi-ai.corporate.fenix.ninja' },
+                { label: 'Subdominio', value: 'roi-ai.fenix.ninja' },
                 { label: 'Simulador', value: 'FinOps 36m · Multiplicador Agéntico' },
                 { label: 'Metodología', value: 'BUILD–LAUNCH–MANAGE + Sprint 5d' },
                 { label: 'Audio', value: '74 cápsulas interactivas + CC' }
@@ -31,7 +31,7 @@ window.FENIX_CORPORATE = {
             ],
             tags: ['ROI', 'FinOps', 'Agentes IA', 'Sprint 5 días', 'EU AI Act', 'RGPD', 'HITL', 'MCP', 'Audio Briefing'],
             voiceId: 'corp-roi-ai',
-            demoUrl: 'https://roi-ai.corporate.fenix.ninja/',
+            demoUrl: 'https://roi-ai.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/ROI-AI',
             extraLinks: [
                 { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' },
@@ -49,7 +49,7 @@ window.FENIX_CORPORATE = {
             status: 'Live · corporate.fenix.ninja',
             image: null,
             specs: [
-                { label: 'Subdominio', value: 'qualityops.corporate.fenix.ninja' },
+                { label: 'Subdominio', value: 'qualityops.fenix.ninja' },
                 { label: 'Laboratorios', value: 'Ruido alertas · Radar · DORA' },
                 { label: 'Seguridad IA', value: 'OWASP LLM + Matriz RACI' },
                 { label: 'Audio', value: '11 cápsulas interactivas + CC' }
@@ -61,7 +61,7 @@ window.FENIX_CORPORATE = {
                 'Radar de madurez QualityOps (6 ejes), evaluador DORA, matriz OWASP para código/agentes IA y 14 prompts operativos.'
             ],
             tags: ['QualityOps', 'QA IA', 'AppSec', 'DORA', 'OWASP LLM', 'RACI', 'Audio Briefing'],
-            demoUrl: 'https://qualityops.corporate.fenix.ninja/',
+            demoUrl: 'https://qualityops.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/qualityops',
             extraLinks: [
                 { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
@@ -107,7 +107,7 @@ window.FENIX_CORPORATE = {
             status: 'Live · corporate.fenix.ninja',
             image: null,
             specs: [
-                { label: 'Subdominio', value: 'rag.corporate.fenix.ninja' },
+                { label: 'Subdominio', value: 'rag.fenix.ninja' },
                 { label: 'Retrieval', value: 'Híbrido (Denso + BM25 + RRF)' },
                 { label: 'Seguridad', value: 'ACL Pre-filtro · Sin zombis' },
                 { label: 'Audio', value: '7 cápsulas interactivas + CC' }
@@ -119,7 +119,7 @@ window.FENIX_CORPORATE = {
                 '14 prompts de producción, 32 conceptos clave y plan pragmático de despliegue en 90 días.'
             ],
             tags: ['RAG', 'Data Streaming', 'Hybrid Search', 'RAGAS', 'OpenTelemetry', 'ACL Pre-filter'],
-            demoUrl: 'https://rag.corporate.fenix.ninja/',
+            demoUrl: 'https://rag.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/rag',
             extraLinks: [
                 { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
