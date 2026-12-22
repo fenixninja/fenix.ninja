@@ -6,9 +6,9 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 
 ## 1. Paleta de marca estricta (CSS e imágenes generadas)
 - **Fondo principal (`--bg`):** `#0F0F0F`
-- **Superficies elevadas / tarjetas:** `rgba(18, 18, 20, 0.88)` y `rgba(24, 24, 28, 0.82)`
-- **Texto:** `#F2F2F0` (`--text`) y `rgba(242, 242, 240, 0.62)` (`--text-muted`)
-- **Bordes:** `rgba(242, 242, 240, 0.1)` (`--border`) y hover `rgba(242, 92, 31, 0.45)` (`--border-accent`)
+- **Superficies elevadas / tarjetas (cristal ahumado):** `rgba(16, 16, 18, 0.56)` (`--bg-elevated`) y `rgba(22, 22, 26, 0.46)` (`--bg-card`) con `--glass-blur: blur(18px) saturate(118%)` y `--glass-bevel: inset 0 1px 0 rgba(242, 242, 240, 0.08)` (`blur(10px)` en `<= 960px`).
+- **Texto:** `#F2F2F0` (`--text`) y `rgba(242, 242, 240, 0.68)` (`--text-muted`)
+- **Bordes:** `rgba(242, 242, 240, 0.11)` (`--border`) y hover `rgba(242, 92, 31, 0.48)` (`--border-accent`)
 - **Único color de acento (`--accent`):** Naranja Fénix **`#F25C1F`** (y `--accent-soft: rgba(242, 92, 31, 0.14)`).
 - **Prohibido:** introducir otros colores de acento (cyan, azul neón, morado, etc.) tanto en CSS como en cualquier portada o diagrama generado para la web.
 
@@ -66,3 +66,11 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 - **Botones de acción y enlaces en tarjetas (`.project-btn`, `extraLinks`, `videos`):** **máx. 2–3 palabras** (`<= 18` caracteres), **sin emojis** y sin fechas, páginas, países o duraciones entre paréntesis (usar `SlidesLive ↗`, `Revista Fedro ↗`, `CESEDEN / IEEE ↗`, `Demo`, `Ver vídeo`).
 - **Excepción:** el detalle completo (título largo, año, revista, DOI o duración) vive en el `title` o `summary` de la tarjeta, nunca en el botón.
 - **Geometría obligatoria:** `border-radius: 8px` en todos los botones y filtros (nunca píldoras `999px`).
+
+## 9. Sistema Visual Ejecutivo — Cristal Ahumado & Blueprint Táctico
+- **Transparencia sobre canvas:** las tarjetas principales (`.view-card`, `.cv-top-timeline`, `.cv-slide`, `.project-card`, `.skill-card`) usan cristal ahumado (`--bg-elevated` / `--bg-card` + `--glass-blur` + `--glass-bevel`). Las subtarjetas internas (`.placeholder-box`, `.contact-pillar`) usan `rgba(15, 15, 18, 0.36)` para evitar apilar opacidad.
+- **Viñeta de vistas:** `body.has-view .ai-canvas-wrapper::after` mantiene `rgba(15, 15, 15, 0.16)` (centro) → `rgba(15, 15, 15, 0.64)` (borde) para que las partículas respiren detrás de las tarjetas sin perder legibilidad.
+- **Textura física:** `.ai-canvas-wrapper::before` combina `src/whitenoise.png` (`220px`) y una micro-rejilla arquitectónica `64px` (`rgba(242, 242, 240, 0.022)`, `mix-blend-mode: soft-light`, `pointer-events: none`).
+- **Corchetes tácticos en esquinas:** `background-image` con `linear-gradient` (14×1px / 1×14px) en esquina superior izquierda (`#F25C1F`) e inferior derecha (`rgba(242, 242, 240, 0.22)`), sin ocupar `::before`/`::after`. Al hacer `:hover`, las cuatro marcas y un barrido diagonal sutil (`rgba(242, 92, 31, 0.07)`) se activan en `#F25C1F`.
+- **Indicadores de estado (`#F25C1F` único):** prohibido usar verde (`#2ecc71`) o azul (`#60a5fa`). Estado `live` y marca usan `#F25C1F` con `@keyframes fenixPulse` (desactivado en `prefers-reduced-motion: reduce`); estado `standby` usa neutro `rgba(242, 242, 240, 0.42)`.
+- **Caché:** subir `?v=YYYYMMDDx` en `index.html` cada vez que se modifique `css/styles.css` o cualquier `js/*.js`.
