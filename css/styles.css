@@ -1,14 +1,16 @@
 /* ===== TOKENS & RESET ===== */
 :root {
     --bg: #0F0F0F;
-    --bg-elevated: rgba(18, 18, 20, 0.88);
-    --bg-card: rgba(24, 24, 28, 0.82);
-    --border: rgba(242, 242, 240, 0.1);
-    --border-accent: rgba(242, 92, 31, 0.45);
+    --bg-elevated: rgba(16, 16, 18, 0.56);
+    --bg-card: rgba(22, 22, 26, 0.46);
+    --border: rgba(242, 242, 240, 0.11);
+    --border-accent: rgba(242, 92, 31, 0.48);
     --accent: #F25C1F;
     --accent-soft: rgba(242, 92, 31, 0.14);
+    --glass-bevel: inset 0 1px 0 rgba(242, 242, 240, 0.08);
+    --glass-blur: blur(18px) saturate(118%);
     --text: #F2F2F0;
-    --text-muted: rgba(242, 242, 240, 0.62);
+    --text-muted: rgba(242, 242, 240, 0.68);
     --font-display: 'Ethnocentric', system-ui, -apple-system, sans-serif;
     --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -50,15 +52,32 @@ html, body {
     height: 100%;
 }
 
-/* Subtle vignette over canvas when a content view is open */
+/* Subtle physical grain + architectural micro-grid over canvas */
+.ai-canvas-wrapper::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        url('../src/whitenoise.png'),
+        linear-gradient(rgba(242, 242, 240, 0.022) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(242, 242, 240, 0.022) 1px, transparent 1px);
+    background-size: 220px 220px, 64px 64px, 64px 64px;
+    opacity: 0.42;
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Subtle vignette over canvas when a content view is open (lets particles breathe through glass) */
 .ai-canvas-wrapper::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at center, rgba(15, 15, 15, 0.25) 0%, rgba(15, 15, 15, 0.82) 100%);
+    background: radial-gradient(circle at center, rgba(15, 15, 15, 0.16) 0%, rgba(15, 15, 15, 0.64) 100%);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s ease;
+    z-index: 3;
 }
 
 body.has-view .ai-canvas-wrapper::after {
@@ -112,25 +131,28 @@ body.has-view .ai-canvas-wrapper::after {
     align-items: center;
     gap: 0.45rem;
     padding: 0.35rem 0.7rem;
-    border-radius: 999px;
-    background: rgba(15, 15, 15, 0.72);
+    border-radius: 8px;
+    background: rgba(15, 15, 15, 0.54);
     border: 1px solid var(--border);
+    box-shadow: var(--glass-bevel);
     font-family: var(--font-mono);
     font-size: 0.72rem;
     color: var(--text-muted);
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
 }
 
 .engine-badge .dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #2ecc71;
-    transition: background 0.3s ease;
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(242, 92, 31, 0.75);
+    transition: background 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
 }
 
 .engine-badge[data-state="standby"] .dot {
-    background: var(--accent);
+    background: rgba(242, 242, 240, 0.42);
+    box-shadow: none;
 }
 
 /* ===== CONTENT VIEWPORT (CV / SKILLS / CONTACT) ===== */
@@ -277,14 +299,15 @@ body.is-transitioning .views-shell {
     white-space: nowrap;
     appearance: none;
     border: 1px solid var(--border);
-    background: rgba(15, 15, 15, 0.78);
+    background: rgba(15, 15, 15, 0.56);
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.74rem;
     padding: 0.34rem 0.72rem;
-    border-radius: 999px;
+    border-radius: 8px;
     cursor: pointer;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--glass-bevel);
     transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
 }
 
@@ -314,12 +337,12 @@ body.is-transitioning .views-shell {
     align-items: center;
     gap: 0.6rem;
     padding: 0.55rem 0.9rem;
-    background: rgba(15, 15, 15, 0.86);
+    background: rgba(14, 14, 16, 0.64);
     border: 1px solid var(--border);
     border-bottom: 2px solid var(--accent);
-    border-radius: 12px;
-    backdrop-filter: blur(14px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    border-radius: 10px;
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-bevel), 0 12px 32px rgba(0, 0, 0, 0.45);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -409,7 +432,7 @@ body.is-transitioning .views-shell {
     font-family: var(--font-mono);
     font-size: 0.74rem;
     padding: 0.42rem 0.72rem;
-    border-radius: 999px;
+    border-radius: 8px;
     cursor: pointer;
     white-space: nowrap;
     display: inline-flex;
@@ -1532,9 +1555,9 @@ body.is-transitioning .views-shell {
     font-size: 0.72rem;
     color: var(--text-muted);
     padding: 0.28rem 0.68rem;
-    border-radius: 999px;
+    border-radius: 8px;
     border: 1px solid var(--border);
-    background: rgba(15, 15, 15, 0.65);
+    background: rgba(15, 15, 15, 0.52);
     margin-bottom: 1rem;
 }
 
@@ -1542,8 +1565,8 @@ body.is-transitioning .views-shell {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #2ecc71;
-    box-shadow: 0 0 8px rgba(46, 204, 113, 0.7);
+    background: var(--accent);
+    box-shadow: 0 0 8px rgba(242, 92, 31, 0.75);
 }
 
 .contact-pillars {
@@ -1580,10 +1603,12 @@ body.is-transitioning .views-shell {
 }
 
 .contact-walink-card {
-    background: linear-gradient(160deg, rgba(242, 92, 31, 0.12) 0%, rgba(18, 18, 22, 0.92) 60%);
+    background: linear-gradient(160deg, rgba(242, 92, 31, 0.14) 0%, rgba(16, 16, 20, 0.62) 62%);
     border: 1px solid var(--border-accent);
-    border-radius: 14px;
+    border-radius: 12px;
     padding: 1.25rem;
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-bevel), 0 18px 42px rgba(0, 0, 0, 0.42);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -2393,7 +2418,7 @@ body.is-transitioning .views-shell {
     content: '▸';
     position: absolute;
     left: 0;
-    color: var(--accent, #60a5fa);
+    color: var(--accent);
 }
 
 .project-actions {
@@ -2409,7 +2434,7 @@ body.is-transitioning .views-shell {
     align-items: center;
     gap: 0.35rem;
     padding: 0.48rem 0.9rem;
-    border-radius: 999px;
+    border-radius: 8px;
     font-family: var(--font-mono);
     font-size: 0.76rem;
     text-decoration: none;
@@ -2706,3 +2731,112 @@ body.is-transitioning .views-shell {
 .voice-player.is-playing .voice-eq i:nth-child(2) { animation-delay: 0.18s; }
 .voice-player.is-playing .voice-eq i:nth-child(3) { animation-delay: 0.34s; }
 @keyframes eqBounce { 0%, 100% { height: 4px; } 50% { height: 12px; } }
+
+/* ===== EXECUTIVE SMOKED-GLASS & TACTICAL BLUEPRINT LAYER ===== */
+/* Translucent frosted glass + subtle architectural corner registration hairlines */
+.view-card,
+.cv-top-timeline,
+.cv-slide,
+.project-card,
+.skill-card {
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-bevel), 0 18px 44px rgba(0, 0, 0, 0.38);
+    border-color: rgba(242, 242, 240, 0.11);
+    background-image:
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(rgba(242, 242, 240, 0.22), rgba(242, 242, 240, 0.22)),
+        linear-gradient(rgba(242, 242, 240, 0.22), rgba(242, 242, 240, 0.22)),
+        linear-gradient(155deg, rgba(242, 242, 240, 0.03) 0%, transparent 42%);
+    background-repeat: no-repeat;
+    background-size: 14px 1px, 1px 14px, 14px 1px, 1px 14px, 100% 100%;
+    background-position: 0 0, 0 0, 100% 100%, 100% 100%, 0 0;
+}
+
+.view-card:hover,
+.cv-slide:hover,
+.project-card:hover,
+.skill-card:hover {
+    border-color: var(--border-accent);
+    box-shadow:
+        var(--glass-bevel),
+        0 0 0 1px rgba(242, 92, 31, 0.12),
+        0 20px 50px rgba(0, 0, 0, 0.46),
+        0 0 28px rgba(242, 92, 31, 0.08);
+    background-image:
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(var(--accent), var(--accent)),
+        linear-gradient(135deg, rgba(242, 92, 31, 0.07) 0%, transparent 44%);
+}
+
+/* Inner nested cards stay lighter so opacity doesn't stack into solid black */
+.placeholder-box,
+.contact-pillar {
+    background: rgba(15, 15, 18, 0.36);
+    box-shadow: inset 0 1px 0 rgba(242, 242, 240, 0.05);
+}
+
+/* Subtle executive sheen on display eyebrow labels */
+.view-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.view-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 14px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.85;
+}
+
+/* Keep technical 8px geometry consistent across secondary badges, filters & pills */
+.cv-slide-badge,
+.cv-meta-chip,
+.cv-cta,
+.contact-link,
+.skills-filter,
+.project-tag,
+.voice-hint-pill {
+    border-radius: 8px;
+}
+
+/* Subtle live pulse on brand & active engine indicator (#F25C1F only) */
+@keyframes fenixPulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(242, 92, 31, 0.85); }
+    50% { opacity: 0.58; box-shadow: 0 0 3px rgba(242, 92, 31, 0.35); }
+}
+
+.brand-dot,
+.engine-badge[data-state="live"] .dot,
+.contact-status .dot {
+    animation: fenixPulse 2.6s ease-in-out infinite;
+}
+
+/* Keep mobile GPU smooth with lighter frosted blur */
+@media (max-width: 960px) {
+    .view-card,
+    .cv-top-timeline,
+    .cv-slide,
+    .project-card,
+    .skill-card,
+    .contact-walink-card,
+    .terminal-bar {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .brand-dot,
+    .engine-badge[data-state="live"] .dot,
+    .contact-status .dot {
+        animation: none;
+    }
+}

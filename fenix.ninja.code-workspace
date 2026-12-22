@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../ROI-AI"
+		},
+		{
+			"path": "../qualityops"
+		},
+		{
+			"path": "../rag"
+		},
+		{
+			"path": "../corporate"
+		},
+		{
+			"path": "../ai-discovery-guide"
+		}
+	],
+	"settings": {}
+}
