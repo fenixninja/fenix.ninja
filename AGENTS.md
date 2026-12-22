@@ -39,9 +39,10 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 5. **Verificación**: revisar `grep` de las rutas hermanas (`route-projects`, `view-projects`) para no dejar ninguna regla CSS/JS atrás antes de entregar.
 
 ## 5. Reglas de Voz, Copywriting y Diseño de Audio (`fenix.ninja` y subdominios)
-- **Copywriting para el oído (español natural):**
-  - **Prohibido** escribir siglas toscas o literales en los guiones (nunca decir `ROI-AI`, `PDF`, `HTML`, `guía` ni URLs crudas). Expresar el concepto de forma directa y humana (*«calcular el retorno real de implementar inteligencia artificial en tus equipos»*, *«el retorno»*).
-  - Usar ElevenLabs `eleven_v4` (`ELEVENLABS_VOICE_ID=go2sPdhRA6jSLdwGHf8d`, `mp3_44100_128`, `language_code: "es"`, `stability: 0.50`, `similarity_boost: 0.78`) con Audio Tags (`[warmly]`, `[curious]`, `[confident]`, `[serious]`, `[dramatic]`, `[softly]`) y limpiar `[...]` en subtítulos y transcripciones.
+- **Copywriting para el oído (español natural, cercano y con humor ligero):**
+  - **Prohibido** escribir siglas toscas o literales en los guiones (nunca decir `ROI-AI`, `PDF`, `HTML`, `SEO`, `AEO`, `GEO`, `MCP`, `JSON-LD`, `URL` ni `guía`). Expresar el concepto de forma directa y humana (*«calcular el retorno real de implementar inteligencia artificial en tus equipos»*, *«optimización para motores de respuesta»*, *«quinta herramienta local»*, *«cuatrocientos tres»*).
+  - **Receta oficial `eleven_v4`:** `ELEVENLABS_VOICE_ID=go2sPdhRA6jSLdwGHf8d`, `mp3_44100_128`, `language_code: "es"`, `stability: 0.50`, `similarity_boost: 0.78`, usando el endpoint `/with-timestamps` para generar el `.json` palabra a palabra.
+  - **Ritmo y Audio Tags:** combinar `[warmly]`, `[playful]`, `[curious]`, `[confident]`, `[dramatic]` y `[softly]` en cada cambio de idea, con frases cortas, enumeraciones (*«Primero… Segundo… Tercero…»*) y un toque de ironía amigable de ingeniero (*«la parte de magia la pone el unicornio; aquí venimos a hacer ingeniería»*). Limpiar siempre `[...]` en subtítulos karaoke y transcripciones.
 - **Diseño visual del reproductor (minimalista ejecutivo):**
   - **Prohibido** mostrar badges redundantes o cutres como `VOZ FENIX` o pills de estado (`HOVER / FOCUS`) en el reproductor, chips, specs o métricas. En metadatos usar solo *Audio Briefing* o *Cápsulas de audio*.
   - Composición obligatoria de cabecera: botón circular **Play/Pause** (`#F25C1F`) + **micro-ecualizador animado de 3 barras** (`.voice-eq` en `#F25C1F`) + título limpio.

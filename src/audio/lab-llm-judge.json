@@ -1,0 +1,251 @@
+{
+  "text": "Te presento a nuestro árbitro de bolsillo. Este modelo juez compacto basado en DeBERTa compara dos respuestas distintas de una sola pasada con atención cruzada. Cero facturas sorpresa por token y cero datos saliendo de casa. Ideal para evaluar tus flujos de conocimiento y tus despliegues con total tranquilidad.",
+  "duration": 18.4,
+  "words": [
+    {
+      "word": "Te",
+      "start": 0.08,
+      "end": 0.16
+    },
+    {
+      "word": "presento",
+      "start": 0.24,
+      "end": 0.72
+    },
+    {
+      "word": "a",
+      "start": 0.76,
+      "end": 0.8
+    },
+    {
+      "word": "nuestro",
+      "start": 0.84,
+      "end": 1.12
+    },
+    {
+      "word": "árbitro",
+      "start": 1.2,
+      "end": 1.6
+    },
+    {
+      "word": "de",
+      "start": 1.64,
+      "end": 1.68
+    },
+    {
+      "word": "bolsillo.",
+      "start": 1.76,
+      "end": 2.44
+    },
+    {
+      "word": "Este",
+      "start": 2.72,
+      "end": 2.88
+    },
+    {
+      "word": "modelo",
+      "start": 2.96,
+      "end": 3.28
+    },
+    {
+      "word": "juez",
+      "start": 3.32,
+      "end": 3.52
+    },
+    {
+      "word": "compacto",
+      "start": 3.76,
+      "end": 4.08
+    },
+    {
+      "word": "basado",
+      "start": 4.16,
+      "end": 4.4
+    },
+    {
+      "word": "en",
+      "start": 4.48,
+      "end": 4.56
+    },
+    {
+      "word": "DeBERTa",
+      "start": 4.64,
+      "end": 5.12
+    },
+    {
+      "word": "compara",
+      "start": 5.2,
+      "end": 5.6
+    },
+    {
+      "word": "dos",
+      "start": 5.68,
+      "end": 5.84
+    },
+    {
+      "word": "respuestas",
+      "start": 5.96,
+      "end": 6.4
+    },
+    {
+      "word": "distintas",
+      "start": 6.52,
+      "end": 6.96
+    },
+    {
+      "word": "de",
+      "start": 7.04,
+      "end": 7.12
+    },
+    {
+      "word": "una",
+      "start": 7.2,
+      "end": 7.36
+    },
+    {
+      "word": "sola",
+      "start": 7.4,
+      "end": 7.6
+    },
+    {
+      "word": "pasada",
+      "start": 7.68,
+      "end": 8.08
+    },
+    {
+      "word": "con",
+      "start": 8.12,
+      "end": 8.16
+    },
+    {
+      "word": "atención",
+      "start": 8.24,
+      "end": 8.64
+    },
+    {
+      "word": "cruzada.",
+      "start": 8.72,
+      "end": 9.32
+    },
+    {
+      "word": "Cero",
+      "start": 9.587,
+      "end": 9.76
+    },
+    {
+      "word": "facturas",
+      "start": 9.84,
+      "end": 10.24
+    },
+    {
+      "word": "sorpresa",
+      "start": 10.32,
+      "end": 10.64
+    },
+    {
+      "word": "por",
+      "start": 10.72,
+      "end": 10.8
+    },
+    {
+      "word": "token",
+      "start": 10.88,
+      "end": 11.28
+    },
+    {
+      "word": "y",
+      "start": 11.36,
+      "end": 11.44
+    },
+    {
+      "word": "cero",
+      "start": 11.6,
+      "end": 11.84
+    },
+    {
+      "word": "datos",
+      "start": 11.92,
+      "end": 12.24
+    },
+    {
+      "word": "saliendo",
+      "start": 12.28,
+      "end": 12.64
+    },
+    {
+      "word": "de",
+      "start": 12.68,
+      "end": 12.72
+    },
+    {
+      "word": "casa.",
+      "start": 12.8,
+      "end": 13.12
+    },
+    {
+      "word": "Ideal",
+      "start": 13.773,
+      "end": 13.84
+    },
+    {
+      "word": "para",
+      "start": 13.92,
+      "end": 14.08
+    },
+    {
+      "word": "evaluar",
+      "start": 14.2,
+      "end": 14.48
+    },
+    {
+      "word": "tus",
+      "start": 14.52,
+      "end": 14.64
+    },
+    {
+      "word": "flujos",
+      "start": 14.72,
+      "end": 14.96
+    },
+    {
+      "word": "de",
+      "start": 15.04,
+      "end": 15.08
+    },
+    {
+      "word": "conocimiento",
+      "start": 15.12,
+      "end": 15.84
+    },
+    {
+      "word": "y",
+      "start": 16.0,
+      "end": 16.04
+    },
+    {
+      "word": "tus",
+      "start": 16.08,
+      "end": 16.24
+    },
+    {
+      "word": "despliegues",
+      "start": 16.36,
+      "end": 16.8
+    },
+    {
+      "word": "con",
+      "start": 16.88,
+      "end": 17.04
+    },
+    {
+      "word": "total",
+      "start": 17.12,
+      "end": 17.44
+    },
+    {
+      "word": "tranquilidad.",
+      "start": 17.52,
+      "end": 18.4
+    }
+  ]
+}
