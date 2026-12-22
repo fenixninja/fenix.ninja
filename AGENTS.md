@@ -60,3 +60,9 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 - Definido en `js/cv-data.js` (`stackDomains` y `stackConcepts`, 26 conceptos curados en 6 dominios) y renderizado por `initCvStackInspector()` en `js/app.js`.
 - **Patrón obligatorio:** panel inspector dividido — arriba filtros de dominio + botones de conceptos (`8px`) y abajo visor fijo de 3 bloques (*Qué es · Impacto en producción · Prueba viva* con enlace directo a la suite live o repo correspondiente).
 - Para añadir o actualizar un concepto basta editar `stackConcepts` en `js/cv-data.js` y subir `?v=YYYYMMDDx` en `index.html`.
+
+## 8. Regla de Copy en Botones, Filtros y Tarjetas
+- **Filtros de categoría (`.skills-filter`, toolbars):** **1 palabra** (máx. `12–14` caracteres), sin cadenas con `&` ni comas (`Todos`, `MCP`, `Compliance`, `IA`, `WhatAuth`, `Apps`, `Hardware`).
+- **Botones de acción y enlaces en tarjetas (`.project-btn`, `extraLinks`, `videos`):** **máx. 2–3 palabras** (`<= 18` caracteres), **sin emojis** y sin fechas, páginas, países o duraciones entre paréntesis (usar `SlidesLive ↗`, `Revista Fedro ↗`, `CESEDEN / IEEE ↗`, `Demo`, `Ver vídeo`).
+- **Excepción:** el detalle completo (título largo, año, revista, DOI o duración) vive en el `title` o `summary` de la tarjeta, nunca en el botón.
+- **Geometría obligatoria:** `border-radius: 8px` en todos los botones y filtros (nunca píldoras `999px`).

@@ -1,12 +1,12 @@
 window.FENIX_PROJECTS = {
     categories: [
         { id: 'all', label: 'Todos' },
-        { id: 'mcp', label: 'MCP & Agentes' },
-        { id: 'compliance', label: 'Compliance & Seguridad IA' },
-        { id: 'ia', label: 'IA & Fine-Tuning' },
-        { id: 'whatauth', label: 'WhatAuth & WhatsApp' },
-        { id: 'apps', label: 'Web Apps & Tools' },
-        { id: 'hardware', label: 'Hardware, IoT & Cyborg' }
+        { id: 'mcp', label: 'MCP' },
+        { id: 'compliance', label: 'Compliance' },
+        { id: 'ia', label: 'IA' },
+        { id: 'whatauth', label: 'WhatAuth' },
+        { id: 'apps', label: 'Apps' },
+        { id: 'hardware', label: 'Hardware' }
     ],
     items: [
         {
@@ -256,27 +256,27 @@ window.FENIX_PROJECTS = {
             liveUrl: 'https://cyborgfoundation.org',
             extraLinks: [
                 {
-                    label: '▶ Presentación SlidesLive (13:08) ↗',
+                    label: 'SlidesLive ↗',
                     url: 'https://slideslive.com/38918722/sense-of-time?t=788'
                 },
                 {
-                    label: '📰 El Confidencial (2019) ↗',
+                    label: 'El Confidencial ↗',
                     url: 'https://www.elconfidencial.com/cultura/2019-10-07/transhumanismo-ciborg-tecnologia-organos_2261553/'
                 },
                 {
-                    label: '📰 Veda na dosah (SK) ↗',
+                    label: 'Veda na dosah ↗',
                     url: 'https://vedanadosah.cvtisr.sk/ludia/dodo-kyborgovia-sa-nepovazuju-za-nieco-viac-nez-ini-ludia-ci-zvierata/'
                 },
                 {
-                    label: '📰 La City (2022) ↗',
+                    label: 'La City ↗',
                     url: 'https://lacity.com.ar/2022/06/29/ciborg-la-columna-cientifica-de-mariana-gonzalez/'
                 },
                 {
-                    label: '📚 Revista Fedro · DOI (2023) ↗',
+                    label: 'Revista Fedro ↗',
                     url: 'https://dx.doi.org/10.12795/Fedro/2023.i23.01'
                 },
                 {
-                    label: '🏛 Ministerio de Defensa · CESEDEN/IEEE ↗',
+                    label: 'CESEDEN / IEEE ↗',
                     url: 'https://www.defensa.gob.es/ceseden/-/ieee/cambio_de_paradigma_de_la_seguridad_y_la_defensa'
                 }
             ],
@@ -300,7 +300,7 @@ window.FENIX_PROJECTS = {
             liveUrl: 'https://web.archive.org/web/20191117042642/http://www.transpeciessociety.com/',
             extraLinks: [
                 {
-                    label: '📚 Revista Fedro · DOI (2023, p. 7) ↗',
+                    label: 'Revista Fedro ↗',
                     url: 'https://dx.doi.org/10.12795/Fedro/2023.i23.01'
                 }
             ],
@@ -347,17 +347,17 @@ window.FENIX_PROJECTS = {
             liveUrl: 'https://cyborgfoundation.org',
             extraLinks: [
                 {
-                    label: '📰 VICE ↗',
+                    label: 'VICE ↗',
                     url: 'https://www.vice.com/en/article/manel-de-aguas-cyborg-artist-sense-weather-ear-implants-artifical-organ/'
                 },
                 {
-                    label: '📰 Metal Magazine ↗',
+                    label: 'Metal Magazine ↗',
                     url: 'https://metalmagazine.eu/es/post/manel-munoz-trascender-lo-humano'
                 }
             ],
             videos: [
                 {
-                    label: '▶ Ver vídeo',
+                    label: 'Ver vídeo',
                     title: 'BareSense — Exosentido Cyborg y App entrenadora (Manel Muñoz)',
                     embedUrl: 'https://www.youtube.com/embed/-keQEg-EvXE'
                 }
@@ -382,7 +382,7 @@ window.FENIX_PROJECTS = {
             liveUrl: 'https://fenixbinario.com/2017-06-30-Nibble/',
             videos: [
                 {
-                    label: '▶ Demo Nibble',
+                    label: 'Demo',
                     title: 'Nibble — Robot modular educativo',
                     embedUrl: 'https://www.youtube.com/embed/a07uvwgNDY4'
                 }
@@ -411,12 +411,12 @@ window.FENIX_PROJECTS = {
             liveUrl: 'https://fenixbinario.com/2017-02-26-Nosystat/',
             videos: [
                 {
-                    label: '▶ Vídeo 1',
+                    label: 'Vídeo 1',
                     title: 'Nosystat — Control IoT de microclimas (Demo 1)',
                     embedUrl: 'https://www.youtube.com/embed/jjVVsPpfEbE'
                 },
                 {
-                    label: '▶ Vídeo 2',
+                    label: 'Vídeo 2',
                     title: 'Nosystat — Control IoT de microclimas (Demo 2)',
                     embedUrl: 'https://www.youtube.com/embed/vwP4K_i5yzo'
                 }
