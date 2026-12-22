@@ -6,7 +6,8 @@
     "handle": "fenix.ninja",
     "url": "https://fenix.ninja/",
     "github": "https://github.com/fenixninja",
-    "linkedin": "https://linkedin.com/in/fenixbinario"
+    "linkedin": "https://linkedin.com/in/fenixbinario",
+    "twitter": "https://twitter.com/fenixbinario"
   },
   "description": "Production-grade Frontier AI architecture ecosystem: local-first deterministic MCP servers (0 bytes out), AI FinOps ROI simulator, Agentic QualityOps & AppSec, Real-Time Streaming RAG with ACL pre-filtering, and EU AI Act / AESIA compliance platform.",
   "llms_txt": "https://fenix.ninja/llms.txt",

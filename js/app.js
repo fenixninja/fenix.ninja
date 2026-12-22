@@ -8,7 +8,7 @@
         home: {
             hash: '#home',
             label: 'FNX',
-            title: 'Fénix Ríos Benítez — AI Architect | fenix.ninja',
+            title: 'Fénix Ríos Benítez — Frontier AI Architect | Agentes, MCP, FinOps & EU AI Act',
             panelId: null
         },
         cv: {

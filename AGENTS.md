@@ -57,7 +57,7 @@ description: Reglas obligatorias de diseño, marca, scroll y arquitectura para l
 - **Verificación obligatoria:** auditoría Playwright en 6 resoluciones (`360×800`, `390×844`, `768×1024`, `1280×720`, `1920×1080`, `2560×1440`) con `0px` de overflow y `0` errores JS.
 
 ## 7. CV Interactivo — Capacidades & Stack 2026 (`#cv-slide-stack`)
-- Definido en `js/cv-data.js` (`stackDomains` y `stackConcepts`, 26 conceptos curados en 6 dominios) y renderizado por `initCvStackInspector()` en `js/app.js`.
+- Definido en `js/cv-data.js` (`stackDomains` y `stackConcepts`, 27 conceptos curados en 6 dominios) y renderizado por `initCvStackInspector()` en `js/app.js`.
 - **Patrón obligatorio:** panel inspector dividido — arriba filtros de dominio + botones de conceptos (`8px`) y abajo visor fijo de 3 bloques (*Qué es · Impacto en producción · Prueba viva* con enlace directo a la suite live o repo correspondiente).
 - Para añadir o actualizar un concepto basta editar `stackConcepts` en `js/cv-data.js` y subir `?v=YYYYMMDDx` en `index.html`.
 
