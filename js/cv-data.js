@@ -4,7 +4,7 @@ window.FENIX_CV = {
         handle: 'fenix.ninja',
         tagline: 'AI Architect · Orquestación Multiagente, IoT & Embebidos · Tarragona, España · aka Fénix / Fénix Binario',
         intro: 'Ocho horas orquestando y poniendo la carga cognitiva para que, después de esas ocho horas, el autómata continúe ejecutando. Si en algún caso me necesita, la orquestación no fuerza la finalización: lo deja sin terminar, y al día siguiente mejoro el proceso para que no vuelva a ocurrir. La parte de magia la pone el unicornio; el resto es ingeniería.',
-        avatar: 'src/cv/avatar-fenix-ico.png',
+        avatar: 'src/cv/fenix-avatar.png',
         heroMedia: 'src/cv/evolution-cv.gif',
         qualities: [
             'Orquestación multiagente & Open Agentic Web',
