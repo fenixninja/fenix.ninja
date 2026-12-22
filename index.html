@@ -46,6 +46,10 @@
             "addressLocality": "Tarragona",
             "addressCountry": "ES"
           },
+          "homeLocation": {
+            "@type": "Place",
+            "name": "Tarragona, Spain"
+          },
           "sameAs": [
             "https://github.com/fenixninja",
             "https://linkedin.com/in/fenixbinario",
@@ -83,8 +87,39 @@
           "name": "fenix.ninja — Frontier AI Architecture Ecosystem",
           "description": "Portfolio, CV interactivo y ecosistema de suites y servidores MCP locales (0 bytes out) de Fénix Ríos Benítez: FinOps ROI-AI, QualityOps, Streaming RAG, EU AI Act y AI Discovery (SEO + GEO).",
           "inLanguage": "es-ES",
+          "dateModified": "2026-12-22",
           "author": { "@id": "https://fenix.ninja/#person" },
           "publisher": { "@id": "https://fenix.ninja/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://fenix.ninja/#corporate-ai-mcp",
+          "name": "corporate-ai-mcp",
+          "description": "Servidor MCP 100 % local (stdio, 0 bytes out) con 10 tools deterministas de FinOps ROI, QualityOps y pentesting agéntico OWASP LLM.",
+          "codeRepository": "https://github.com/fenixninja/corporate-ai-mcp",
+          "url": "https://corporate.fenix.ninja/",
+          "programmingLanguage": "TypeScript",
+          "author": { "@id": "https://fenix.ninja/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://fenix.ninja/#eu-ai-act-mcp",
+          "name": "eu-ai-act-mcp",
+          "description": "Servidor MCP 100 % local (stdio, 0 bytes out) con 10 tools deterministas, 5 recursos ria:// y 2 prompts para auditoría EU AI Act / AESIA.",
+          "codeRepository": "https://github.com/fenixninja/eu-ai-act-mcp",
+          "url": "https://europa.fenix.ninja/",
+          "programmingLanguage": "TypeScript",
+          "author": { "@id": "https://fenix.ninja/#person" }
+        },
+        {
+          "@type": "SoftwareSourceCode",
+          "@id": "https://fenix.ninja/#ai-discovery-mcp",
+          "name": "ai-discovery-mcp",
+          "description": "Servidor MCP determinista para auditoría SEO + GEO en vivo y generación local (0 bytes out) del pack de descubrimiento multiplataforma.",
+          "codeRepository": "https://github.com/fenixninja/ai-discovery-mcp",
+          "url": "https://geo.fenix.ninja/",
+          "programmingLanguage": "TypeScript",
+          "author": { "@id": "https://fenix.ninja/#person" }
         }
       ]
     }
@@ -151,26 +186,73 @@
         </section>
 
         <noscript>
-            <article style="max-width:780px;margin:2rem auto;padding:1.5rem;color:#F2F2F0;background:#0F0F0F;font-family:Inter,sans-serif;line-height:1.6;">
+            <article style="max-width:860px;margin:2rem auto;padding:1.5rem;color:#F2F2F0;background:#0F0F0F;font-family:Inter,sans-serif;line-height:1.6;">
                 <h1>Fénix Ríos Benítez — Frontier AI Architect (fenix.ninja)</h1>
-                <p>Ingeniería de IA de frontera llevada a producción determinista desde Tarragona (España, UE): orquestación multiagente, servidores MCP 100 % locales (0 bytes out), FinOps/ROI de IA a 36 meses, QualityOps &amp; Agentic AppSec (OWASP LLM), Streaming RAG con CDC, Hybrid RRF y ACL pre-filtering, cumplimiento EU AI Act (AESIA/SEDIA), fine-tuning/LoRA e IoT en producción. La parte de magia la pone el unicornio; el resto es ingeniería.</p>
-                <h2>Ecosistema de suites interactivas</h2>
-                <ul>
-                    <li><a href="https://corporate.fenix.ninja/">corporate.fenix.ninja</a> — Hub corporativo ejecutivo de IA.</li>
-                    <li><a href="https://roi-ai.fenix.ninja/">roi-ai.fenix.ninja</a> — FinOps y simulador ROI/TCO a 36 meses.</li>
-                    <li><a href="https://qualityops.fenix.ninja/">qualityops.fenix.ninja</a> — QualityOps 2026, DORA, RACI, guardrails HITL y pentesting agéntico OWASP LLM.</li>
-                    <li><a href="https://rag.fenix.ninja/">rag.fenix.ninja</a> — Streaming RAG y datos vivos (CDC, Hybrid RRF, caché semántica, RAGAS y ACL pre-filtering).</li>
-                    <li><a href="https://europa.fenix.ninja/">europa.fenix.ninja</a> — Plataforma EU AI Act y AESIA/SEDIA (508 medidas, 16 guías, 12 checklists, matriz Art. 9).</li>
-                    <li><a href="https://geo.fenix.ninja/">geo.fenix.ninja</a> — Guía técnica de AI Discovery (SEO + GEO), caso Cloudflare/GitHub Pages y 8 playbooks.</li>
-                </ul>
+                <p><strong>Fénix Ríos Benítez (fenix.ninja)</strong> es un Frontier AI Architect en Tarragona (España, UE) especializado en orquestación multiagente determinista, servidores MCP 100 % locales (0 bytes out), FinOps/ROI de IA a 36 meses, QualityOps &amp; Agentic AppSec (OWASP LLM), Streaming RAG con ACL pre-filtering y cumplimiento del Reglamento Europeo de IA (EU AI Act / AESIA).</p>
+                <p><small>Última actualización técnica: 22 de diciembre de 2026 · La parte de magia la pone el unicornio; el resto es ingeniería.</small></p>
+
+                <h2>Ecosistema de suites interactivas (*.fenix.ninja)</h2>
+                <table border="1" cellpadding="6" cellspacing="0" style="width:100%;border-collapse:collapse;border-color:rgba(242,242,240,0.2);">
+                    <thead>
+                        <tr>
+                            <th>Suite</th>
+                            <th>Problema que resuelve</th>
+                            <th>Capacidades verificables</th>
+                            <th>Enlace</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>corporate.fenix.ninja</strong></td>
+                            <td>Llevar IA de piloto a producción corporativa</td>
+                            <td>Selector guiado de arquitectura ejecutiva</td>
+                            <td><a href="https://corporate.fenix.ninja/">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>roi-ai.fenix.ninja</strong></td>
+                            <td>Medir retorno real y TCO de agentes IA</td>
+                            <td>Simulador FinOps a 36 meses y BUILD-LAUNCH-MANAGE</td>
+                            <td><a href="https://roi-ai.fenix.ninja/">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>qualityops.fenix.ninja</strong></td>
+                            <td>Evitar defectos y fallos de seguridad agéntica</td>
+                            <td>DORA, RACI, Quality Gates, HITL y OWASP LLM</td>
+                            <td><a href="https://qualityops.fenix.ninja/">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>rag.fenix.ninja</strong></td>
+                            <td>Eliminar embeddings zombis y fugas ACL</td>
+                            <td>CDC, Hybrid RRF, caché semántica, RAGAS y ACL pre-filtering</td>
+                            <td><a href="https://rag.fenix.ninja/">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>europa.fenix.ninja</strong></td>
+                            <td>Cumplir EU AI Act y guías AESIA/SEDIA</td>
+                            <td>508 medidas, 16 guías, 12 checklists y matriz Art. 9</td>
+                            <td><a href="https://europa.fenix.ninja/">Abrir</a></td>
+                        </tr>
+                        <tr>
+                            <td><strong>geo.fenix.ninja</strong></td>
+                            <td>Visibilidad técnica SEO + GEO y agentes</td>
+                            <td>Caso Cloudflare, GitHub Pages y 8 playbooks</td>
+                            <td><a href="https://geo.fenix.ninja/">Abrir</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+
                 <h2>Servidores MCP open-source (locales, stdio, 0 bytes out)</h2>
-                <ul>
-                    <li><a href="https://github.com/fenixninja/corporate-ai-mcp">corporate-ai-mcp</a> — FinOps ROI, QualityOps y pentesting agéntico (<code>npx -y github:fenixninja/corporate-ai-mcp</code>).</li>
-                    <li><a href="https://github.com/fenixninja/eu-ai-act-mcp">eu-ai-act-mcp</a> — Cumplimiento EU AI Act / AESIA (<code>npx -y github:fenixninja/eu-ai-act-mcp</code>).</li>
-                    <li><a href="https://github.com/fenixninja/ai-discovery-mcp">ai-discovery-mcp</a> — Auditoría SEO + GEO y generación de pack multiplataforma (<code>npx -y github:fenixninja/ai-discovery-mcp</code>).</li>
-                    <li><a href="https://github.com/fenixninja/verifactu-mcp">verifactu-mcp</a> — Cumplimiento técnico VeriFactu.</li>
-                </ul>
-                <h2>Documentación legible por agentes y contacto</h2>
+                <h3>corporate-ai-mcp</h3>
+                <p>corporate-ai-mcp es un servidor MCP local (<code>0 bytes out</code>) con 10 tools deterministas de FinOps ROI, QualityOps y pentesting agéntico OWASP LLM. Ejecución directa: <code>npx -y github:fenixninja/corporate-ai-mcp</code> · <a href="https://github.com/fenixninja/corporate-ai-mcp">Repositorio corporate-ai-mcp</a>.</p>
+                <h3>eu-ai-act-mcp</h3>
+                <p>eu-ai-act-mcp es un servidor MCP local (<code>0 bytes out</code>) con 10 tools deterministas, 5 recursos <code>ria://</code> y 2 prompts para auditar el Reglamento Europeo de IA y guías AESIA/SEDIA. Ejecución directa: <code>npx -y github:fenixninja/eu-ai-act-mcp</code> · <a href="https://github.com/fenixninja/eu-ai-act-mcp">Repositorio eu-ai-act-mcp</a>.</p>
+                <h3>ai-discovery-mcp</h3>
+                <p>ai-discovery-mcp ofrece 4 tools deterministas para auditoría SEO + GEO (<code>audit_live_domain</code> solo consulta el dominio público objetivo; <code>scan_local_repo</code>, <code>check_robots_matrix</code> y <code>generate_discovery_pack</code> son 100 % locales). Ejecución directa: <code>npx -y github:fenixninja/ai-discovery-mcp</code> · <a href="https://github.com/fenixninja/ai-discovery-mcp">Repositorio ai-discovery-mcp</a>.</p>
+                <h3>verifactu-mcp</h3>
+                <p>verifactu-mcp aporta verificación técnica local para la normativa fiscal española VeriFactu. <a href="https://github.com/fenixninja/verifactu-mcp">Repositorio verifactu-mcp</a>.</p>
+
+                <h2>Documentación para agentes y contacto oficial</h2>
+                <p>Los archivos <code>llms.txt</code> y <code>llms-full.txt</code> de fenix.ninja sirven como índice técnico limpio para agentes de código, servidores MCP y Lighthouse 13.3 (<em>Agentic Browsing</em>), sin promesas artificiales de ranking en Google Search y bajo política estricta de cero <em>cloaking</em> y cero inyección de prompts.</p>
                 <p>
                     <a href="/llms.txt">llms.txt</a> ·
                     <a href="/llms-full.txt">llms-full.txt</a> ·

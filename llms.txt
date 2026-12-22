@@ -1,6 +1,8 @@
 # fenix.ninja — Fénix Ríos Benítez | Frontier AI Architect
 
-> Arquitectura e ingeniería de IA de frontera llevada a producción determinista: orquestación multiagente, servidores MCP 100 % locales (0 bytes out), FinOps/ROI de IA, QualityOps & Agentic AppSec, Streaming RAG con ACL pre-filtering, cumplimiento EU AI Act (AESIA/SEDIA), fine-tuning/LoRA e IoT/embebidos. «La parte de magia la pone el unicornio; el resto es ingeniería.»
+> Arquitectura e ingeniería de IA de frontera llevada a producción determinista: orquestación multiagente, servidores MCP 100 % locales (0 bytes out), FinOps/ROI de IA, QualityOps & Agentic AppSec, Streaming RAG con ACL pre-filtering, cumplimiento EU AI Act (AESIA/SEDIA), fine-tuning/LoRA e IoT/embebidos. Actualizado: 2026-12-22. «La parte de magia la pone el unicornio; el resto es ingeniería.»
+
+> **Nota de alcance 2026:** este archivo `llms.txt` **no pretende manipular rankings en Google Search**. Su función técnica es servir como índice curado en Markdown puro para agentes de programación (Cursor, Claude Code), servidores MCP y la auditoría experimental *Agentic Browsing* de Chrome Lighthouse 13.3+. Política estricta: cero *cloaking*, cero *hidden prompt injection*, privilegio mínimo y supervisión humana (HITL).
 
 ## International Summary (English)
 - **Author:** Fénix Ríos Benítez (`fenix.ninja` / `@fenixbinario`), Frontier AI Architect based in Tarragona, Spain (EU).
