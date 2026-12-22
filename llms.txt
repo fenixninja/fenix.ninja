@@ -17,7 +17,7 @@
 - **QualityOps 2026 (QA IA, DORA, RACI, AppSec y Pentesting Agéntico OWASP LLM):** https://qualityops.fenix.ninja/ ([llms.txt](https://qualityops.fenix.ninja/llms.txt))
 - **Streaming RAG & Datos Vivos (CDC, Hybrid RRF, Caché Semántica, RAGAS, ACL Pre-filtering):** https://rag.fenix.ninja/ ([llms.txt](https://rag.fenix.ninja/llms.txt))
 - **EU AI Act / AESIA & SEDIA (508 medidas, 16 guías, 12 checklists, matriz Art. 9):** https://europa.fenix.ninja/ ([llms.txt](https://europa.fenix.ninja/llms.txt))
-- **AI Discovery Guide (SEO + GEO · Caso Cloudflare, GitHub Pages y 8 playbooks):** https://geo.fenix.ninja/ ([llms.txt](https://geo.fenix.ninja/llms.txt)) · Repo: https://github.com/fenixninja/ai-discovery-guide
+- **AI Discovery Guide (SEO + AEO + GEO · Caso Cloudflare, GitHub Pages, 26 bots y 8 playbooks):** https://geo.fenix.ninja/ ([llms.txt](https://geo.fenix.ninja/llms.txt)) · Repo: https://github.com/fenixninja/ai-discovery-guide
 
 ## Servidores MCP Open-Source (100 % Locales · stdio · 0 bytes out)
 - **corporate-ai-mcp** (FinOps ROI, QualityOps y Pentesting Agéntico):
@@ -28,10 +28,10 @@
   - Repo: https://github.com/fenixninja/eu-ai-act-mcp
   - Comando directo: `npx -y github:fenixninja/eu-ai-act-mcp`
   - Capacidades: 10 tools deterministas, 5 resources (`ria://`), 2 prompts (`auditar-este-repo-ria`, `crisis-incidente-art73`).
-- **ai-discovery-mcp** (AI Discovery SEO + GEO · Auditoría live y Pack multiplataforma):
+- **ai-discovery-mcp** (AI Discovery SEO + AEO + GEO · Auditoría live, AEO local y Pack multiplataforma):
   - Repo: https://github.com/fenixninja/ai-discovery-mcp
   - Comando directo: `npx -y github:fenixninja/ai-discovery-mcp`
-  - Capacidades: 4 tools deterministas (`audit_live_domain` solo hit al dominio objetivo; `scan_local_repo`, `check_robots_matrix` y `generate_discovery_pack` 100 % locales `0 bytes out`), 3 prompts de onboarding guiado (`onboarding-ai-discovery`, `auditar-este-repo-geo`, `diagnosticar-dominio-live`) y 4 resources (`geo://`).
+  - Capacidades: 5 tools deterministas (`audit_live_domain` solo hit al dominio objetivo; `audit_aeo_readiness`, `scan_local_repo`, `check_robots_matrix` sobre 26 bots y `generate_discovery_pack` en ejecución local), 3 prompts de onboarding guiado (`onboarding-ai-discovery`, `auditar-este-repo-geo`, `diagnosticar-dominio-live`) y 4 resources (`geo://`).
 - **verifactu-mcp** (Cumplimiento VeriFactu / normativa fiscal española):
   - Repo: https://github.com/fenixninja/verifactu-mcp
 

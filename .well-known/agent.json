@@ -58,14 +58,14 @@
     },
     {
       "id": "ai-discovery-mcp",
-      "name": "AI Discovery MCP (SEO + GEO · Cloudflare, GitHub Pages & 8 Platforms)",
+      "name": "AI Discovery MCP (SEO + AEO + GEO · 26 Bots & 8 Platforms)",
       "transport": "stdio",
-      "privacy": "audit_live_domain hits only target domain; scan_local_repo, check_robots_matrix & generate_discovery_pack are 100% local (0 bytes out)",
+      "privacy": "audit_live_domain hits only target domain; audit_aeo_readiness, scan_local_repo, check_robots_matrix & generate_discovery_pack run 100% locally",
       "command": "npx -y github:fenixninja/ai-discovery-mcp",
       "repository": "https://github.com/fenixninja/ai-discovery-mcp",
       "homepage": "https://geo.fenix.ninja/",
       "capabilities": {
-        "tools": 4,
+        "tools": 5,
         "prompts": 3,
         "resources": 4
       }
