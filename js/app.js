@@ -1693,7 +1693,7 @@
                     <p class="view-eyebrow">#skills · Próximamente</p>
                     <h1 class="view-title">Skill Reels — Lo que no cabe en un PDF</h1>
                     <p class="view-lead">
-                        El <strong>18 de diciembre</strong> publico las primeras píldoras en vídeo (9:16 y 16:9) explicando decisiones reales de arquitectura multiagente, MCP, fine-tuning, cumplimiento EU AI Act y hardware en campo.
+                        El <strong>18 de enero</strong> publico las primeras píldoras en vídeo (9:16 y 16:9) explicando decisiones reales de arquitectura multiagente, MCP, fine-tuning, cumplimiento EU AI Act y hardware en campo.
                     </p>
                     <div class="project-actions" style="margin-top:1.5rem;">
                         <button type="button" class="btn-accent" data-go-route="projects">Explorar #projects →</button>
