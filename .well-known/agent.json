@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated_at": "2026-12-22",
+  "updated_at": "2026-12-24",
   "policy": {
     "mode": "open-geo",
     "no_cloaking": true,
@@ -109,6 +109,52 @@
       "name": "AI Discovery Guide (SEO + AEO + GEO)",
       "url": "https://geo.fenix.ninja/",
       "llms_txt": "https://geo.fenix.ninja/llms.txt"
+    }
+  ],
+  "intent_pages": [
+    {
+      "url": "https://fenix.ninja/eu-ai-act/",
+      "lang": "es",
+      "topic": "EU AI Act & AESIA/SEDIA agent compliance audit",
+      "alternate_en": "https://fenix.ninja/en/eu-ai-act/"
+    },
+    {
+      "url": "https://fenix.ninja/en/eu-ai-act/",
+      "lang": "en",
+      "topic": "EU AI Act compliance audit for production AI agents",
+      "alternate_es": "https://fenix.ninja/eu-ai-act/"
+    },
+    {
+      "url": "https://fenix.ninja/verifactu/",
+      "lang": "es",
+      "topic": "Spanish AEAT VERI*FACTU technical compliance (RD 1007/2023)"
+    },
+    {
+      "url": "https://fenix.ninja/mcp/",
+      "lang": "es",
+      "topic": "Local-first 0 bytes out MCP servers catalog",
+      "alternate_en": "https://fenix.ninja/en/mcp/"
+    },
+    {
+      "url": "https://fenix.ninja/en/mcp/",
+      "lang": "en",
+      "topic": "Local-first 0 bytes out MCP servers catalog",
+      "alternate_es": "https://fenix.ninja/mcp/"
+    },
+    {
+      "url": "https://fenix.ninja/rag/",
+      "lang": "es",
+      "topic": "Real-time Streaming RAG with CDC, RRF, and ACL pre-filtering"
+    },
+    {
+      "url": "https://fenix.ninja/agentes/",
+      "lang": "es",
+      "topic": "Deterministic multi-agent orchestration with verified batches and QualityOps"
+    },
+    {
+      "url": "https://fenix.ninja/cv/",
+      "lang": "es",
+      "topic": "Fénix Ríos Benítez — Technical CV (Frontier AI Architect)"
     }
   ]
 }

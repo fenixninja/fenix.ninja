@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servidores MCP locales (0 bytes out) para ingeniería en producción | fenix.ninja</title>
+    <meta name="description" content="Catálogo de servidores Model Context Protocol (MCP) 100 % locales sobre stdio (0 bytes out): corporate-ai-mcp, eu-ai-act-mcp, ai-discovery-mcp y verifactu-mcp.">
+    <meta name="author" content="Fénix Ríos Benítez (fenix.ninja)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0F0F0F">
+    <link rel="canonical" href="https://fenix.ninja/mcp/">
+    <link rel="alternate" hreflang="es" href="https://fenix.ninja/mcp/">
+    <link rel="alternate" hreflang="en" href="https://fenix.ninja/en/mcp/">
+    <link rel="alternate" hreflang="x-default" href="https://fenix.ninja/mcp/">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fenix.ninja/llms.txt">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="fenix.ninja">
+    <meta property="og:url" content="https://fenix.ninja/mcp/">
+    <meta property="og:title" content="Servidores MCP locales (0 bytes out) | fenix.ninja">
+    <meta property="og:description" content="Servidores MCP deterministas en TypeScript sin exfiltración de código ni telemetría externa.">
+    <meta property="og:image" content="https://fenix.ninja/src/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@fenixbinario">
+    <link rel="icon" type="image/png" href="../src/logo_unicorn-bg.png">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/landing.css?v=20261224a">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://fenix.ninja/mcp/#webpage",
+          "url": "https://fenix.ninja/mcp/",
+          "name": "Servidores MCP locales (0 bytes out) para ingeniería en producción",
+          "description": "Arquitectura y catálogo open-source de servidores Model Context Protocol (MCP) deterministas por stdio sin salida de datos.",
+          "inLanguage": "es-ES",
+          "dateModified": "2026-12-24",
+          "isPartOf": { "@id": "https://fenix.ninja/#website" },
+          "author": { "@id": "https://fenix.ninja/#person" },
+          "about": { "@id": "https://fenix.ninja/#service" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fenix.ninja/mcp/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es un servidor MCP local con garantía 0 bytes out?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Es un servidor Model Context Protocol que se ejecuta en el mismo host del desarrollador o agente mediante transporte stdio, realiza cálculos y auditorías de forma determinista y no abre conexiones salientes ni envía código, prompts o métricas a terceros (0 bytes out)."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué usar herramientas MCP deterministas en lugar de dejar que el LLM calcule?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Los modelos de lenguaje son probabilísticos: pueden alucinar fórmulas de ROI, hashes criptográficos o artículos legales. Un servidor MCP tipado delega la lógica crítica a código determinista verificado y devuelve resultados auditables al agente."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se instalan y ejecutan los servidores MCP de fenix.ninja?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mediante npx directo desde GitHub sin configuración previa de infraestructura, por ejemplo npx -y github:fenixninja/corporate-ai-mcp, npx -y github:fenixninja/eu-ai-act-mcp o npx -y github:fenixninja/ai-discovery-mcp."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="fenix-shell landing-header-inner">
+            <a href="https://fenix.ninja/" class="landing-brand">
+                <img src="../src/logo_unicorn-bg.png" alt="Logo fenix.ninja" width="28" height="28">
+                <span>FENIX.NINJA</span>
+            </a>
+            <nav class="landing-nav" aria-label="Navegación principal">
+                <a href="https://fenix.ninja/" class="nav-link">Home</a>
+                <a href="/eu-ai-act/" class="nav-link">EU AI Act</a>
+                <a href="/verifactu/" class="nav-link">VERI*FACTU</a>
+                <a href="/mcp/" class="nav-link is-active">MCP</a>
+                <a href="/rag/" class="nav-link">RAG</a>
+                <a href="/agentes/" class="nav-link">Agentes</a>
+                <a href="/cv/" class="nav-link">CV</a>
+                <a href="/en/mcp/" class="nav-link lang-switch" hreflang="en">EN</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fenix-shell landing-main">
+        <article class="glass-card">
+            <p class="eyebrow">Model Context Protocol · TypeScript · stdio · Zero Exfiltration</p>
+            <h1>Servidores MCP locales (0 bytes out) para ingeniería de IA en producción</h1>
+
+            <div class="answer-first">
+                <strong>Respuesta directa:</strong> Un servidor MCP local (<code>0 bytes out</code>) conecta tu IDE o agente de IA (Cursor, Claude Code, VS Code) con herramientas deterministas por transporte <code>stdio</code>, sin enviar código fuente ni datos sensibles fuera de tu máquina. El ecosistema <code>fenix.ninja</code> publica cuatro servidores open-source listos para ejecutar con <code>npx</code>.
+            </div>
+
+            <div class="meta-row">
+                <span>Protocolo: Model Context Protocol (MCP)</span>
+                <span>Transporte: stdio local</span>
+                <span>Actualizado: 2026-12-24</span>
+            </div>
+
+            <p>
+                Cuando un equipo conecta un agente de código a APIs SaaS de terceros para auditar seguridad, finanzas o normativa, introduce dos riesgos inmediatos: exfiltración de propiedad intelectual y resultados no reproducibles. Definimos <strong>«0 bytes out»</strong> como el diseño arquitectónico en el que toda la inspección, cálculo y validación ocurre en memoria local del proceso <code>stdio</code>, sin telemetría ni llamadas de red ocultas.
+            </p>
+            <p>
+                Este enfoque se complementa con <strong>«tandas verificadas»</strong> e <strong>«inteligencia adaptativa»</strong>: el modelo razona sobre la intención y redacta la respuesta, mientras que cada cálculo financiero, regla OWASP LLM, matriz del EU AI Act o huella SHA-256 recae en funciones puras tipadas en TypeScript.
+            </p>
+
+            <h2>Catálogo comparativo de servidores MCP open-source</h2>
+            <p class="table-hint">← desliza la tabla →</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Servidor MCP</th>
+                            <th>Dominio y problema que resuelve</th>
+                            <th>Capacidades verificables</th>
+                            <th>Política de red</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>corporate-ai-mcp</strong></td>
+                            <td>FinOps ROI a 36 meses, QualityOps DORA/RACI y pentesting OWASP LLM</td>
+                            <td>10 tools, 2 prompts, 2 resources</td>
+                            <td><code>0 bytes out</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>eu-ai-act-mcp</strong></td>
+                            <td>Auditoría Reglamento (UE) 2024/1689 y guías AESIA/SEDIA</td>
+                            <td>10 tools, 5 resources <code>ria://</code>, 2 prompts</td>
+                            <td><code>0 bytes out</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ai-discovery-mcp</strong></td>
+                            <td>Auditoría SEO + AEO + GEO, matriz de 26 bots y pack multiplataforma</td>
+                            <td>5 tools, 3 prompts, 4 resources <code>geo://</code></td>
+                            <td>4 tools locales; 1 solo al dominio objetivo</td>
+                        </tr>
+                        <tr>
+                            <td><strong>verifactu-mcp</strong></td>
+                            <td>Validación técnica RD 1007/2023 y Orden HAC/1177/2024</td>
+                            <td>Hash encadenado, XML y checklist SIF</td>
+                            <td><code>0 bytes out</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Cómo integrarlos en 3 pasos desde tu IDE</h2>
+            <ol>
+                <li><strong>Elegir el servidor MCP</strong> según el frente técnico (FinOps/AppSec, EU AI Act, AI Discovery o VERI*FACTU).</li>
+                <li><strong>Registrar el comando <code>npx</code></strong> en el cliente MCP (Cursor, Claude Desktop, Claude Code o VS Code) sin clonar ni mantener demonios remotos.</li>
+                <li><strong>Ejecutar auditorías en local</strong> sobre el workspace activo y revisar los hallazgos con supervisión humana (HITL).</li>
+            </ol>
+
+            <pre><code>npx -y github:fenixninja/corporate-ai-mcp
+npx -y github:fenixninja/eu-ai-act-mcp
+npx -y github:fenixninja/ai-discovery-mcp</code></pre>
+
+            <div class="actions-row">
+                <a href="https://github.com/fenixninja/corporate-ai-mcp" class="btn btn-primary" rel="noopener">corporate-ai-mcp →</a>
+                <a href="https://github.com/fenixninja/eu-ai-act-mcp" class="btn" rel="noopener">eu-ai-act-mcp</a>
+                <a href="/eu-ai-act/" class="btn">Guía EU AI Act</a>
+                <a href="/verifactu/" class="btn">Guía VERI*FACTU</a>
+            </div>
+        </article>
+
+        <section class="glass-card" aria-labelledby="faq-mcp">
+            <h2 id="faq-mcp">Preguntas frecuentes sobre servidores MCP locales</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>¿Qué significa exactamente 0 bytes out?</h3>
+                    <p>Significa que el servidor MCP opera exclusivamente sobre entrada/salida estándar (<code>stdio</code>) leyendo el repositorio local, sin enviar fragmentos de código, secretos ni telemetría a ningún servidor externo.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Por qué no usar solo prompts en el LLM?</h3>
+                    <p>Un LLM puede equivocarse en cálculos financieros a 36 meses, omitir artículos normativos o fallar un hash SHA-256. Encapsular esas reglas en tools MCP deterministas garantiza repetibilidad del 100 %.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Se combinan con arquitecturas multiagente?</h3>
+                    <p>Sí. En nuestra metodología de <a href="/agentes/">orquestación con tandas verificadas</a>, los agentes invocan estos MCP como capa de verificación objetiva antes de aprobar un cambio.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card author-box" aria-label="Autoría técnica">
+            <img src="../src/cv/fenix-avatar.png" alt="Fénix Ríos Benítez — Frontier AI Architect" width="72" height="72">
+            <div class="author-meta">
+                <p class="eyebrow">Autoría verificada · E-E-A-T</p>
+                <p><strong>Fénix Ríos Benítez</strong> — Frontier AI Architect en Tarragona (España, UE). Autor de la familia de servidores MCP open-source de <code>fenix.ninja</code>.</p>
+                <p class="muted">
+                    <a href="https://linkedin.com/in/fenixbinario" rel="noopener">LinkedIn</a> ·
+                    <a href="https://github.com/fenixninja" rel="noopener">GitHub</a> ·
+                    <a href="/cv/">Ver CV Técnico</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fenix-shell landing-footer">
+        <span>fenix.ninja · La parte de magia la pone el unicornio; el resto es ingeniería.</span>
+        <div class="footer-links">
+            <a href="/eu-ai-act/">EU AI Act</a>
+            <a href="/verifactu/">VERI*FACTU</a>
+            <a href="/rag/">Streaming RAG</a>
+            <a href="/agentes/">Agentes &amp; QualityOps</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </footer>
+</body>
+</html>

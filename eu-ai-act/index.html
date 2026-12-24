@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditoría EU AI Act para agentes de IA en producción | fenix.ninja</title>
+    <meta name="description" content="Cómo auditar agentes de IA y sistemas RAG bajo el Reglamento (UE) 2024/1689 (EU AI Act) y las guías AESIA/SEDIA en local (0 bytes out) con eu-ai-act-mcp y europa.fenix.ninja.">
+    <meta name="author" content="Fénix Ríos Benítez (fenix.ninja)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0F0F0F">
+    <link rel="canonical" href="https://fenix.ninja/eu-ai-act/">
+    <link rel="alternate" hreflang="es" href="https://fenix.ninja/eu-ai-act/">
+    <link rel="alternate" hreflang="en" href="https://fenix.ninja/en/eu-ai-act/">
+    <link rel="alternate" hreflang="x-default" href="https://fenix.ninja/eu-ai-act/">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fenix.ninja/llms.txt">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="fenix.ninja">
+    <meta property="og:url" content="https://fenix.ninja/eu-ai-act/">
+    <meta property="og:title" content="Auditoría EU AI Act para agentes de IA en producción | fenix.ninja">
+    <meta property="og:description" content="508 medidas, 16 guías AESIA/SEDIA, 12 checklists y servidor MCP local (0 bytes out) para auditar agentes bajo el Reglamento (UE) 2024/1689.">
+    <meta property="og:image" content="https://fenix.ninja/src/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@fenixbinario">
+    <link rel="icon" type="image/png" href="../src/logo_unicorn-bg.png">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/landing.css?v=20261224a">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://fenix.ninja/eu-ai-act/#webpage",
+          "url": "https://fenix.ninja/eu-ai-act/",
+          "name": "Auditoría EU AI Act para agentes de IA en producción",
+          "description": "Metodología determinista, suite interactiva europa.fenix.ninja y servidor MCP local eu-ai-act-mcp para cumplir el Reglamento (UE) 2024/1689 y las guías AESIA/SEDIA.",
+          "inLanguage": "es-ES",
+          "dateModified": "2026-12-24",
+          "isPartOf": { "@id": "https://fenix.ninja/#website" },
+          "author": { "@id": "https://fenix.ninja/#person" },
+          "about": { "@id": "https://fenix.ninja/#service" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fenix.ninja/eu-ai-act/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué exige el EU AI Act a un agente de IA en producción?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El Reglamento (UE) 2024/1689 exige clasificar el nivel de riesgo (prohibido, alto riesgo, transparencia Art. 50 o riesgo mínimo), mantener documentación técnica (Anexo IV), trazabilidad de decisiones y registros (Art. 12), supervisión humana efectiva HITL (Art. 14) y gestión continua de riesgos (Art. 9) cuando el agente opera en casos de alto riesgo o interactúa con personas."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo auditar el cumplimiento del EU AI Act desde el IDE sin subir código?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mediante el servidor MCP local eu-ai-act-mcp (stdio, 0 bytes out), que se ejecuta directamente en el entorno del desarrollador con npx -y github:fenixninja/eu-ai-act-mcp y expone 10 herramientas deterministas, 5 recursos ria:// y 2 prompts de auditoría y crisis sin enviar código ni datos a servidores externos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué plazos del Reglamento Europeo de IA aplican en 2026 y 2027?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Las prácticas prohibidas (Art. 5) y la alfabetización en IA (Art. 4) aplican desde febrero de 2025; las obligaciones de modelos GPAI y gobernanza desde agosto de 2025; y el grueso de obligaciones para sistemas de alto riesgo del Anexo III y transparencia del Art. 50 entran en aplicación en agosto de 2026, con extensión hasta agosto de 2027 para productos regulados del Anexo I."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="fenix-shell landing-header-inner">
+            <a href="https://fenix.ninja/" class="landing-brand">
+                <img src="../src/logo_unicorn-bg.png" alt="Logo fenix.ninja" width="28" height="28">
+                <span>FENIX.NINJA</span>
+            </a>
+            <nav class="landing-nav" aria-label="Navegación principal">
+                <a href="https://fenix.ninja/" class="nav-link">Home</a>
+                <a href="/eu-ai-act/" class="nav-link is-active">EU AI Act</a>
+                <a href="/verifactu/" class="nav-link">VERI*FACTU</a>
+                <a href="/mcp/" class="nav-link">MCP</a>
+                <a href="/rag/" class="nav-link">RAG</a>
+                <a href="/agentes/" class="nav-link">Agentes</a>
+                <a href="/cv/" class="nav-link">CV</a>
+                <a href="/en/eu-ai-act/" class="nav-link lang-switch" hreflang="en">EN</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fenix-shell landing-main">
+        <article class="glass-card">
+            <p class="eyebrow">Cumplimiento Europeo · Reglamento (UE) 2024/1689 · AESIA / SEDIA</p>
+            <h1>Auditoría EU AI Act para agentes de IA en producción</h1>
+
+            <div class="answer-first">
+                <strong>Respuesta directa:</strong> Auditar un agente de IA bajo el EU AI Act consiste en clasificar su nivel de riesgo, demostrar trazabilidad de prompts, herramientas y supervisión humana (HITL), y generar evidencias técnicas verificables antes de pasar a producción. Con <code>eu-ai-act-mcp</code> y la suite <code>europa.fenix.ninja</code> este proceso se ejecuta en local (<code>0 bytes out</code>) sobre 508 medidas y 16 guías oficiales AESIA/SEDIA.
+            </div>
+
+            <div class="meta-row">
+                <span>Normativa: Reglamento (UE) 2024/1689 (DOUE 12/07/2024)</span>
+                <span>Guías: AESIA / SEDIA (España)</span>
+                <span>Actualizado: 2026-12-24</span>
+            </div>
+
+            <p>
+                La mayoría de equipos que despliegan agentes autónomos o sistemas RAG en Europa descubren tarde que un PDF legal no sirve para pasar una auditoría de ingeniería. Entre la redacción jurídica del Reglamento Europeo de Inteligencia Artificial y un repositorio en producción existe una brecha técnica: permisos de herramientas, retención de logs, evaluación de sesgos, marcado de contenido sintético y control humano efectivo.
+            </p>
+            <p>
+                Para cerrar esa brecha aplicamos dos principios operativos de ingeniería determinista. Primero, el patrón <strong>«0 bytes out»</strong>: cualquier herramienta de auditoría que inspeccione código fuente, prompts o configuraciones de agentes debe ejecutarse 100 % en local por transporte <code>stdio</code>, sin exfiltrar propiedad intelectual a terceros. Segundo, el trabajo en <strong>«tandas verificadas»</strong>: cada control normativo (Art. 9, Art. 12, Art. 14, Art. 50) se traduce en pruebas reproducibles vinculadas al código y al CI/CD.
+            </p>
+
+            <h2>Calendario regulatorio y obligaciones técnicas clave</h2>
+            <p>
+                Según el calendario oficial del Reglamento (UE) 2024/1689 (publicado en el DOUE el 12 de julio de 2024) y las guías prácticas de la Agencia Española de Supervisión de la Inteligencia Artificial (AESIA / SEDIA), las obligaciones aplican de forma escalonada:
+            </p>
+            <ol>
+                <li><strong>Febrero 2025 (en vigor):</strong> prohibición de prácticas de riesgo inaceptable (Art. 5) y obligación de alfabetización en IA para equipos y operadores (Art. 4).</li>
+                <li><strong>Agosto 2025 (en vigor):</strong> reglas de gobernanza y obligaciones para modelos de IA de propósito general (GPAI, Cap. V).</li>
+                <li><strong>Agosto 2026 (aplicación general):</strong> entrada en vigor plena para sistemas de alto riesgo del Anexo III, obligaciones de transparencia (Art. 50) y régimen sancionador nacional supervisado por AESIA.</li>
+                <li><strong>Agosto 2027:</strong> aplicación para sistemas de IA integrados como componentes de seguridad en productos regulados del Anexo I.</li>
+            </ol>
+
+            <h2>Comparativa: auditoría documental vs. ingeniería determinista</h2>
+            <p class="table-hint">← desliza la tabla →</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensión</th>
+                            <th>Auditoría documental tradicional</th>
+                            <th>Auditoría local con eu-ai-act-mcp</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Privacidad del código</strong></td>
+                            <td>Envío manual de arquitectura y prompts a terceros</td>
+                            <td><code>0 bytes out</code>: ejecución 100 % local vía MCP <code>stdio</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cobertura normativa</strong></td>
+                            <td>Checklists genéricos sin aterrizar en código</td>
+                            <td>508 medidas, 16 guías AESIA/SEDIA, 12 checklists y matriz Art. 9</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Evidencia en producción</strong></td>
+                            <td>Informes estáticos desactualizados al siguiente deploy</td>
+                            <td>10 tools deterministas, 5 recursos <code>ria://</code> y gates en CI/CD</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Gestión de incidentes</strong></td>
+                            <td>Reacción improvisada ante fallos del agente</td>
+                            <td>Playbook y prompt integrado <code>crisis-incidente-art73</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Prueba verificable en producción: europa.fenix.ninja + eu-ai-act-mcp</h2>
+            <p>
+                Todo el marco está publicado y operativo en dos piezas complementarias:
+            </p>
+            <ul>
+                <li><strong>Suite interactiva ejecutiva:</strong> <a href="https://europa.fenix.ninja/" rel="noopener">europa.fenix.ninja</a> consolida 508 medidas accionables, 16 guías AESIA/SEDIA, 12 checklists por rol y la matriz de riesgos del Artículo 9.</li>
+                <li><strong>Servidor MCP open-source:</strong> <a href="https://github.com/fenixninja/eu-ai-act-mcp" rel="noopener">github.com/fenixninja/eu-ai-act-mcp</a> permite auditar cualquier repositorio desde Cursor, Claude Code o VS Code con un único comando local:</li>
+            </ul>
+            <pre><code>npx -y github:fenixninja/eu-ai-act-mcp</code></pre>
+
+            <div class="actions-row">
+                <a href="https://europa.fenix.ninja/" class="btn btn-primary" rel="noopener">Abrir europa.fenix.ninja →</a>
+                <a href="https://github.com/fenixninja/eu-ai-act-mcp" class="btn" rel="noopener">Ver eu-ai-act-mcp en GitHub</a>
+                <a href="/mcp/" class="btn">Explorar arquitectura MCP</a>
+                <a href="/agentes/" class="btn">Ver orquestación y QualityOps</a>
+            </div>
+        </article>
+
+        <section class="glass-card" aria-labelledby="faq-title">
+            <h2 id="faq-title">Preguntas frecuentes sobre EU AI Act en agentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>¿Qué exige el EU AI Act a un agente de IA?</h3>
+                    <p>Clasificar el riesgo según su caso de uso real, documentar arquitectura y datos (Anexo IV), registrar trazas de ejecución y llamadas a herramientas (Art. 12), garantizar supervisión humana con capacidad de parada (Art. 14) y mantener un sistema de gestión de riesgos continuo (Art. 9) cuando aplique alto riesgo o transparencia (Art. 50).</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Cómo auditar el cumplimiento desde el IDE sin subir código?</h3>
+                    <p>Conectando <code>eu-ai-act-mcp</code> por transporte <code>stdio</code> en tu editor. Sus 10 herramientas analizan el repositorio en local (<code>0 bytes out</code>) y devuelven un mapa determinista de brechas frente al articulado del Reglamento y las guías AESIA.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Qué pasa si un agente usa RAG sobre documentos internos?</h3>
+                    <p>Además de la transparencia y trazabilidad del agente, debes garantizar que el motor RAG no filtre documentos restringidos entre usuarios mediante ACL pre-filtering y trazabilidad de fuentes. Consulta la guía hermana de <a href="/rag/">Streaming RAG con ACL</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card author-box" aria-label="Autoría técnica">
+            <img src="../src/cv/fenix-avatar.png" alt="Fénix Ríos Benítez — Frontier AI Architect" width="72" height="72">
+            <div class="author-meta">
+                <p class="eyebrow">Autoría verificada · E-E-A-T</p>
+                <p><strong>Fénix Ríos Benítez</strong> — Frontier AI Architect en Tarragona (España, UE). Autor de <code>eu-ai-act-mcp</code>, <code>corporate-ai-mcp</code> y las suites de ingeniería determinista <code>*.fenix.ninja</code>.</p>
+                <p class="muted">
+                    <a href="https://linkedin.com/in/fenixbinario" rel="noopener">LinkedIn</a> ·
+                    <a href="https://github.com/fenixninja" rel="noopener">GitHub</a> ·
+                    <a href="/cv/">Ver CV Técnico</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fenix-shell landing-footer">
+        <span>fenix.ninja · La parte de magia la pone el unicornio; el resto es ingeniería.</span>
+        <div class="footer-links">
+            <a href="/verifactu/">VERI*FACTU</a>
+            <a href="/mcp/">Servidores MCP</a>
+            <a href="/rag/">Streaming RAG</a>
+            <a href="/agentes/">Agentes &amp; QualityOps</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </footer>
+</body>
+</html>

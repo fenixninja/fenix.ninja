@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orquestación multiagente determinista con tandas verificadas | fenix.ninja</title>
+    <meta name="description" content="Cómo llevar agentes de IA a producción con tandas verificadas, QualityOps (DORA, RACI, HITL, OWASP LLM) y modelado FinOps ROI-AI a 36 meses.">
+    <meta name="author" content="Fénix Ríos Benítez (fenix.ninja)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0F0F0F">
+    <link rel="canonical" href="https://fenix.ninja/agentes/">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fenix.ninja/llms.txt">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="fenix.ninja">
+    <meta property="og:url" content="https://fenix.ninja/agentes/">
+    <meta property="og:title" content="Orquestación multiagente determinista con tandas verificadas | fenix.ninja">
+    <meta property="og:description" content="QualityOps, pentesting OWASP LLM, HITL y FinOps ROI a 36 meses para agentes en producción.">
+    <meta property="og:image" content="https://fenix.ninja/src/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@fenixbinario">
+    <link rel="icon" type="image/png" href="../src/logo_unicorn-bg.png">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/landing.css?v=20261224a">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://fenix.ninja/agentes/#webpage",
+          "url": "https://fenix.ninja/agentes/",
+          "name": "Orquestación multiagente determinista con tandas verificadas",
+          "description": "Metodología de ingeniería para agentes de IA en producción: tandas verificadas, inteligencia adaptativa, QualityOps (DORA/RACI/OWASP LLM) y FinOps ROI-AI.",
+          "inLanguage": "es-ES",
+          "dateModified": "2026-12-24",
+          "isPartOf": { "@id": "https://fenix.ninja/#website" },
+          "author": { "@id": "https://fenix.ninja/#person" },
+          "about": { "@id": "https://fenix.ninja/#service" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fenix.ninja/agentes/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es el método de tandas verificadas en orquestación multiagente?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Las tandas verificadas dividen el trabajo de los agentes en lotes acotados con estado explícito, contratos de entrada/salida tipados, comprobaciones deterministas automáticas y puntos de aprobación humana (HITL) antes de avanzar a la siguiente fase."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se evita la deuda técnica y los fallos de seguridad en agentes?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Aplicando QualityOps: matriz RACI por capacidad, métricas DORA, Quality Gates deterministas en CI/CD, principio de privilegio mínimo en herramientas MCP y pruebas de pentesting agéntico basadas en OWASP Top 10 for LLM."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se calcula el retorno real (ROI) de un sistema multiagente?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Modelando el TCO completo a 36 meses (tokens, infraestructura, evaluación, mantenimiento, licencias y supervisión humana) frente al ahorro medible de horas y reducción de errores, disponible en el simulador roi-ai.fenix.ninja."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="fenix-shell landing-header-inner">
+            <a href="https://fenix.ninja/" class="landing-brand">
+                <img src="../src/logo_unicorn-bg.png" alt="Logo fenix.ninja" width="28" height="28">
+                <span>FENIX.NINJA</span>
+            </a>
+            <nav class="landing-nav" aria-label="Navegación principal">
+                <a href="https://fenix.ninja/" class="nav-link">Home</a>
+                <a href="/eu-ai-act/" class="nav-link">EU AI Act</a>
+                <a href="/verifactu/" class="nav-link">VERI*FACTU</a>
+                <a href="/mcp/" class="nav-link">MCP</a>
+                <a href="/rag/" class="nav-link">RAG</a>
+                <a href="/agentes/" class="nav-link is-active">Agentes</a>
+                <a href="/cv/" class="nav-link">CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fenix-shell landing-main">
+        <article class="glass-card">
+            <p class="eyebrow">Multiagente · QualityOps · FinOps ROI-AI · OWASP LLM</p>
+            <h1>Orquestación multiagente determinista con tandas verificadas y QualityOps</h1>
+
+            <div class="answer-first">
+                <strong>Respuesta directa:</strong> Llevar agentes de IA a producción exige sustituir bucles autónomos sin control por <strong>tandas verificadas</strong>, Quality Gates deterministas (DORA, RACI, HITL, OWASP LLM) y modelado FinOps a 36 meses. Nuestras suites <code>qualityops.fenix.ninja</code>, <code>roi-ai.fenix.ninja</code> y <code>corporate.fenix.ninja</code> operacionalizan este marco.
+            </div>
+
+            <div class="meta-row">
+                <span>Suites: qualityops · roi-ai · corporate</span>
+                <span>Seguridad: OWASP LLM + HITL</span>
+                <span>Actualizado: 2026-12-24</span>
+            </div>
+
+            <p>
+                Los demos con enjambres de agentes que «se hablan entre sí» sin límites fallan en producción por tres motivos: deriva de estado, costes de tokens desbocados y superficie de ataque ampliada (prompt injection indirecta y uso excesivo de herramientas). La parte de magia la pone el unicornio; en producción, un sistema agéntico es ingeniería distribuida con restricciones estrictas.
+            </p>
+            <p>
+                Nuestro enfoque combina dos conceptos propios. Por un lado, las <strong>«tandas verificadas»</strong>: particionar la ejecución en lotes pequeños donde ningún agente pasa al siguiente paso sin superar aserciones deterministas y, en acciones críticas, aprobación humana (HITL). Por otro, la <strong>«inteligencia adaptativa»</strong>: enrutar cada subtarea al modelo o herramienta determinista mínima necesaria (desde reglas puras en MCP hasta modelos frontier) según complejidad, latencia y presupuesto.
+            </p>
+
+            <h2>Los 4 pilares de QualityOps y FinOps para agentes</h2>
+            <ol>
+                <li><strong>Gobierno RACI y privilegio mínimo:</strong> cada agente y herramienta MCP tiene permisos explícitos, sin credenciales globales compartidas.</li>
+                <li><strong>Quality Gates y métricas DORA:</strong> tasa de fallo de cambios, tiempo de recuperación y regresión en prompts evaluados automáticamente en CI/CD.</li>
+                <li><strong>AppSec y Pentesting OWASP LLM:</strong> validación sistemática frente a inyección de prompts, exfiltración de datos y abuso de herramientas.</li>
+                <li><strong>FinOps BUILD-LAUNCH-MANAGE a 36 meses:</strong> proyección financiera realista en <a href="https://roi-ai.fenix.ninja/" rel="noopener">roi-ai.fenix.ninja</a> antes de comprometer presupuesto.</li>
+            </ol>
+
+            <h2>Comparativa: prototipo agéntico vs. producción con tandas verificadas</h2>
+            <p class="table-hint">← desliza la tabla →</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Dimensión</th>
+                            <th>Agente autónomo sin gates</th>
+                            <th>Tandas verificadas + QualityOps</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Control de flujo</strong></td>
+                            <td>Bucle abierto dependiente del LLM</td>
+                            <td>Máquina de estados y lotes verificados con HITL</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Seguridad de herramientas</strong></td>
+                            <td>Permisos amplios; riesgo OWASP LLM</td>
+                            <td>Privilegio mínimo y servidores MCP locales (<code>0 bytes out</code>)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Coste y ROI</strong></td>
+                            <td>Gasto impredecible por reintentos</td>
+                            <td>Enrutado adaptativo y TCO modelado a 36 meses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cumplimiento normativo</strong></td>
+                            <td>Sin trazas ni evidencias</td>
+                            <td>Auditoría continua EU AI Act y registro de decisiones</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions-row">
+                <a href="https://qualityops.fenix.ninja/" class="btn btn-primary" rel="noopener">Abrir qualityops.fenix.ninja →</a>
+                <a href="https://roi-ai.fenix.ninja/" class="btn" rel="noopener">Simulador roi-ai.fenix.ninja</a>
+                <a href="/mcp/" class="btn">Ver Servidores MCP</a>
+                <a href="/eu-ai-act/" class="btn">Ver EU AI Act</a>
+            </div>
+        </article>
+
+        <section class="glass-card" aria-labelledby="faq-agentes">
+            <h2 id="faq-agentes">Preguntas frecuentes sobre orquestación de agentes</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>¿Qué son las tandas verificadas?</h3>
+                    <p>Es un patrón de ejecución por lotes acotados donde cada tanda agéntica debe superar validaciones deterministas (esquemas, tests, reglas de negocio) y control humano cuando corresponda antes de consolidar cambios.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Qué es la inteligencia adaptativa en costes FinOps?</h3>
+                    <p>Consiste en reservar los modelos más costosos solo para razonamiento complejo, delegando clasificación, cálculos y validaciones a modelos ligeros o herramientas MCP deterministas.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Cómo auditar mi repositorio de agentes ahora mismo?</h3>
+                    <p>Ejecutando en local <code>npx -y github:fenixninja/corporate-ai-mcp</code>, detallado en nuestra página de <a href="/mcp/">servidores MCP locales</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card author-box" aria-label="Autoría técnica">
+            <img src="../src/cv/fenix-avatar.png" alt="Fénix Ríos Benítez — Frontier AI Architect" width="72" height="72">
+            <div class="author-meta">
+                <p class="eyebrow">Autoría verificada · E-E-A-T</p>
+                <p><strong>Fénix Ríos Benítez</strong> — Frontier AI Architect en Tarragona (España, UE). Creador de <code>corporate.fenix.ninja</code>, <code>qualityops.fenix.ninja</code> y <code>roi-ai.fenix.ninja</code>.</p>
+                <p class="muted">
+                    <a href="https://linkedin.com/in/fenixbinario" rel="noopener">LinkedIn</a> ·
+                    <a href="https://github.com/fenixninja" rel="noopener">GitHub</a> ·
+                    <a href="/cv/">Ver CV Técnico</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fenix-shell landing-footer">
+        <span>fenix.ninja · La parte de magia la pone el unicornio; el resto es ingeniería.</span>
+        <div class="footer-links">
+            <a href="/eu-ai-act/">EU AI Act</a>
+            <a href="/verifactu/">VERI*FACTU</a>
+            <a href="/mcp/">Servidores MCP</a>
+            <a href="/rag/">Streaming RAG</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </footer>
+</body>
+</html>

@@ -55,6 +55,14 @@
 - **Agent Manifest:** https://geo.fenix.ninja/.well-known/agent.json
 - **Repositorio:** https://github.com/fenixninja/ai-discovery-guide
 
+### 2.8 Páginas Técnicas por Intención (`fenix.ninja/*`)
+- **`https://fenix.ninja/eu-ai-act/`** ([English](https://fenix.ninja/en/eu-ai-act/)): Auditoría determinista del Reglamento (UE) 2024/1689 para agentes de IA en producción; enlaza `europa.fenix.ninja` y `eu-ai-act-mcp` (`0 bytes out`).
+- **`https://fenix.ninja/verifactu/`**: Cumplimiento técnico VERI*FACTU (RD 1007/2023 y Orden HAC/1177/2024) para software de facturación y agentes con validación local vía `verifactu-mcp`.
+- **`https://fenix.ninja/mcp/`** ([English](https://fenix.ninja/en/mcp/)): Catálogo de servidores MCP locales (`0 bytes out`, transporte `stdio`) — `corporate-ai-mcp`, `eu-ai-act-mcp`, `ai-discovery-mcp`, `verifactu-mcp`.
+- **`https://fenix.ninja/rag/`**: Arquitectura Streaming RAG con CDC, Hybrid RRF, caché semántica, evaluación RAGAS y ACL pre-filtering (`rag.fenix.ninja`).
+- **`https://fenix.ninja/agentes/`**: Orquestación multiagente determinista mediante **tandas verificadas**, **inteligencia adaptativa**, QualityOps (DORA, RACI, HITL, OWASP LLM) y FinOps ROI a 36 meses.
+- **`https://fenix.ninja/cv/`**: CV técnico indexable de Fénix Ríos Benítez con tabla de los 6 dominios del Stack 2026 y enlace al CV interactivo (`/#cv`).
+
 ---
 
 ## 3. Servidores MCP Open-Source (Local-First · stdio · 0 bytes out)

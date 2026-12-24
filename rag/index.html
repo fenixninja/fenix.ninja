@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Streaming RAG con ACL pre-filtering y cero embeddings zombis | fenix.ninja</title>
+    <meta name="description" content="Arquitectura Streaming RAG en producción: ingesta CDC en tiempo real, búsqueda Hybrid RRF, caché semántica, evaluación RAGAS y seguridad ACL pre-filtering.">
+    <meta name="author" content="Fénix Ríos Benítez (fenix.ninja)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0F0F0F">
+    <link rel="canonical" href="https://fenix.ninja/rag/">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fenix.ninja/llms.txt">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="fenix.ninja">
+    <meta property="og:url" content="https://fenix.ninja/rag/">
+    <meta property="og:title" content="Streaming RAG con ACL pre-filtering | fenix.ninja">
+    <meta property="og:description" content="Elimina embeddings zombis y fugas de permisos en sistemas RAG corporativos con CDC, Hybrid RRF y RAGAS.">
+    <meta property="og:image" content="https://fenix.ninja/src/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@fenixbinario">
+    <link rel="icon" type="image/png" href="../src/logo_unicorn-bg.png">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/landing.css?v=20261224a">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://fenix.ninja/rag/#webpage",
+          "url": "https://fenix.ninja/rag/",
+          "name": "Streaming RAG con ACL pre-filtering y cero embeddings zombis",
+          "description": "Arquitectura de datos vivos para RAG corporativo: Change Data Capture (CDC), Hybrid RRF, caché semántica, evaluación RAGAS y filtrado ACL previo.",
+          "inLanguage": "es-ES",
+          "dateModified": "2026-12-24",
+          "isPartOf": { "@id": "https://fenix.ninja/#website" },
+          "author": { "@id": "https://fenix.ninja/#person" },
+          "about": { "@id": "https://fenix.ninja/#service" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fenix.ninja/rag/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿Qué es un embedding zombi en un sistema RAG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Un embedding zombi es un vector que permanece indexado en la base vectorial después de que el documento original haya sido modificado, revocado o eliminado en la fuente, provocando respuestas obsoletas o filtraciones de información."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Por qué es obligatorio el ACL pre-filtering frente al post-filtering?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El post-filtering descarta documentos sin permiso después de recuperar el top-K, lo que puede dejar al usuario sin contexto útil y exponer metadatos en logs o rerankers. El ACL pre-filtering restringe la búsqueda vectorial e híbrida antes de puntuar candidatos."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo se mide objetivamente la calidad de un pipeline RAG?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Mediante evaluación continua con métricas RAGAS (faithfulness, answer relevance, context precision y context recall) ejecutadas en cada cambio de chunking, embeddings o prompt dentro del pipeline CI/CD."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="fenix-shell landing-header-inner">
+            <a href="https://fenix.ninja/" class="landing-brand">
+                <img src="../src/logo_unicorn-bg.png" alt="Logo fenix.ninja" width="28" height="28">
+                <span>FENIX.NINJA</span>
+            </a>
+            <nav class="landing-nav" aria-label="Navegación principal">
+                <a href="https://fenix.ninja/" class="nav-link">Home</a>
+                <a href="/eu-ai-act/" class="nav-link">EU AI Act</a>
+                <a href="/verifactu/" class="nav-link">VERI*FACTU</a>
+                <a href="/mcp/" class="nav-link">MCP</a>
+                <a href="/rag/" class="nav-link is-active">RAG</a>
+                <a href="/agentes/" class="nav-link">Agentes</a>
+                <a href="/cv/" class="nav-link">CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fenix-shell landing-main">
+        <article class="glass-card">
+            <p class="eyebrow">Datos Vivos · CDC · Hybrid RRF · RAGAS · ACL Pre-filtering</p>
+            <h1>Streaming RAG en tiempo real con ACL pre-filtering y cero embeddings zombis</h1>
+
+            <div class="answer-first">
+                <strong>Respuesta directa:</strong> Un sistema Streaming RAG sustituye las reindexaciones batch nocturnas por ingesta continua mediante Change Data Capture (CDC), combina búsqueda vectorial y léxica (Hybrid RRF) y aplica control de permisos (ACL pre-filtering) antes de recuperar fragmentos. Así se eliminan los embeddings zombis y las fugas de acceso entre usuarios.
+            </div>
+
+            <div class="meta-row">
+                <span>Suite live: rag.fenix.ninja</span>
+                <span>Evaluación: RAGAS + Caché Semántica</span>
+                <span>Actualizado: 2026-12-24</span>
+            </div>
+
+            <p>
+                La causa número uno por la que un piloto RAG fracasa al pasar a empresa no es el modelo de lenguaje: es la arquitectura de datos. Cuando el índice vectorial se actualiza cada 24 horas por lotes, los empleados reciben respuestas de contratos ya derogados (<strong>embeddings zombis</strong>) o, peor aún, fragmentos de documentos a los que su rol no debería tener acceso.
+            </p>
+            <p>
+                Nuestra arquitectura en <a href="https://rag.fenix.ninja/" rel="noopener">rag.fenix.ninja</a> trata la base vectorial como una proyección viva del sistema de registro, combinando <strong>«inteligencia adaptativa»</strong> en la recuperación (enrutamiento entre búsqueda densa, BM25 y caché semántica) con validación en <strong>«tandas verificadas»</strong> mediante métricas RAGAS en CI/CD.
+            </p>
+
+            <h2>Los 5 componentes de un Streaming RAG de producción</h2>
+            <ol>
+                <li><strong>Ingesta CDC (Change Data Capture):</strong> eventos de inserción, actualización y borrado propagados en segundos con versionado por documento y tombstones explícitos.</li>
+                <li><strong>ACL Pre-filtering en el motor de búsqueda:</strong> evaluación de identidad, grupos y tenant como filtro obligatorio previo a la similitud coseno.</li>
+                <li><strong>Hybrid Search con Reciprocal Rank Fusion (RRF):</strong> fusión determinista de similitud semántica y coincidencia exacta léxica para códigos, SKUs y referencias legales.</li>
+                <li><strong>Caché semántica acotada por ACL:</strong> reutilización de respuestas frecuentes reduciendo latencia y coste FinOps sin mezclar contextos entre permisos distintos.</li>
+                <li><strong>Evaluación continua RAGAS:</strong> control automático de fidelidad (<em>faithfulness</em>), relevancia y precisión de contexto antes de promover cambios.</li>
+            </ol>
+
+            <h2>Comparativa: RAG batch tradicional vs. Streaming RAG</h2>
+            <p class="table-hint">← desliza la tabla →</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Aspecto</th>
+                            <th>RAG Batch (piloto clásico)</th>
+                            <th>Streaming RAG (rag.fenix.ninja)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Frescura del dato</strong></td>
+                            <td>Reindexación nocturna; embeddings zombis</td>
+                            <td>Sincronización CDC en tiempo real con borrado atómico</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Control de permisos</strong></td>
+                            <td>Post-filtering o sin ACL por documento</td>
+                            <td>ACL pre-filtering estricto antes del top-K</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Precisión en términos exactos</strong></td>
+                            <td>Solo vectorial; falla en códigos y referencias</td>
+                            <td>Hybrid RRF (vectorial + BM25) + reranking</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Calidad medible</strong></td>
+                            <td>Pruebas manuales «a ojo»</td>
+                            <td>Suite RAGAS automatizada y coste por consulta controlado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="actions-row">
+                <a href="https://rag.fenix.ninja/" class="btn btn-primary" rel="noopener">Abrir rag.fenix.ninja →</a>
+                <a href="/agentes/" class="btn">Ver Orquestación &amp; QualityOps</a>
+                <a href="/eu-ai-act/" class="btn">Ver Cumplimiento EU AI Act</a>
+            </div>
+        </article>
+
+        <section class="glass-card" aria-labelledby="faq-rag">
+            <h2 id="faq-rag">Preguntas frecuentes sobre Streaming RAG</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>¿Qué es un embedding zombi?</h3>
+                    <p>Es un vector que sigue devolviendo resultados en el motor RAG aunque el archivo fuente haya sido borrado, sustituido o restringido. Se erradica propagando eventos de borrado y actualización vía CDC.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Por qué ACL pre-filtering y no post-filtering?</h3>
+                    <p>Porque filtrar después del top-K puede devolver cero documentos válidos al usuario y además expone candidatos no autorizados a fases intermedias. El pre-filtering garantiza aislamiento desde la consulta al índice.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Cómo impacta en el ROI y la seguridad agéntica?</h3>
+                    <p>La caché semántica reduce llamadas repetitivas al LLM y el pre-filtering cierra vectores de fuga OWASP LLM. Puedes profundizar en <a href="/agentes/">Agentes, FinOps y QualityOps</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card author-box" aria-label="Autoría técnica">
+            <img src="../src/cv/fenix-avatar.png" alt="Fénix Ríos Benítez — Frontier AI Architect" width="72" height="72">
+            <div class="author-meta">
+                <p class="eyebrow">Autoría verificada · E-E-A-T</p>
+                <p><strong>Fénix Ríos Benítez</strong> — Frontier AI Architect en Tarragona (España, UE). Autor de la suite <code>rag.fenix.ninja</code> y arquitecturas RAG corporativas con ACL pre-filtering.</p>
+                <p class="muted">
+                    <a href="https://linkedin.com/in/fenixbinario" rel="noopener">LinkedIn</a> ·
+                    <a href="https://github.com/fenixninja" rel="noopener">GitHub</a> ·
+                    <a href="/cv/">Ver CV Técnico</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fenix-shell landing-footer">
+        <span>fenix.ninja · La parte de magia la pone el unicornio; el resto es ingeniería.</span>
+        <div class="footer-links">
+            <a href="/eu-ai-act/">EU AI Act</a>
+            <a href="/verifactu/">VERI*FACTU</a>
+            <a href="/mcp/">Servidores MCP</a>
+            <a href="/agentes/">Agentes &amp; QualityOps</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </footer>
+</body>
+</html>

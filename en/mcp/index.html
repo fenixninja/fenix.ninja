@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local-First MCP Servers (0 bytes out) for Production AI | fenix.ninja</title>
+    <meta name="description" content="Open-source TypeScript Model Context Protocol (MCP) servers running locally over stdio (0 bytes out): corporate-ai-mcp, eu-ai-act-mcp, ai-discovery-mcp, and verifactu-mcp.">
+    <meta name="author" content="Fénix Ríos Benítez (fenix.ninja)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0F0F0F">
+    <link rel="canonical" href="https://fenix.ninja/en/mcp/">
+    <link rel="alternate" hreflang="es" href="https://fenix.ninja/mcp/">
+    <link rel="alternate" hreflang="en" href="https://fenix.ninja/en/mcp/">
+    <link rel="alternate" hreflang="x-default" href="https://fenix.ninja/mcp/">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fenix.ninja/llms.txt">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="fenix.ninja">
+    <meta property="og:url" content="https://fenix.ninja/en/mcp/">
+    <meta property="og:title" content="Local-First MCP Servers (0 bytes out) | fenix.ninja">
+    <meta property="og:description" content="Deterministic TypeScript MCP servers over stdio with zero code exfiltration.">
+    <meta property="og:image" content="https://fenix.ninja/src/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@fenixbinario">
+    <link rel="icon" type="image/png" href="../../src/logo_unicorn-bg.png">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/landing.css?v=20261224a">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://fenix.ninja/en/mcp/#webpage",
+          "url": "https://fenix.ninja/en/mcp/",
+          "name": "Local-First MCP Servers (0 bytes out) for Production AI",
+          "description": "Open-source deterministic Model Context Protocol (MCP) servers running locally over stdio.",
+          "inLanguage": "en",
+          "dateModified": "2026-12-24",
+          "isPartOf": { "@id": "https://fenix.ninja/#website" },
+          "author": { "@id": "https://fenix.ninja/#person" },
+          "about": { "@id": "https://fenix.ninja/#service" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fenix.ninja/en/mcp/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a 0 bytes out local MCP server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is a Model Context Protocol server running on the developer or agent host over stdio that performs deterministic calculations and audits in memory without sending source code, prompts, or telemetry to external servers."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why use deterministic MCP tools instead of letting the LLM calculate?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "LLMs are probabilistic and can hallucinate 36-month ROI math, legal articles, or SHA-256 hashes. Typed MCP tools guarantee 100% reproducible outputs while letting the LLM focus on reasoning and synthesis."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="fenix-shell landing-header-inner">
+            <a href="https://fenix.ninja/" class="landing-brand">
+                <img src="../../src/logo_unicorn-bg.png" alt="fenix.ninja logo" width="28" height="28">
+                <span>FENIX.NINJA</span>
+            </a>
+            <nav class="landing-nav" aria-label="Main navigation">
+                <a href="https://fenix.ninja/" class="nav-link">Home</a>
+                <a href="/en/eu-ai-act/" class="nav-link">EU AI Act</a>
+                <a href="/en/mcp/" class="nav-link is-active">MCP</a>
+                <a href="/rag/" class="nav-link">RAG (ES)</a>
+                <a href="/agentes/" class="nav-link">Agents (ES)</a>
+                <a href="/cv/" class="nav-link">CV</a>
+                <a href="/mcp/" class="nav-link lang-switch" hreflang="es">ES</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fenix-shell landing-main">
+        <article class="glass-card">
+            <p class="eyebrow">Model Context Protocol · TypeScript · stdio · Zero Exfiltration</p>
+            <h1>Local-First MCP Servers (0 bytes out) for Production AI Engineering</h1>
+
+            <div class="answer-first">
+                <strong>Direct answer:</strong> A local-first MCP server (<code>0 bytes out</code>) connects your IDE or AI agent (Cursor, Claude Code, VS Code) to deterministic TypeScript tools over <code>stdio</code> without sending source code or sensitive data outside your machine. The <code>fenix.ninja</code> ecosystem publishes four open-source MCP servers ready to run via <code>npx</code>.
+            </div>
+
+            <div class="meta-row">
+                <span>Protocol: Model Context Protocol (MCP)</span>
+                <span>Transport: local stdio</span>
+                <span>Updated: 2026-12-24</span>
+            </div>
+
+            <p>
+                Connecting coding agents to remote SaaS APIs for security, compliance, or FinOps audits introduces intellectual property risk and non-deterministic outputs. We define <strong>“0 bytes out”</strong> as an architecture where repository scanning, financial modeling, and compliance checks execute strictly inside the local <code>stdio</code> process with zero outbound telemetry.
+            </p>
+            <p>
+                Combined with <strong>“verified batches”</strong> and <strong>“adaptive intelligence”</strong>, the language model handles intent and synthesis while deterministic TypeScript functions compute ROI models, OWASP LLM checks, EU AI Act matrices, and cryptographic hashes.
+            </p>
+
+            <h2>Open-Source MCP Server Catalog</h2>
+            <p class="table-hint">← swipe table →</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MCP Server</th>
+                            <th>Domain &amp; Problem Solved</th>
+                            <th>Capabilities</th>
+                            <th>Network Policy</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>corporate-ai-mcp</strong></td>
+                            <td>36-month FinOps ROI, QualityOps DORA/RACI, OWASP LLM pentesting</td>
+                            <td>10 tools, 2 prompts, 2 resources</td>
+                            <td><code>0 bytes out</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>eu-ai-act-mcp</strong></td>
+                            <td>Regulation (EU) 2024/1689 &amp; AESIA/SEDIA compliance audit</td>
+                            <td>10 tools, 5 <code>ria://</code> resources, 2 prompts</td>
+                            <td><code>0 bytes out</code></td>
+                        </tr>
+                        <tr>
+                            <td><strong>ai-discovery-mcp</strong></td>
+                            <td>SEO + AEO + GEO audit, 26-bot matrix, 8-platform pack generator</td>
+                            <td>5 tools, 3 prompts, 4 <code>geo://</code> resources</td>
+                            <td>4 local tools; 1 hits target domain only</td>
+                        </tr>
+                        <tr>
+                            <td><strong>verifactu-mcp</strong></td>
+                            <td>Spanish AEAT VERI*FACTU technical verification</td>
+                            <td>Chained SHA-256, XML &amp; SIF checks</td>
+                            <td><code>0 bytes out</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code>npx -y github:fenixninja/corporate-ai-mcp
+npx -y github:fenixninja/eu-ai-act-mcp
+npx -y github:fenixninja/ai-discovery-mcp</code></pre>
+
+            <div class="actions-row">
+                <a href="https://github.com/fenixninja/corporate-ai-mcp" class="btn btn-primary" rel="noopener">corporate-ai-mcp →</a>
+                <a href="https://github.com/fenixninja/eu-ai-act-mcp" class="btn" rel="noopener">eu-ai-act-mcp</a>
+                <a href="/en/eu-ai-act/" class="btn">EU AI Act Audit Guide</a>
+            </div>
+        </article>
+
+        <section class="glass-card" aria-labelledby="faq-en-mcp">
+            <h2 id="faq-en-mcp">Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>What does 0 bytes out mean in practice?</h3>
+                    <p>The MCP server communicates strictly over <code>stdio</code> with your local client and inspects your local workspace in memory, making zero outbound network requests.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>Why not rely on LLM prompts alone?</h3>
+                    <p>Prompts are non-deterministic. Encapsulating ROI formulas, regulatory rules, and security checks in typed MCP tools ensures 100% repeatable results.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card author-box" aria-label="Technical authorship">
+            <img src="../../src/cv/fenix-avatar.png" alt="Fénix Ríos Benítez — Frontier AI Architect" width="72" height="72">
+            <div class="author-meta">
+                <p class="eyebrow">Verified Authorship · E-E-A-T</p>
+                <p><strong>Fénix Ríos Benítez</strong> — Frontier AI Architect in Tarragona (Spain, EU). Author of the <code>fenix.ninja</code> open-source MCP suite.</p>
+                <p class="muted">
+                    <a href="https://linkedin.com/in/fenixbinario" rel="noopener">LinkedIn</a> ·
+                    <a href="https://github.com/fenixninja" rel="noopener">GitHub</a> ·
+                    <a href="/cv/">Technical CV</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fenix-shell landing-footer">
+        <span>fenix.ninja · The unicorn brings the magic; the rest is engineering.</span>
+        <div class="footer-links">
+            <a href="/mcp/">Versión en Español</a>
+            <a href="/en/eu-ai-act/">EU AI Act (EN)</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </footer>
+</body>
+</html>

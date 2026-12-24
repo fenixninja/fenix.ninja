@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cumplimiento técnico VERI*FACTU para facturación y agentes | fenix.ninja</title>
+    <meta name="description" content="Cómo adaptar software de facturación, ERP y agentes a VERI*FACTU (RD 1007/2023 y Orden HAC/1177/2024) con verificación determinista local mediante verifactu-mcp.">
+    <meta name="author" content="Fénix Ríos Benítez (fenix.ninja)">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="theme-color" content="#0F0F0F">
+    <link rel="canonical" href="https://fenix.ninja/verifactu/">
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://fenix.ninja/llms.txt">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="fenix.ninja">
+    <meta property="og:url" content="https://fenix.ninja/verifactu/">
+    <meta property="og:title" content="Cumplimiento técnico VERI*FACTU para facturación y agentes | fenix.ninja">
+    <meta property="og:description" content="Validación determinista en local de hash SHA-256 encadenado, registros de alta/anulación, QR tributario y remisión AEAT con verifactu-mcp.">
+    <meta property="og:image" content="https://fenix.ninja/src/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:creator" content="@fenixbinario">
+    <link rel="icon" type="image/png" href="../src/logo_unicorn-bg.png">
+    <link rel="preconnect" href="https://fonts.cdnfonts.com" crossorigin>
+    <link href="https://fonts.cdnfonts.com/css/ethnocentric" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/landing.css?v=20261224a">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://fenix.ninja/verifactu/#webpage",
+          "url": "https://fenix.ninja/verifactu/",
+          "name": "Cumplimiento técnico VERI*FACTU para software de facturación y agentes",
+          "description": "Guía de ingeniería y servidor MCP local (verifactu-mcp) para validar encadenamiento SHA-256, código QR, declaración responsable y requisitos AEAT del Real Decreto 1007/2023.",
+          "inLanguage": "es-ES",
+          "dateModified": "2026-12-24",
+          "isPartOf": { "@id": "https://fenix.ninja/#website" },
+          "author": { "@id": "https://fenix.ninja/#person" },
+          "about": { "@id": "https://fenix.ninja/#service" }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://fenix.ninja/verifactu/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "¿VERI*FACTU obliga a reescribir mi facturación?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No necesariamente. Si tu software ya separa la emisión contable del transporte, puedes añadir una capa determinista de generación de registro de facturación (alta y anulación), cálculo de hash SHA-256 encadenado, código QR tributario y envío SOAP o custodia firmada sin rehacer la lógica de negocio."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Qué requisitos técnicos exige la AEAT en VERI*FACTU?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "El Real Decreto 1007/2023 y la Orden HAC/1177/2024 exigen inalterabilidad e integridad mediante huella hash SHA-256 encadenada al registro anterior, trazabilidad cronológica, registro de eventos del sistema, código QR verificable en la factura y, en modalidad no VERI*FACTU, firma electrónica de cada registro."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "¿Cómo validar registros VERI*FACTU en local antes de emitir?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Con verifactu-mcp ejecutado en local (0 bytes out) desde el IDE, que valida esquemas XML, cálculo determinista de huellas SHA-256, reglas de encadenamiento y checklist de declaración responsable antes de enviar ningún dato a producción."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header class="landing-header">
+        <div class="fenix-shell landing-header-inner">
+            <a href="https://fenix.ninja/" class="landing-brand">
+                <img src="../src/logo_unicorn-bg.png" alt="Logo fenix.ninja" width="28" height="28">
+                <span>FENIX.NINJA</span>
+            </a>
+            <nav class="landing-nav" aria-label="Navegación principal">
+                <a href="https://fenix.ninja/" class="nav-link">Home</a>
+                <a href="/eu-ai-act/" class="nav-link">EU AI Act</a>
+                <a href="/verifactu/" class="nav-link is-active">VERI*FACTU</a>
+                <a href="/mcp/" class="nav-link">MCP</a>
+                <a href="/rag/" class="nav-link">RAG</a>
+                <a href="/agentes/" class="nav-link">Agentes</a>
+                <a href="/cv/" class="nav-link">CV</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fenix-shell landing-main">
+        <article class="glass-card">
+            <p class="eyebrow">Normativa Fiscal España · RD 1007/2023 · Orden HAC/1177/2024</p>
+            <h1>Cumplimiento técnico VERI*FACTU para software de facturación y agentes</h1>
+
+            <div class="answer-first">
+                <strong>Respuesta directa:</strong> Cumplir VERI*FACTU exige garantizar integridad, inalterabilidad y trazabilidad de cada factura mediante hash SHA-256 encadenado, registro de eventos, código QR tributario y remisión a la AEAT o custodia firmada. Con <code>verifactu-mcp</code> validas la especificación técnica en local (<code>0 bytes out</code>) sin exponer datos fiscales ni código propietario.
+            </div>
+
+            <div class="meta-row">
+                <span>Normativa: RD 1007/2023 + RD 254/2025 + Orden HAC/1177/2024</span>
+                <span>Organismo: AEAT (España)</span>
+                <span>Actualizado: 2026-12-24</span>
+            </div>
+
+            <p>
+                Los Sistemas Informáticos de Facturación (SIF) en España ya no pueden limitarse a generar un PDF y guardar una fila editable en base de datos. Tanto el software SaaS tradicional como los flujos automatizados mediante agentes de IA que emiten o concilian facturas deben producir registros inalterables, encadenados criptográficamente y auditables ante la Agencia Tributaria.
+            </p>
+            <p>
+                Abordamos esta adaptación con ingeniería determinista y el principio <strong>«0 bytes out»</strong>: la verificación de huellas, la comprobación de esquemas XML y la auditoría del repositorio se ejecutan en tu máquina o pipeline CI/CD, sin enviar facturas ni certificados a servicios intermedios. Cada bloque de cumplimiento se valida en <strong>«tandas verificadas»</strong> con casos de prueba reproducibles.
+            </p>
+
+            <h2>Los 5 pilares técnicos exigidos por la especificación AEAT</h2>
+            <ol>
+                <li><strong>Registro de facturación de alta y anulación:</strong> estructura XML normalizada con NIF emisor, serie/número, fecha de expedición, tipo de factura e importes desglosados.</li>
+                <li><strong>Huella hash SHA-256 encadenada:</strong> cada registro incorpora la huella del registro inmediatamente anterior, impidiendo borrados o huecos silenciosos.</li>
+                <li><strong>Código QR y leyenda verificable:</strong> inclusión obligatoria del código QR (con URL de cotejo AEAT en modalidad VERI*FACTU) y leyenda identificativa en la representación de la factura.</li>
+                <li><strong>Registro de eventos del SIF:</strong> bitácora también encadenada de arranques, paradas, incidencias, exportaciones y anomalías de integridad.</li>
+                <li><strong>Declaración responsable del productor:</strong> certificación técnica visible en el propio sistema informático acreditando conformidad con el Reglamento.</li>
+            </ol>
+
+            <h2>Comparativa: modalidad VERI*FACTU vs. No VERI*FACTU</h2>
+            <p class="table-hint">← desliza la tabla →</p>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Requisito técnico</th>
+                            <th>Sistema VERI*FACTU (remisión en línea)</th>
+                            <th>Sistema No VERI*FACTU (custodia local)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Envío a la AEAT</strong></td>
+                            <td>Remisión continua de registros de alta y anulación</td>
+                            <td>Sin envío continuo; entrega bajo requerimiento</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Firma electrónica por registro</strong></td>
+                            <td>No requerida en cada registro (basta hash + envío)</td>
+                            <td>Obligatoria firma electrónica en cada registro y evento</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Registro de eventos</strong></td>
+                            <td>Simplificado / cubierto por remisión continua</td>
+                            <td>Obligatorio log encadenado y firmado de eventos del SIF</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Validación previa en IDE</strong></td>
+                            <td>Verificable en local con <code>verifactu-mcp</code></td>
+                            <td>Verificable en local con <code>verifactu-mcp</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h2>Prueba verificable: verifactu-mcp en local</h2>
+            <p>
+                El repositorio open-source <a href="https://github.com/fenixninja/verifactu-mcp" rel="noopener">verifactu-mcp</a> encapsula las comprobaciones deterministas del Reglamento VERI*FACTU dentro de un servidor MCP <code>stdio</code> pensado para equipos de desarrollo y auditoría técnica:
+            </p>
+            <ul>
+                <li>Verificación determinista del cálculo de huella SHA-256 y cadena entre registros consecutivos.</li>
+                <li>Inspección de repositorios de facturación para detectar puntos de mutación indebida o ausencia de registro de eventos.</li>
+                <li>Integración directa con flujos de agentes y pipelines QualityOps sin salida de datos (<code>0 bytes out</code>).</li>
+            </ul>
+
+            <div class="actions-row">
+                <a href="https://github.com/fenixninja/verifactu-mcp" class="btn btn-primary" rel="noopener">Ver verifactu-mcp en GitHub →</a>
+                <a href="/mcp/" class="btn">Ver arquitectura MCP local</a>
+                <a href="/eu-ai-act/" class="btn">Ver auditoría EU AI Act</a>
+            </div>
+        </article>
+
+        <section class="glass-card" aria-labelledby="faq-verifactu">
+            <h2 id="faq-verifactu">Preguntas frecuentes sobre VERI*FACTU</h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <h3>¿VERI*FACTU obliga a reescribir mi facturación?</h3>
+                    <p>No si desacoplas el módulo de emisión de registros del resto del ERP. Basta con incorporar un servicio determinista que calcule el hash SHA-256 encadenado, genere el XML conforme a la Orden HAC/1177/2024, estampe el código QR y gestione el envío o custodia firmada.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Qué ocurre si un agente de IA automatiza facturas?</h3>
+                    <p>El agente nunca debe calcular hashes ni XML «a ojo» con un LLM: debe invocar herramientas deterministas validadas (como un servidor MCP tipado) y operar bajo supervisión humana y controles de integridad. Consulta también la guía de <a href="/agentes/">orquestación de agentes con tandas verificadas</a>.</p>
+                </div>
+                <div class="faq-item">
+                    <h3>¿Se aplica también al cumplimiento europeo de IA?</h3>
+                    <p>Sí cuando la automatización incorpora decisiones o clasificación de riesgo. Puedes combinar ambos frentes ejecutando <code>verifactu-mcp</code> junto a <a href="/eu-ai-act/"><code>eu-ai-act-mcp</code></a> en el mismo entorno local.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="glass-card author-box" aria-label="Autoría técnica">
+            <img src="../src/cv/fenix-avatar.png" alt="Fénix Ríos Benítez — Frontier AI Architect" width="72" height="72">
+            <div class="author-meta">
+                <p class="eyebrow">Autoría verificada · E-E-A-T</p>
+                <p><strong>Fénix Ríos Benítez</strong> — Frontier AI Architect en Tarragona (España, UE). Creador de <code>verifactu-mcp</code>, <code>eu-ai-act-mcp</code> y suites de cumplimiento determinista.</p>
+                <p class="muted">
+                    <a href="https://linkedin.com/in/fenixbinario" rel="noopener">LinkedIn</a> ·
+                    <a href="https://github.com/fenixninja" rel="noopener">GitHub</a> ·
+                    <a href="/cv/">Ver CV Técnico</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="fenix-shell landing-footer">
+        <span>fenix.ninja · La parte de magia la pone el unicornio; el resto es ingeniería.</span>
+        <div class="footer-links">
+            <a href="/eu-ai-act/">EU AI Act</a>
+            <a href="/mcp/">Servidores MCP</a>
+            <a href="/rag/">Streaming RAG</a>
+            <a href="/agentes/">Agentes &amp; QualityOps</a>
+            <a href="/llms.txt">llms.txt</a>
+        </div>
+    </footer>
+</body>
+</html>

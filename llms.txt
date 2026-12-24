@@ -1,6 +1,6 @@
 # fenix.ninja — Fénix Ríos Benítez | Frontier AI Architect
 
-> Arquitectura e ingeniería de IA de frontera llevada a producción determinista: orquestación multiagente, servidores MCP 100 % locales (0 bytes out), FinOps/ROI de IA, QualityOps & Agentic AppSec, Streaming RAG con ACL pre-filtering, cumplimiento EU AI Act (AESIA/SEDIA), fine-tuning/LoRA e IoT/embebidos. Actualizado: 2026-12-22. «La parte de magia la pone el unicornio; el resto es ingeniería.»
+> Arquitectura e ingeniería de IA de frontera llevada a producción determinista: orquestación multiagente, servidores MCP 100 % locales (0 bytes out), FinOps/ROI de IA, QualityOps & Agentic AppSec, Streaming RAG con ACL pre-filtering, cumplimiento EU AI Act (AESIA/SEDIA), VERI*FACTU, fine-tuning/LoRA e IoT/embebidos. Actualizado: 2026-12-24. «La parte de magia la pone el unicornio; el resto es ingeniería.»
 
 > **Nota de alcance 2026:** este archivo `llms.txt` **no pretende manipular rankings en Google Search**. Su función técnica es servir como índice curado en Markdown puro para agentes de programación (Cursor, Claude Code), servidores MCP y la auditoría experimental *Agentic Browsing* de Chrome Lighthouse 13.3+. Política estricta: cero *cloaking*, cero *hidden prompt injection*, privilegio mínimo y supervisión humana (HITL).
 
@@ -9,6 +9,14 @@
 - **Focus:** Production-grade Agentic Engineering, Local-First Model Context Protocol (MCP) servers (`0 bytes out`), Deterministic Guardrails & Human-in-the-Loop (HITL), AI FinOps & 36-month TCO modeling, Agentic AppSec / OWASP LLM QualityOps, Real-Time Streaming RAG (CDC + Hybrid RRF + ACL Pre-filtering), and EU AI Act (Regulation EU 2024/1689) engineering compliance.
 - **Full machine-readable dossier:** https://fenix.ninja/llms-full.txt
 - **Agent discovery manifest:** https://fenix.ninja/.well-known/agent.json
+
+## Guías Técnicas y Páginas por Intención (fenix.ninja)
+- **EU AI Act para agentes (ES):** https://fenix.ninja/eu-ai-act/ · [English](https://fenix.ninja/en/eu-ai-act/) — Auditoría determinista Reglamento (UE) 2024/1689 y guías AESIA/SEDIA (`eu-ai-act-mcp` + `europa.fenix.ninja`).
+- **VERI*FACTU técnico (ES):** https://fenix.ninja/verifactu/ — Cumplimiento RD 1007/2023 y Orden HAC/1177/2024 con validación local (`verifactu-mcp`).
+- **Servidores MCP locales 0 bytes out (ES):** https://fenix.ninja/mcp/ · [English](https://fenix.ninja/en/mcp/) — Catálogo open-source por `stdio` (`corporate-ai-mcp`, `eu-ai-act-mcp`, `ai-discovery-mcp`, `verifactu-mcp`).
+- **Streaming RAG con ACL (ES):** https://fenix.ninja/rag/ — Ingesta CDC, Hybrid RRF, caché semántica, RAGAS y ACL pre-filtering (`rag.fenix.ninja`).
+- **Orquestación de agentes y QualityOps (ES):** https://fenix.ninja/agentes/ — Método de tandas verificadas, inteligencia adaptativa, DORA/RACI/OWASP LLM y FinOps ROI (`qualityops.fenix.ninja` + `roi-ai.fenix.ninja`).
+- **CV Técnico (ES):** https://fenix.ninja/cv/ — Perfil profesional, 6 dominios Stack 2026 y enlace a `/#cv`.
 
 ## Ecosistema de Suites Interactivas Live (fenix.ninja)
 - **Portfolio & CV Interactivo (Stack 2026 — 27 capacidades verificables):** https://fenix.ninja/
