@@ -35,7 +35,8 @@ window.FENIX_CORPORATE = {
             repoUrl: 'https://github.com/fenixninja/ROI-AI',
             extraLinks: [
                 { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' },
-                { label: 'Suite EU AI Act ↗', url: 'https://europa.fenix.ninja/herramientas' }
+                { label: 'Suite EU AI Act ↗', url: 'https://europa.fenix.ninja/herramientas' },
+                { label: 'Guía Agentes ↗', url: '/agentes/' }
             ]
         },
         {
@@ -64,7 +65,8 @@ window.FENIX_CORPORATE = {
             demoUrl: 'https://qualityops.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/qualityops',
             extraLinks: [
-                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
+                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' },
+                { label: 'Guía Agentes ↗', url: '/agentes/' }
             ]
         },
         {
@@ -93,7 +95,8 @@ window.FENIX_CORPORATE = {
             demoUrl: 'https://corporate.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/corporate-ai-mcp',
             extraLinks: [
-                { label: 'eu-ai-act-mcp ↗', url: 'https://github.com/fenixninja/eu-ai-act-mcp' }
+                { label: 'eu-ai-act-mcp ↗', url: 'https://github.com/fenixninja/eu-ai-act-mcp' },
+                { label: 'Catálogo MCP ↗', url: '/mcp/' }
             ]
         },
         {
@@ -122,7 +125,8 @@ window.FENIX_CORPORATE = {
             demoUrl: 'https://rag.fenix.ninja/',
             repoUrl: 'https://github.com/fenixninja/rag',
             extraLinks: [
-                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' }
+                { label: 'Hub Corporate ↗', url: 'https://corporate.fenix.ninja/' },
+                { label: 'Guía RAG ↗', url: '/rag/' }
             ]
         }
     ]

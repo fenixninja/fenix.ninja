@@ -57,7 +57,10 @@ window.FENIX_PROJECTS = {
             tags: ['EU AI Act', 'Radar RIA', 'Dirección & Compliance', 'AESIA', 'Astro', '0% Tracking'],
             image: 'src/projects/europa-ria-radar.png',
             liveUrl: 'https://europa.fenix.ninja',
-            repoUrl: 'https://github.com/fenixninja/europa-fenix-ninja'
+            repoUrl: 'https://github.com/fenixninja/europa-fenix-ninja',
+            extraLinks: [
+                { label: 'Guía EU AI Act ↗', url: '/eu-ai-act/' }
+            ]
         },
         {
             id: 'eu-ai-act-mcp',
@@ -72,7 +75,10 @@ window.FENIX_PROJECTS = {
             tags: ['MCP', 'Compliance-as-Code', 'EU AI Act', 'AESIA', '100% Local', 'TypeScript', 'npx'],
             image: 'src/projects/eu-ai-act-mcp.png',
             liveUrl: 'https://europa.fenix.ninja/herramientas/mcp',
-            repoUrl: 'https://github.com/fenixninja/eu-ai-act-mcp'
+            repoUrl: 'https://github.com/fenixninja/eu-ai-act-mcp',
+            extraLinks: [
+                { label: 'Guía EU AI Act ↗', url: '/eu-ai-act/' }
+            ]
         },
         {
             id: 'verifactu-mcp',
@@ -94,7 +100,10 @@ window.FENIX_PROJECTS = {
             tags: ['MCP', 'VERI*FACTU', 'SPFE', 'AEAT', 'UBL', 'SHA-256 & QR', '100% Local', 'npx'],
             image: 'src/projects/verifactu-mcp.png',
             liveUrl: null,
-            repoUrl: 'https://github.com/fenixninja/verifactu-mcp'
+            repoUrl: 'https://github.com/fenixninja/verifactu-mcp',
+            extraLinks: [
+                { label: 'Guía VERI*FACTU ↗', url: '/verifactu/' }
+            ]
         },
         {
             id: 'whatauth',
