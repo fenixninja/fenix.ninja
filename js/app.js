@@ -1689,7 +1689,7 @@
             dom.body.classList.add('skills-coming-soon');
             dom.skillsRoot.innerHTML = `
                 <div class="skills-coming-card view-card">
-                    <span class="project-status" style="display:inline-block;margin-bottom:0.9rem;">Estreno · 18 de diciembre</span>
+                    <span class="project-status" style="display:inline-block;margin-bottom:0.9rem;">Próximamente</span>
                     <p class="view-eyebrow">#skills · Próximamente</p>
                     <h1 class="view-title">Skill Reels — Lo que no cabe en un PDF</h1>
                     <p class="view-lead">
